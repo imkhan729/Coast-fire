@@ -1,0 +1,77 @@
+# Descriptive slug redirects and rewrites
+/about-us /about-coast-fire-calculator 301
+/coast-fire-calculator-guide /free-coast-fire-calculator-guide 301
+/what-is-fire /what-is-fire-financial-independence-retire-early 301
+/what-is-coast-fire /what-is-coast-fire-guide 301
+/barista-fire /barista-fire-retirement-guide 301
+/lean-fire /lean-fire-retirement-guide 301
+/fat-fire /fat-fire-retirement-guide 301
+/fire-strategies /fire-strategies-financial-independence 301
+/early-retirement /early-retirement-planning-guide 301
+/retirement-savings /retirement-savings-guide 301
+/4-percent-rule /four-percent-rule-retirement-withdrawal 301
+/stock-market-basics /stock-market-basics-for-beginners 301
+/portfolio-strategy /investment-portfolio-strategy 301
+/index-fund-investing /index-fund-investing-guide 301
+/dividend-investing /dividend-investing-guide 301
+/long-term-investing /long-term-investing-strategy 301
+/risk-management /investment-risk-management 301
+/asset-allocation /asset-allocation-strategy 301
+/budgeting-and-saving /budgeting-and-saving-guide 301
+/expense-tracking /expense-tracking-guide 301
+/debt-management /debt-management-strategies 301
+/money-habits /healthy-money-habits 301
+/emergency-fund-planning /emergency-fund-planning-guide 301
+/passive-income /passive-income-ideas 301
+/net-worth-growth /net-worth-growth-strategies 301
+/asset-building /asset-building-strategies 301
+/multiple-income-streams /multiple-income-streams-guide 301
+/wealth-strategy /wealth-building-strategy 301
+/tax-planning /tax-planning-guide 301
+/reduce-taxes-legally /reduce-taxes-legally-strategies 301
+/tax-efficient-withdrawal /tax-efficient-withdrawal-strategy 301
+/capital-gains-strategies /capital-gains-tax-strategies 301
+/coast-fire-for-couples /coast-fire-calculator-for-couples 301
+/coast-fire-with-social-security /coast-fire-calculator-with-social-security 301
+/coast-fire-with-pension /coast-fire-calculator-with-pension 301
+/how-to-calculate-coast-fire /coast-fire-formula 301
+
+# Strip .html - redirect browser to clean URL
+/*.html /:splat 301
+
+# Serve descriptive clean URLs from existing HTML files
+/about-coast-fire-calculator /about-us.html 200
+/free-coast-fire-calculator-guide /coast-fire-calculator-guide.html 200
+/what-is-fire-financial-independence-retire-early /what-is-fire.html 200
+/what-is-coast-fire-guide /what-is-coast-fire.html 200
+/barista-fire-retirement-guide /barista-fire.html 200
+/lean-fire-retirement-guide /lean-fire.html 200
+/fat-fire-retirement-guide /fat-fire.html 200
+/fire-strategies-financial-independence /fire-strategies.html 200
+/early-retirement-planning-guide /early-retirement.html 200
+/retirement-savings-guide /retirement-savings.html 200
+/four-percent-rule-retirement-withdrawal /4-percent-rule.html 200
+/stock-market-basics-for-beginners /stock-market-basics.html 200
+/investment-portfolio-strategy /portfolio-strategy.html 200
+/index-fund-investing-guide /index-fund-investing.html 200
+/dividend-investing-guide /dividend-investing.html 200
+/long-term-investing-strategy /long-term-investing.html 200
+/investment-risk-management /risk-management.html 200
+/asset-allocation-strategy /asset-allocation.html 200
+/budgeting-and-saving-guide /budgeting-and-saving.html 200
+/expense-tracking-guide /expense-tracking.html 200
+/debt-management-strategies /debt-management.html 200
+/healthy-money-habits /money-habits.html 200
+/emergency-fund-planning-guide /emergency-fund-planning.html 200
+/passive-income-ideas /passive-income.html 200
+/net-worth-growth-strategies /net-worth-growth.html 200
+/asset-building-strategies /asset-building.html 200
+/multiple-income-streams-guide /multiple-income-streams.html 200
+/wealth-building-strategy /wealth-strategy.html 200
+/tax-planning-guide /tax-planning.html 200
+/reduce-taxes-legally-strategies /reduce-taxes-legally.html 200
+/tax-efficient-withdrawal-strategy /tax-efficient-withdrawal.html 200
+/capital-gains-tax-strategies /capital-gains-strategies.html 200
+
+# Serve ordinary clean URL requests
+/* /:splat.html 200

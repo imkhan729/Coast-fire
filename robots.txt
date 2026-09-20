@@ -1,0 +1,70 @@
+User-agent: *
+Allow: /
+Allow: /*.css$
+Allow: /*.js$
+Allow: /*.png$
+Allow: /*.svg$
+Allow: /*.ico$
+Disallow: /.claude/
+Disallow: /docs/
+Disallow: /scratch/
+Disallow: /files.zip
+Disallow: /*.json$
+Disallow: /*.cjs$
+
+User-agent: Googlebot
+Allow: /
+Allow: /*.css$
+Allow: /*.js$
+Allow: /*.png$
+Allow: /*.svg$
+Disallow: /.claude/
+Disallow: /docs/
+Disallow: /scratch/
+Disallow: /files.zip
+Disallow: /*.json$
+Disallow: /*.cjs$
+
+User-agent: Googlebot-Image
+Allow: /
+Allow: /*.png$
+Allow: /*.svg$
+Allow: /*.ico$
+Disallow: /.claude/
+Disallow: /docs/
+Disallow: /scratch/
+
+User-agent: Googlebot-Mobile
+Allow: /
+Disallow: /.claude/
+Disallow: /docs/
+Disallow: /scratch/
+Disallow: /files.zip
+
+User-agent: Bingbot
+Allow: /
+Allow: /*.css$
+Allow: /*.js$
+Allow: /*.png$
+Allow: /*.svg$
+Disallow: /.claude/
+Disallow: /docs/
+Disallow: /scratch/
+Disallow: /files.zip
+
+User-agent: Applebot
+Allow: /
+Disallow: /.claude/
+Disallow: /docs/
+Disallow: /scratch/
+Disallow: /files.zip
+
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /.claude/
+Disallow: /docs/
+Disallow: /scratch/
+Disallow: /files.zip
+
+Sitemap: https://coast-firecalculator.com/sitemap.xml
+Sitemap: https://coast-firecalculator.com/feed.xml

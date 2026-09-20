@@ -1,0 +1,196 @@
+Options -Indexes
+RewriteEngine On
+
+# ─── 1. FORCE HTTPS ──────────────────────────────────────────────────────────
+# Activate SSL in Hostinger hPanel first, then this will work automatically.
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# ─── 2. FORCE NON-WWW (canonical domain) ─────────────────────────────────────
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^(.*)$ https://%1/%{REQUEST_URI} [L,R=301,NE]
+
+# ─── 3. DIRECTORY INDEX ───────────────────────────────────────────────────────
+DirectoryIndex index.html
+
+# Canonical root: /index and /index.html should resolve to /
+RewriteCond %{THE_REQUEST} \s/+index(?:\.html)?[\s?] [NC]
+RewriteRule ^index(?:\.html)?$ / [R=301,L]
+
+# BEGIN DESCRIPTIVE SLUG REDIRECTS
+# 301 old shorter/generic slugs to descriptive SEO URLs
+RewriteRule ^about-us/?$ /about-coast-fire-calculator [R=301,L]
+RewriteRule ^coast-fire-calculator-guide/?$ /free-coast-fire-calculator-guide [R=301,L]
+RewriteRule ^what-is-fire/?$ /what-is-fire-financial-independence-retire-early [R=301,L]
+RewriteRule ^what-is-coast-fire/?$ /what-is-coast-fire-guide [R=301,L]
+RewriteRule ^barista-fire/?$ /barista-fire-retirement-guide [R=301,L]
+RewriteRule ^lean-fire/?$ /lean-fire-retirement-guide [R=301,L]
+RewriteRule ^fat-fire/?$ /fat-fire-retirement-guide [R=301,L]
+RewriteRule ^fire-strategies/?$ /fire-strategies-financial-independence [R=301,L]
+RewriteRule ^early-retirement/?$ /early-retirement-planning-guide [R=301,L]
+RewriteRule ^retirement-savings/?$ /retirement-savings-guide [R=301,L]
+RewriteRule ^4-percent-rule/?$ /four-percent-rule-retirement-withdrawal [R=301,L]
+RewriteRule ^stock-market-basics/?$ /stock-market-basics-for-beginners [R=301,L]
+RewriteRule ^portfolio-strategy/?$ /investment-portfolio-strategy [R=301,L]
+RewriteRule ^index-fund-investing/?$ /index-fund-investing-guide [R=301,L]
+RewriteRule ^dividend-investing/?$ /dividend-investing-guide [R=301,L]
+RewriteRule ^long-term-investing/?$ /long-term-investing-strategy [R=301,L]
+RewriteRule ^risk-management/?$ /investment-risk-management [R=301,L]
+RewriteRule ^asset-allocation/?$ /asset-allocation-strategy [R=301,L]
+RewriteRule ^budgeting-and-saving/?$ /budgeting-and-saving-guide [R=301,L]
+RewriteRule ^expense-tracking/?$ /expense-tracking-guide [R=301,L]
+RewriteRule ^debt-management/?$ /debt-management-strategies [R=301,L]
+RewriteRule ^money-habits/?$ /healthy-money-habits [R=301,L]
+RewriteRule ^emergency-fund-planning/?$ /emergency-fund-planning-guide [R=301,L]
+RewriteRule ^passive-income/?$ /passive-income-ideas [R=301,L]
+RewriteRule ^net-worth-growth/?$ /net-worth-growth-strategies [R=301,L]
+RewriteRule ^asset-building/?$ /asset-building-strategies [R=301,L]
+RewriteRule ^multiple-income-streams/?$ /multiple-income-streams-guide [R=301,L]
+RewriteRule ^wealth-strategy/?$ /wealth-building-strategy [R=301,L]
+RewriteRule ^tax-planning/?$ /tax-planning-guide [R=301,L]
+RewriteRule ^reduce-taxes-legally/?$ /reduce-taxes-legally-strategies [R=301,L]
+RewriteRule ^tax-efficient-withdrawal/?$ /tax-efficient-withdrawal-strategy [R=301,L]
+RewriteRule ^capital-gains-strategies/?$ /capital-gains-tax-strategies [R=301,L]
+RewriteRule ^coast-fire-for-couples/?$ /coast-fire-calculator-for-couples [R=301,L]
+RewriteRule ^coast-fire-with-social-security/?$ /coast-fire-calculator-with-social-security [R=301,L]
+RewriteRule ^how-to-calculate-coast-fire/?$ /coast-fire-formula [R=301,L]
+
+# Internally serve descriptive SEO URLs from existing static HTML files
+RewriteRule ^about-coast-fire-calculator/?$ about-us.html [L]
+RewriteRule ^free-coast-fire-calculator-guide/?$ coast-fire-calculator-guide.html [L]
+RewriteRule ^what-is-fire-financial-independence-retire-early/?$ what-is-fire.html [L]
+RewriteRule ^what-is-coast-fire-guide/?$ what-is-coast-fire.html [L]
+RewriteRule ^barista-fire-retirement-guide/?$ barista-fire.html [L]
+RewriteRule ^lean-fire-retirement-guide/?$ lean-fire.html [L]
+RewriteRule ^fat-fire-retirement-guide/?$ fat-fire.html [L]
+RewriteRule ^fire-strategies-financial-independence/?$ fire-strategies.html [L]
+RewriteRule ^early-retirement-planning-guide/?$ early-retirement.html [L]
+RewriteRule ^retirement-savings-guide/?$ retirement-savings.html [L]
+RewriteRule ^four-percent-rule-retirement-withdrawal/?$ 4-percent-rule.html [L]
+RewriteRule ^stock-market-basics-for-beginners/?$ stock-market-basics.html [L]
+RewriteRule ^investment-portfolio-strategy/?$ portfolio-strategy.html [L]
+RewriteRule ^index-fund-investing-guide/?$ index-fund-investing.html [L]
+RewriteRule ^dividend-investing-guide/?$ dividend-investing.html [L]
+RewriteRule ^long-term-investing-strategy/?$ long-term-investing.html [L]
+RewriteRule ^investment-risk-management/?$ risk-management.html [L]
+RewriteRule ^asset-allocation-strategy/?$ asset-allocation.html [L]
+RewriteRule ^budgeting-and-saving-guide/?$ budgeting-and-saving.html [L]
+RewriteRule ^expense-tracking-guide/?$ expense-tracking.html [L]
+RewriteRule ^debt-management-strategies/?$ debt-management.html [L]
+RewriteRule ^healthy-money-habits/?$ money-habits.html [L]
+RewriteRule ^emergency-fund-planning-guide/?$ emergency-fund-planning.html [L]
+RewriteRule ^passive-income-ideas/?$ passive-income.html [L]
+RewriteRule ^net-worth-growth-strategies/?$ net-worth-growth.html [L]
+RewriteRule ^asset-building-strategies/?$ asset-building.html [L]
+RewriteRule ^multiple-income-streams-guide/?$ multiple-income-streams.html [L]
+RewriteRule ^wealth-building-strategy/?$ wealth-strategy.html [L]
+RewriteRule ^tax-planning-guide/?$ tax-planning.html [L]
+RewriteRule ^reduce-taxes-legally-strategies/?$ reduce-taxes-legally.html [L]
+RewriteRule ^tax-efficient-withdrawal-strategy/?$ tax-efficient-withdrawal.html [L]
+RewriteRule ^capital-gains-tax-strategies/?$ capital-gains-strategies.html [L]
+# END DESCRIPTIVE SLUG REDIRECTS
+
+# Programmatic SEO Cohort Pages
+RewriteRule ^coast-fire-at-25/?$ coast-fire-at-25.html [L]
+RewriteRule ^coast-fire-at-30/?$ coast-fire-at-30.html [L]
+RewriteRule ^coast-fire-at-35/?$ coast-fire-at-35.html [L]
+RewriteRule ^coast-fire-at-40/?$ coast-fire-at-40.html [L]
+RewriteRule ^coast-fire-at-45/?$ coast-fire-at-45.html [L]
+RewriteRule ^coast-fire-at-50/?$ coast-fire-at-50.html [L]
+
+# ─── 4. CLEAN URLs: strip .html from address bar ─────────────────────────────
+# Do not strip .html from Google verification files
+RewriteCond %{THE_REQUEST} !google[a-zA-Z0-9]+?\.html [NC]
+RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L,NE]
+
+# Canonical clean URLs: remove trailing slash on file-backed pages
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} .+/$
+RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}.html -f
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# ─── 5. CLEAN URLs: serve .html files for clean URLs ─────────────────────────
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^([^/.]+)/?$ $1.html [L]
+
+# ─── 6. CUSTOM ERROR PAGES ───────────────────────────────────────────────────
+ErrorDocument 404 /404.html
+ErrorDocument 403 /404.html
+ErrorDocument 500 /404.html
+
+# ─── 7. GZIP COMPRESSION ─────────────────────────────────────────────────────
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html
+  AddOutputFilterByType DEFLATE text/css
+  AddOutputFilterByType DEFLATE text/javascript
+  AddOutputFilterByType DEFLATE application/javascript
+  AddOutputFilterByType DEFLATE application/x-javascript
+  AddOutputFilterByType DEFLATE image/svg+xml
+  AddOutputFilterByType DEFLATE text/xml
+  AddOutputFilterByType DEFLATE application/json
+  AddOutputFilterByType DEFLATE application/xml
+  AddOutputFilterByType DEFLATE font/woff2
+  AddOutputFilterByType DEFLATE font/woff
+</IfModule>
+
+# ─── 8. BROWSER CACHING ───────────────────────────────────────────────────────
+<IfModule mod_expires.c>
+  ExpiresActive On
+
+  # HTML – short cache so updates propagate quickly
+  ExpiresByType text/html                 "access plus 1 hour"
+
+  # CSS & JS – 1 month (use versioned filenames or query strings to bust cache)
+  ExpiresByType text/css                  "access plus 1 month"
+  ExpiresByType application/javascript    "access plus 1 month"
+  ExpiresByType application/x-javascript "access plus 1 month"
+
+  # Images
+  ExpiresByType image/svg+xml             "access plus 6 months"
+  ExpiresByType image/png                 "access plus 1 month"
+  ExpiresByType image/jpeg                "access plus 1 month"
+  ExpiresByType image/webp                "access plus 1 month"
+  ExpiresByType image/gif                 "access plus 1 month"
+  ExpiresByType image/x-icon              "access plus 6 months"
+
+  # Fonts
+  ExpiresByType font/woff2                "access plus 1 year"
+  ExpiresByType font/woff                 "access plus 1 year"
+  ExpiresByType application/font-woff2    "access plus 1 year"
+</IfModule>
+
+# Supplement with Cache-Control headers
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.(svg|png|jpg|jpeg|webp|gif|ico|woff2|woff)$">
+    Header set Cache-Control "public, max-age=15552000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=3600, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+# ─── 9. SECURITY HEADERS ──────────────────────────────────────────────────────
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options    "nosniff"
+  Header always set X-Frame-Options           "SAMEORIGIN"
+  Header always set X-XSS-Protection          "1; mode=block"
+  Header always set Referrer-Policy           "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy        "geolocation=(), microphone=(), camera=()"
+  # HSTS: keep HTTPS for 1 year once SSL is confirmed working
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+</IfModule>
+
+# ─── 10. BLOCK SENSITIVE FILES ────────────────────────────────────────────────
+<FilesMatch "(\.htaccess|\.htpasswd|\.git|\.env|launch\.json|sitemap-sources\.txt)$">
+  Order Allow,Deny
+  Deny from all
+</FilesMatch>
+
+# Block .claude directory
+RedirectMatch 404 /\.claude

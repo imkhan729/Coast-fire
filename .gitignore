@@ -1,0 +1,20 @@
+# Documentation, instructions & task tracking
+docs/
+*.md
+instructions*
+
+# Scratch & verification test scripts
+scratch/
+verify_*.js
+
+# Local dev server & temporary configs
+local-server.cjs
+.claude/
+.gemini/
+node_modules/
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini

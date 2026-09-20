@@ -1,0 +1,339 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
+    {
+      "source": "/favicon.svg",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, immutable"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/about-us",
+      "destination": "/about-coast-fire-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/coast-fire-calculator-guide",
+      "destination": "/free-coast-fire-calculator-guide",
+      "permanent": true
+    },
+    {
+      "source": "/what-is-fire",
+      "destination": "/what-is-fire-financial-independence-retire-early",
+      "permanent": true
+    },
+    {
+      "source": "/what-is-coast-fire",
+      "destination": "/what-is-coast-fire-guide",
+      "permanent": true
+    },
+    {
+      "source": "/barista-fire",
+      "destination": "/barista-fire-retirement-guide",
+      "permanent": true
+    },
+    {
+      "source": "/lean-fire",
+      "destination": "/lean-fire-retirement-guide",
+      "permanent": true
+    },
+    {
+      "source": "/fat-fire",
+      "destination": "/fat-fire-retirement-guide",
+      "permanent": true
+    },
+    {
+      "source": "/fire-strategies",
+      "destination": "/fire-strategies-financial-independence",
+      "permanent": true
+    },
+    {
+      "source": "/early-retirement",
+      "destination": "/early-retirement-planning-guide",
+      "permanent": true
+    },
+    {
+      "source": "/retirement-savings",
+      "destination": "/retirement-savings-guide",
+      "permanent": true
+    },
+    {
+      "source": "/4-percent-rule",
+      "destination": "/four-percent-rule-retirement-withdrawal",
+      "permanent": true
+    },
+    {
+      "source": "/stock-market-basics",
+      "destination": "/stock-market-basics-for-beginners",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-strategy",
+      "destination": "/investment-portfolio-strategy",
+      "permanent": true
+    },
+    {
+      "source": "/index-fund-investing",
+      "destination": "/index-fund-investing-guide",
+      "permanent": true
+    },
+    {
+      "source": "/dividend-investing",
+      "destination": "/dividend-investing-guide",
+      "permanent": true
+    },
+    {
+      "source": "/long-term-investing",
+      "destination": "/long-term-investing-strategy",
+      "permanent": true
+    },
+    {
+      "source": "/risk-management",
+      "destination": "/investment-risk-management",
+      "permanent": true
+    },
+    {
+      "source": "/asset-allocation",
+      "destination": "/asset-allocation-strategy",
+      "permanent": true
+    },
+    {
+      "source": "/budgeting-and-saving",
+      "destination": "/budgeting-and-saving-guide",
+      "permanent": true
+    },
+    {
+      "source": "/expense-tracking",
+      "destination": "/expense-tracking-guide",
+      "permanent": true
+    },
+    {
+      "source": "/debt-management",
+      "destination": "/debt-management-strategies",
+      "permanent": true
+    },
+    {
+      "source": "/money-habits",
+      "destination": "/healthy-money-habits",
+      "permanent": true
+    },
+    {
+      "source": "/emergency-fund-planning",
+      "destination": "/emergency-fund-planning-guide",
+      "permanent": true
+    },
+    {
+      "source": "/passive-income",
+      "destination": "/passive-income-ideas",
+      "permanent": true
+    },
+    {
+      "source": "/net-worth-growth",
+      "destination": "/net-worth-growth-strategies",
+      "permanent": true
+    },
+    {
+      "source": "/asset-building",
+      "destination": "/asset-building-strategies",
+      "permanent": true
+    },
+    {
+      "source": "/multiple-income-streams",
+      "destination": "/multiple-income-streams-guide",
+      "permanent": true
+    },
+    {
+      "source": "/wealth-strategy",
+      "destination": "/wealth-building-strategy",
+      "permanent": true
+    },
+    {
+      "source": "/tax-planning",
+      "destination": "/tax-planning-guide",
+      "permanent": true
+    },
+    {
+      "source": "/reduce-taxes-legally",
+      "destination": "/reduce-taxes-legally-strategies",
+      "permanent": true
+    },
+    {
+      "source": "/tax-efficient-withdrawal",
+      "destination": "/tax-efficient-withdrawal-strategy",
+      "permanent": true
+    },
+    {
+      "source": "/capital-gains-strategies",
+      "destination": "/capital-gains-tax-strategies",
+      "permanent": true
+    },
+    {
+      "source": "/coast-fire-for-couples",
+      "destination": "/coast-fire-calculator-for-couples",
+      "permanent": true
+    },
+    {
+      "source": "/coast-fire-with-social-security",
+      "destination": "/coast-fire-calculator-with-social-security",
+      "permanent": true
+    },
+    {
+      "source": "/how-to-calculate-coast-fire",
+      "destination": "/coast-fire-formula",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/about-coast-fire-calculator",
+      "destination": "/about-us.html"
+    },
+    {
+      "source": "/free-coast-fire-calculator-guide",
+      "destination": "/coast-fire-calculator-guide.html"
+    },
+    {
+      "source": "/what-is-fire-financial-independence-retire-early",
+      "destination": "/what-is-fire.html"
+    },
+    {
+      "source": "/what-is-coast-fire-guide",
+      "destination": "/what-is-coast-fire.html"
+    },
+    {
+      "source": "/barista-fire-retirement-guide",
+      "destination": "/barista-fire.html"
+    },
+    {
+      "source": "/lean-fire-retirement-guide",
+      "destination": "/lean-fire.html"
+    },
+    {
+      "source": "/fat-fire-retirement-guide",
+      "destination": "/fat-fire.html"
+    },
+    {
+      "source": "/fire-strategies-financial-independence",
+      "destination": "/fire-strategies.html"
+    },
+    {
+      "source": "/early-retirement-planning-guide",
+      "destination": "/early-retirement.html"
+    },
+    {
+      "source": "/retirement-savings-guide",
+      "destination": "/retirement-savings.html"
+    },
+    {
+      "source": "/four-percent-rule-retirement-withdrawal",
+      "destination": "/4-percent-rule.html"
+    },
+    {
+      "source": "/stock-market-basics-for-beginners",
+      "destination": "/stock-market-basics.html"
+    },
+    {
+      "source": "/investment-portfolio-strategy",
+      "destination": "/portfolio-strategy.html"
+    },
+    {
+      "source": "/index-fund-investing-guide",
+      "destination": "/index-fund-investing.html"
+    },
+    {
+      "source": "/dividend-investing-guide",
+      "destination": "/dividend-investing.html"
+    },
+    {
+      "source": "/long-term-investing-strategy",
+      "destination": "/long-term-investing.html"
+    },
+    {
+      "source": "/investment-risk-management",
+      "destination": "/risk-management.html"
+    },
+    {
+      "source": "/asset-allocation-strategy",
+      "destination": "/asset-allocation.html"
+    },
+    {
+      "source": "/budgeting-and-saving-guide",
+      "destination": "/budgeting-and-saving.html"
+    },
+    {
+      "source": "/expense-tracking-guide",
+      "destination": "/expense-tracking.html"
+    },
+    {
+      "source": "/debt-management-strategies",
+      "destination": "/debt-management.html"
+    },
+    {
+      "source": "/healthy-money-habits",
+      "destination": "/money-habits.html"
+    },
+    {
+      "source": "/emergency-fund-planning-guide",
+      "destination": "/emergency-fund-planning.html"
+    },
+    {
+      "source": "/passive-income-ideas",
+      "destination": "/passive-income.html"
+    },
+    {
+      "source": "/net-worth-growth-strategies",
+      "destination": "/net-worth-growth.html"
+    },
+    {
+      "source": "/asset-building-strategies",
+      "destination": "/asset-building.html"
+    },
+    {
+      "source": "/multiple-income-streams-guide",
+      "destination": "/multiple-income-streams.html"
+    },
+    {
+      "source": "/wealth-building-strategy",
+      "destination": "/wealth-strategy.html"
+    },
+    {
+      "source": "/tax-planning-guide",
+      "destination": "/tax-planning.html"
+    },
+    {
+      "source": "/reduce-taxes-legally-strategies",
+      "destination": "/reduce-taxes-legally.html"
+    },
+    {
+      "source": "/tax-efficient-withdrawal-strategy",
+      "destination": "/tax-efficient-withdrawal.html"
+    },
+    {
+      "source": "/capital-gains-tax-strategies",
+      "destination": "/capital-gains-strategies.html"
+    }
+  ]
+}

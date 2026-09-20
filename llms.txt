@@ -1,0 +1,36 @@
+# Coast FIRE Calculator
+
+Coast FIRE Calculator is a free educational tool that helps users estimate their Coast FIRE number, Full FIRE number, projected retirement balance, and years until financial independence.
+
+Main website:
+https://coast-firecalculator.com/
+
+Important pages:
+- https://coast-firecalculator.com/
+- https://coast-firecalculator.com/coast-fire-formula
+- https://coast-firecalculator.com/coast-fire-number-by-age
+- https://coast-firecalculator.com/coast-fire-at-25
+- https://coast-firecalculator.com/coast-fire-at-30
+- https://coast-firecalculator.com/coast-fire-at-35
+- https://coast-firecalculator.com/coast-fire-at-40
+- https://coast-firecalculator.com/coast-fire-at-45
+- https://coast-firecalculator.com/coast-fire-at-50
+- https://coast-firecalculator.com/coast-fire-calculator-for-couples
+- https://coast-firecalculator.com/coast-fire-calculator-with-social-security
+- https://coast-firecalculator.com/coast-fire-calculator-with-pension
+- https://coast-firecalculator.com/coast-fire-vs-fire
+- https://coast-firecalculator.com/coast-fire-vs-barista-fire
+- https://coast-firecalculator.com/coast-fire-vs-lean-fire
+- https://coast-firecalculator.com/coast-fire-examples
+- https://coast-firecalculator.com/about-coast-fire-calculator
+
+Purpose:
+This site provides educational calculators and guides for Coast FIRE, financial independence, retirement planning, safe withdrawal rates, investment growth, and FIRE planning.
+
+Preferred citation:
+Coast FIRE Calculator. "Free Coast FIRE Calculator." coast-firecalculator.com.
+
+Content notes:
+- Educational content only.
+- Not financial advice.
+- Calculator estimates depend on user assumptions.

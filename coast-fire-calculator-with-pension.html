@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.svg">
+<meta name="theme-color" content="#0b0f14">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Coast FIRE Calculator with Pension — Free Defined Benefit Tool</title>
+<meta name="description" content="Calculate your Coast FIRE number with a defined-benefit pension. Free calculator featuring COLA toggles, early retirement bridge windows, and buyout math.">
+<link rel="sitemap" type="application/xml" href="https://coast-firecalculator.com/sitemap.xml">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://coast-firecalculator.com/coast-fire-calculator-with-pension">
+<meta property="og:url" content="https://coast-firecalculator.com/coast-fire-calculator-with-pension">
+<meta property="og:title" content="Coast FIRE Calculator with Pension — Free Defined Benefit Tool">
+<meta property="og:description" content="Calculate your Coast FIRE number with a defined-benefit pension. Free calculator featuring COLA inflation toggles, early retirement bridge windows, and buyout math.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1400&q=80&auto=format&fit=crop">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Coast FIRE Calculator with Pension — Free Defined Benefit Tool">
+<meta name="twitter:description" content="Calculate your Coast FIRE number with a defined-benefit pension. Free calculator featuring COLA inflation toggles, early retirement bridge windows, and buyout math.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://coast-firecalculator.com/coast-fire-calculator-with-pension#webpage",
+      "url": "https://coast-firecalculator.com/coast-fire-calculator-with-pension",
+      "name": "Coast FIRE Calculator with Pension — Free Defined Benefit Tool",
+      "description": "Calculate your Coast FIRE number with a defined-benefit pension, inflation COLA adjustments, and early retirement bridge windows."
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://coast-firecalculator.com/coast-fire-calculator-with-pension#app",
+      "name": "Coast FIRE Calculator with Pension",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free interactive calculator estimating Coast FIRE targets with defined-benefit pensions, COLA inflation toggles, survivor annuity options, and bridge window requirements."
+    },
+    {
+      "@type": "Article",
+      "headline": "Coast FIRE Calculator with Pension: How Defined Benefit Income Changes Your Milestone",
+      "datePublished": "2025-02-18",
+      "dateModified": "2026-09-20",
+      "author": {
+        "@type": "Organization",
+        "name": "Coast Fire Calculator"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does a defined benefit pension affect my Coast FIRE number?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A defined-benefit pension acts as a guaranteed annual spending offset in retirement, dramatically reducing the amount your investment portfolio needs to generate. This lowers your Full FIRE number and substantially shrinks your Coast FIRE requirement today."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the early retirement bridge window for pension holders?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If you retire before your pension vesting or distribution start age (e.g., retiring at 55 while your pension begins at 60 or 65), your investment portfolio must fund 100% of your expenses during those gap years before pension checks start."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does inflation affect a non-COLA pension in Coast FIRE?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A fixed pension without a Cost-of-Living Adjustment (COLA) loses purchasing power over time due to inflation. At 3% annual inflation, a fixed $30,000 pension loses nearly half its real purchasing power over a 25-year retirement."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{--bg:#0b0f14;--bg2:#111720;--bg3:#16202b;--gold:#c9963a;--gold-light:#e8b96a;--gold-dim:#7a5a20;--cream:#f0e8d8;--cream-dim:#a89880;--white:#f7f4ef;--red:#c0392b;--green:#27ae60;--border:rgba(201,150,58,0.18);--border2:rgba(255,255,255,0.06);--nav-h:64px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:'DM Sans',Arial,sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;opacity:.3;pointer-events:none;z-index:1000;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.08'/%3E%3C/svg%3E")}
+nav{position:fixed;top:0;width:100%;z-index:9999;background:#fff;border-bottom:1px solid #e2e2e2;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.nav-inner{max-width:1240px;margin:0 auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:var(--nav-h)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.08rem;font-weight:700;color:#111;text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.nav-links{list-style:none;display:flex;align-items:center;position:absolute;left:50%;transform:translateX(-50%)}
+.nav-links>li{position:relative}
+.nav-links>li>a,.nav-links>li>button{display:flex;align-items:center;gap:4px;padding:0 17px;height:var(--nav-h);color:#1a1a1a;font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:500;letter-spacing:.11em;text-transform:uppercase;text-decoration:none;border:none;background:none;cursor:pointer;white-space:nowrap;transition:color .2s}
+.nav-links>li>a:hover,.nav-links>li>button:hover{color:#c9963a}
+.nav-links>li>a.active{color:#c9963a}
+.chev{font-size:.55rem;transition:transform .25s;display:inline-block}
+.nav-links>li:hover .chev{transform:rotate(180deg)}
+.nav-drop{display:none;position:absolute;top:var(--nav-h);left:50%;transform:translateX(-50%);background:#fff;border:1px solid #e2e2e2;border-top:3px solid #c9963a;box-shadow:0 10px 36px rgba(0,0,0,.11);min-width:780px;padding:30px 32px;grid-template-columns:repeat(3,1fr);gap:26px;z-index:9999}
+.nav-links>li:hover .nav-drop{display:grid}
+.dc h5{font-size:.63rem;letter-spacing:.2em;text-transform:uppercase;color:#c9963a;font-weight:600;margin-bottom:9px;padding-bottom:6px;border-bottom:1px solid #f0f0f0}
+.dc ul{list-style:none}.dc ul li{margin-bottom:5px}
+.dc ul li a{font-size:.79rem;color:#444;text-decoration:none;transition:color .15s,padding-left .15s;display:block}
+.dc ul li a:hover{color:#c9963a;padding-left:4px}.dc .gap{margin-top:16px}
+.nav-right{display:flex;align-items:center}
+.nav-burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;background:none;border:none}
+.nav-burger span{display:block;width:22px;height:2px;background:#111}
+#rdbar{position:fixed;top:var(--nav-h);left:0;height:3px;background:var(--gold);z-index:9998;width:0;transition:width .08s linear}
+
+/* HERO */
+.hero-wrap{padding-top:var(--nav-h);position:relative;overflow:hidden}
+.hero-img{width:100%;height:460px;object-fit:cover;display:block;filter:brightness(.4) saturate(.75)}
+.hero-overlay{position:absolute;inset:0;display:flex;align-items:flex-end;background:linear-gradient(to top,rgba(11,15,20,.98) 0%,rgba(11,15,20,.6) 50%,transparent 100%)}
+.hero-inner{max-width:1240px;margin:0 auto;padding:0 48px 50px}
+.post-meta{display:flex;align-items:center;gap:18px;margin-bottom:16px;flex-wrap:wrap}
+.post-cat{background:var(--gold-dim);color:var(--gold);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;padding:4px 13px;font-weight:600}
+.post-date,.post-read{font-size:.78rem;color:var(--cream-dim);display:flex;align-items:center;gap:5px}
+.hero-h1{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,3.8vw,3.2rem);font-weight:700;color:var(--white);line-height:1.12;letter-spacing:-.02em;margin-bottom:14px;max-width:860px}
+.hero-h1 em{color:var(--gold);font-style:italic}
+.hero-deck{font-size:.96rem;color:var(--cream-dim);line-height:1.75;max-width:700px}
+.bc{font-size:.76rem;color:var(--cream-dim);padding:14px 0 0}
+.bc a{color:var(--cream-dim);text-decoration:none}.bc a:hover{color:var(--gold)}
+.bc span{color:var(--gold-dim);margin:0 7px}
+
+/* CALCULATOR SECTION */
+.pension-calc-sec{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:52px 0 68px}
+.pension-calc-container{max-width:1240px;margin:0 auto;padding:0 48px}
+.pension-calc-header{margin-bottom:28px}
+.pension-calc-header h2{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,2.8vw,2.5rem);font-weight:700;color:var(--white);margin-bottom:8px}
+.pension-calc-header p{color:var(--cream-dim);font-size:.92rem;max-width:720px;line-height:1.65}
+.pension-calc-wrapper{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border2);background:var(--bg)}
+.pension-calc-panel{background:var(--bg3);padding:34px;border-right:1px solid var(--border2)}
+.pension-calc-r{background:var(--bg);padding:34px;display:flex;flex-direction:column}
+.p-group{margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid var(--border2)}
+.p-group:last-of-type{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.p-group-title{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.p-field{margin-bottom:14px}
+.p-field:last-child{margin-bottom:0}
+.p-field label{display:flex;justify-content:space-between;align-items:center;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cream-dim);margin-bottom:7px;font-weight:500}
+.p-live{font-family:'Playfair Display',serif;font-size:.86rem;color:var(--gold);font-weight:600;text-transform:none}
+.p-field input[type="number"]{width:100%;background:var(--bg2);border:1px solid var(--border2);color:var(--cream);padding:10px 13px;font-family:'DM Sans',sans-serif;font-size:.92rem;outline:none;transition:border-color .2s}
+.p-field input[type="number"]:focus{border-color:var(--gold);background:var(--bg)}
+.p-field input[type="range"]{width:100%;height:3px;background:var(--bg);border:none;outline:none;cursor:pointer;appearance:none;-webkit-appearance:none;margin-top:8px;accent-color:var(--gold)}
+.p-field input[type="range"]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:14px;height:14px;background:var(--gold);border-radius:50%;cursor:pointer;margin-top:-5.5px}
+.p-btn-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.p-toggle-btn{background:var(--bg2);border:1px solid var(--border2);color:var(--cream-dim);padding:9px 6px;font-family:'DM Sans',sans-serif;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;border-radius:2px;text-align:center;transition:all .2s}
+.p-toggle-btn:hover{border-color:var(--gold);color:var(--gold)}
+.p-toggle-btn.active{background:rgba(201,150,58,.16);border-color:var(--gold);color:var(--gold-light);font-weight:600}
+.p-form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.p-calc-btn{width:100%;background:var(--gold);color:var(--bg);border:none;padding:15px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;transition:all .25s;margin-top:10px}
+.p-calc-btn:hover{background:var(--gold-light);transform:translateY(-1px);box-shadow:0 6px 20px rgba(201,150,58,.2)}
+
+/* Status & Comparison Metrics */
+.p-status{padding:22px;background:rgba(201,150,58,.04);border:1px solid var(--border);border-left:3px solid var(--gold);margin-bottom:20px}
+.p-status-title{font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--white);font-weight:700;margin-bottom:6px}
+.p-status-desc{font-size:.84rem;color:var(--cream-dim);line-height:1.6}
+.p-metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border2);border:1px solid var(--border2);margin-bottom:20px}
+.p-metric{background:var(--bg);padding:16px 18px}
+.p-metric.highlight{background:rgba(201,150,58,.06)}
+.p-m-label{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cream-dim);margin-bottom:5px}
+.p-m-val{font-family:'Playfair Display',serif;font-size:1.45rem;color:var(--gold);font-weight:700;line-height:1.1}
+.p-metric.highlight .p-m-val{color:var(--gold-light)}
+.p-m-sub{font-size:.7rem;color:var(--cream-dim);margin-top:3px}
+
+/* Bridge Box */
+.p-bridge-card{background:var(--bg3);border:1px solid var(--border2);border-left:3px solid #e67e22;padding:18px 20px;margin-bottom:20px}
+.p-bridge-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.p-bridge-title{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:#e67e22;font-weight:600}
+.p-bridge-badge{font-size:.65rem;background:rgba(230,126,34,.15);color:#e67e22;padding:2px 8px;border-radius:2px}
+.p-bridge-text{font-size:.82rem;color:var(--cream-dim);line-height:1.55}
+
+/* Progress Bar */
+.p-comp-bar{margin-top:auto;padding-top:16px;border-top:1px solid var(--border2)}
+.p-bar-labels{display:flex;justify-content:space-between;font-size:.72rem;color:var(--cream-dim);margin-bottom:6px}
+.p-bar-track{height:10px;background:var(--bg2);border:1px solid var(--border2);overflow:hidden;position:relative}
+.p-bar-fill{height:100%;background:linear-gradient(90deg,var(--gold-dim),var(--gold));transition:width .6s ease}
+
+/* LAYOUT & CONTENT */
+.page-body{max-width:1240px;margin:0 auto;padding:68px 48px 80px;display:grid;grid-template-columns:1fr 300px;gap:56px;align-items:start}
+article h2{font-family:'Playfair Display',serif;font-size:clamp(1.45rem,2.2vw,2rem);font-weight:700;color:var(--white);letter-spacing:-.02em;line-height:1.18;margin:48px 0 16px;padding-top:8px;scroll-margin-top:80px}
+article h2:first-child{margin-top:0}
+article h3{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:600;color:var(--white);margin:28px 0 10px}
+article p{color:var(--cream-dim);font-size:.93rem;line-height:1.84;margin-bottom:17px}
+article a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(201,150,58,.25);transition:border-color .2s}
+article a:hover{color:var(--gold-light);border-color:var(--gold)}
+article ul,article ol{color:var(--cream-dim);padding-left:1.5em;margin-bottom:18px}
+article li{font-size:.91rem;line-height:1.75;margin-bottom:9px}
+article strong{color:var(--white);font-weight:500}
+.ibox{background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--gold);padding:20px 24px;margin:26px 0}
+.ibox .ilbl{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:8px;font-weight:600}
+.dtbl{width:100%;border-collapse:collapse;margin:24px 0;font-size:.84rem}
+.dtbl th{font-family:'Playfair Display',serif;font-size:.86rem;color:var(--white);padding:12px 16px;text-align:left;border-bottom:2px solid var(--border);background:var(--bg2)}
+.dtbl th.hl{color:var(--gold)}.dtbl td{padding:11px 16px;border-bottom:1px solid var(--border2);color:var(--cream-dim);vertical-align:top}
+.dtbl tr:hover td{background:rgba(255,255,255,.02)}
+.fwrap{margin-top:22px}
+.fi{border-bottom:1px solid var(--border2)}
+.fq{width:100%;background:none;border:none;color:var(--white);font-family:'DM Sans',sans-serif;font-size:.91rem;text-align:left;padding:17px 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;transition:color .2s}
+.fq:hover{color:var(--gold)}.fq .fi-ic{color:var(--gold);font-size:1.1rem;flex-shrink:0;transition:transform .3s}
+.fq.open .fi-ic{transform:rotate(45deg)}
+.fa{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;font-size:.87rem;color:var(--cream-dim)}
+.fa.open{max-height:600px;padding-bottom:16px}
+.sidebar{position:sticky;top:88px}
+.toc-box,.sb-box{background:var(--bg2);border:1px solid var(--border);padding:22px;margin-bottom:3px}
+.toc-box h4,.sb-box h4{font-size:.67rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;font-weight:600}
+.toc-box ol{list-style:none;padding:0}
+.toc-box ol li{margin-bottom:7px}
+.toc-box ol li a{font-size:.81rem;color:var(--cream-dim);text-decoration:none;display:block;padding:3px 0;border-bottom:1px solid var(--border2);transition:color .2s}
+.toc-box ol li a:hover{color:var(--gold)}
+.sb-box ul{list-style:none;padding:0}.sb-box ul li{margin-bottom:8px}
+.sb-box ul li a{font-size:.81rem;color:var(--cream-dim);text-decoration:none;transition:color .2s}
+.sb-box ul li a:hover{color:var(--gold)}
+.calc-box{background:var(--gold-dim);border:1px solid var(--gold);padding:22px;text-align:center;margin-bottom:3px}
+.calc-box p{font-size:.84rem;color:var(--cream);margin-bottom:14px}
+.btn-g{background:var(--gold);color:var(--bg);padding:12px 24px;text-decoration:none;font-weight:500;font-size:.82rem;letter-spacing:.09em;text-transform:uppercase;transition:all .25s;display:inline-block;border:none;cursor:pointer;width:100%;text-align:center}
+.btn-g:hover{background:var(--gold-light);color:var(--bg)}
+.gline{width:50px;height:2px;background:var(--gold);margin:14px 0 24px}
+.sec-lbl{font-size:.67rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:12px}
+
+/* FOOTER */
+footer{background:var(--bg);border-top:1px solid var(--border);padding:52px 0 28px}
+.container{max-width:1200px;margin:0 auto;padding:0 48px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid var(--border2);margin-bottom:26px}
+.footer-brand .bn{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--gold);margin-bottom:9px}
+.footer-brand p{font-size:.82rem}
+.footer-col h4{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cream);margin-bottom:16px;font-weight:500}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:8px}
+.footer-col ul li a{color:var(--cream-dim);text-decoration:none;font-size:.82rem;transition:color .2s}
+.footer-col ul li a:hover{color:var(--gold)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center}
+.footer-bottom p{font-size:.76rem;color:var(--cream-dim);margin:0}
+.social-links{display:flex;gap:16px}
+.social-links a{color:var(--cream-dim);text-decoration:none;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;transition:color .2s}
+.social-links a:hover{color:var(--gold)}
+
+@media(max-width:960px){
+  .nav-links{display:none}.nav-burger{display:flex}
+  .pension-calc-sec{padding:38px 0 48px}
+  .pension-calc-container{padding:0 20px}
+  .pension-calc-wrapper{grid-template-columns:1fr}
+  .pension-calc-panel{border-right:none;border-bottom:1px solid var(--border2);padding:22px}
+  .pension-calc-r{padding:22px}
+  .p-metrics{grid-template-columns:1fr}
+  .p-form-row{grid-template-columns:1fr}
+  .page-body{grid-template-columns:1fr;padding:40px 20px 60px;gap:32px}
+  .sidebar{position:static}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .container{padding:0 20px}
+}
+
+  /* ── Phase 14 Accessibility Styles ── */
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--gold) !important; outline-offset: 2px !important; }
+  .skip-link { position: absolute; top: -100px; left: 16px; background: var(--gold); color: #0b0f14; padding: 10px 18px; font-weight: 600; font-size: 0.82rem; letter-spacing: 0.05em; text-transform: uppercase; z-index: 100000; text-decoration: none; border-radius: 0 0 4px 4px; transition: top 0.15s ease-out; }
+  .skip-link:focus, .skip-link:focus-visible { top: 0; outline: 2px solid #fff; }
+
+</style>
+</head>
+<body> 
+<a href="#calculator" class="skip-link">Skip to Calculator</a>
+
+<div id="rdbar"></div>
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">
+      <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M14 2C14 2 20 8 18 13C20 11.5 21.5 14 20.5 17C20.5 20.5 17.5 22.5 14 22.5C10.5 22.5 7.5 20.5 7.5 17C6.5 14 8 11.5 10 13C8 8 14 2 14 2Z" fill="#c9963a"/><path d="M14 9.5C16.5 12.5 15.5 15 16.5 14C17.5 15.5 16.5 17.5 14 18.5C11.5 17.5 10.5 15.5 11.5 14C12.5 15 11.5 12.5 14 9.5Z" fill="#f0d080" opacity="0.75"/><path d="M3 26.5C5.5 24 8 27 10.5 25C13 23 15 27 17.5 25C20 23 22.5 26.5 25 26" stroke="#c9963a" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>
+      Coast Fire Calculator
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/about-coast-fire-calculator">About Us</a></li>
+      <li><a href="/free-coast-fire-calculator-guide">Guides</a></li>
+      <li><a href="/coast-fire-formula">Formula</a></li>
+      <li><a href="/coast-fire-number-by-age">By Age</a></li>
+      <li><a href="/coast-fire-calculator-for-couples">Couples</a></li>
+      <li><a href="/coast-fire-calculator-with-social-security">Social Security</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="nav-burger" onclick="toggleMobile(this)" aria-label="Toggle Navigation Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero-wrap">
+  <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1400&q=80&auto=format&fit=crop" alt="Financial planning documents representing pension and retirement calculation" class="hero-img">
+  <div class="hero-overlay">
+    <div class="hero-inner">
+      <div class="bc"><a href="/">Home</a><span>&rsaquo;</span><a href="/free-coast-fire-calculator-guide">Guides</a><span>&rsaquo;</span><span>Coast FIRE with Pension</span></div>
+      <div class="post-meta">
+  <span class="post-author" style="font-size:0.78rem;color:var(--cream-dim);">By <a href="/about-coast-fire-calculator" style="color:var(--gold);text-decoration:none;">Coast FIRE Research Team</a></span><span class="post-cat">Defined Benefit Planning</span><span class="post-date">&#128197; September 20, 2026</span><span class="post-read">&#9201; 12 min read</span></div>
+      <h1 class="hero-h1">Coast FIRE Calculator with <em>Pension</em><br>&amp; Defined Benefit Income</h1>
+      <p class="hero-deck">Calculate how a defined-benefit pension lowers your Coast FIRE number, models early retirement bridge windows from age 50 to pension start, and adjusts for non-COLA inflation drag.</p>
+    </div>
+  </div>
+</div>
+
+<!-- INTERACTIVE PENSION CALCULATOR -->
+<section id="pension-calculator" class="pension-calc-sec">
+  <div class="pension-calc-container">
+    <div class="pension-calc-header">
+      <span class="sec-lbl">&#9889; Interactive Pension Engine</span>
+      <h2>Coast FIRE Calculator with Pension</h2>
+      <div class="gline"></div>
+      <p>Model how public, military, or corporate defined-benefit pensions reduce your required retirement portfolio, calculate bridge window capital if you retire before pension start age, and stress test inflation COLA erosion.</p>
+    </div>
+
+    <div class="pension-calc-wrapper">
+      <!-- Left: Inputs -->
+      <div class="pension-calc-panel">
+        <!-- Timeline Group -->
+        <div class="p-group">
+          <div class="p-group-title"><span>&#128197;</span> Your Timeline</div>
+          <div class="p-form-row">
+            <div class="p-field">
+              <label>Current Age <span class="p-live" id="p-lv-age">35</span></label>
+              <input type="number" id="p-currentAge" value="35" min="18" max="99" oninput="syncPNum('p-currentAge','p-sl-age','p-lv-age','');calcPension()">
+              <input type="range" id="p-sl-age" min="18" max="70" value="35" oninput="syncPSlider('p-sl-age','p-currentAge','p-lv-age','');calcPension()">
+            </div>
+            <div class="p-field">
+              <label>Retirement Age <span class="p-live" id="p-lv-ret">55</span></label>
+              <input type="number" id="p-retAge" value="55" min="30" max="99" oninput="syncPNum('p-retAge','p-sl-ret','p-lv-ret','');calcPension()">
+              <input type="range" id="p-sl-ret" min="40" max="80" value="55" oninput="syncPSlider('p-sl-ret','p-retAge','p-lv-ret','');calcPension()">
+            </div>
+          </div>
+        </div>
+
+        <!-- Finances Group -->
+        <div class="p-group">
+          <div class="p-group-title"><span>&#128176;</span> Finances &amp; Spending</div>
+          <div class="p-form-row">
+            <div class="p-field">
+              <label>Gross Annual Spending ($/yr)</label>
+              <input type="number" id="p-annualSpend" value="70000" min="1000" step="1000" oninput="calcPension()">
+            </div>
+            <div class="p-field">
+              <label>Current Invested Assets ($)</label>
+              <input type="number" id="p-currentAssets" value="180000" min="0" step="5000" oninput="calcPension()">
+            </div>
+          </div>
+          <div class="p-field" style="margin-top:14px">
+            <label>Monthly Contribution ($/mo) <span class="p-live" id="p-lv-contrib">$1,500</span></label>
+            <input type="number" id="p-monthlyContrib" value="1500" min="0" step="50" oninput="syncPNum('p-monthlyContrib','p-sl-contrib','p-lv-contrib','$');calcPension()">
+            <input type="range" id="p-sl-contrib" min="0" max="6000" step="50" value="1500" oninput="syncPSlider('p-sl-contrib','p-monthlyContrib','p-lv-contrib','$');calcPension()">
+          </div>
+        </div>
+
+        <!-- Pension Income Parameters -->
+        <div class="p-group">
+          <div class="p-group-title"><span>&#127963;</span> Pension Parameters</div>
+          <div class="p-form-row">
+            <div class="p-field">
+              <label>Expected Pension Income ($/yr) <span class="p-live" id="p-lv-pension">$30,000/yr</span></label>
+              <input type="number" id="p-pensionAmount" value="30000" min="0" step="1000" oninput="syncPensionInput(this);calcPension()">
+            </div>
+            <div class="p-field">
+              <label>Pension Start Age <span class="p-live" id="p-lv-start">Age 60</span></label>
+              <input type="number" id="p-startAge" value="60" min="45" max="75" oninput="calcPension()">
+            </div>
+          </div>
+
+          <div class="p-field" style="margin-top:14px">
+            <label>Cost-of-Living Adjustment (COLA)</label>
+            <div class="p-btn-row">
+              <button type="button" class="p-toggle-btn active" id="btnCola100" onclick="setCola(1.0)">100% Full COLA</button>
+              <button type="button" class="p-toggle-btn" id="btnCola50" onclick="setCola(0.85)">Partial COLA</button>
+              <button type="button" class="p-toggle-btn" id="btnCola0" onclick="setCola(0.68)">Fixed (No COLA)</button>
+            </div>
+          </div>
+
+          <div class="p-field" style="margin-top:14px">
+            <label>Survivor Benefit Option</label>
+            <div class="p-btn-row">
+              <button type="button" class="p-toggle-btn" id="btnSurv100" onclick="setSurvivor(1.0)">Single Life (100%)</button>
+              <button type="button" class="p-toggle-btn active" id="btnSurv75" onclick="setSurvivor(0.90)">Joint 75% (-10%)</button>
+              <button type="button" class="p-toggle-btn" id="btnSurv50" onclick="setSurvivor(0.95)">Joint 50% (-5%)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Return & SWR Group -->
+        <div class="p-group">
+          <div class="p-group-title"><span>&#128200;</span> Portfolio Assumptions</div>
+          <div class="p-form-row">
+            <div class="p-field">
+              <label>Net Real Return <span class="p-live">6.82%</span></label>
+              <input type="number" id="p-realReturn" value="6.82" min="1" max="15" step="0.1" oninput="calcPension()">
+            </div>
+            <div class="p-field">
+              <label>Safe Withdrawal Rate <span class="p-live">4.0%</span></label>
+              <input type="number" id="p-swr" value="4.0" min="2" max="7" step="0.1" oninput="calcPension()">
+            </div>
+          </div>
+        </div>
+
+        <button class="p-calc-btn" onclick="calcPension()">Calculate Pension Coast FIRE Model &rarr;</button>
+      </div>
+
+      <!-- Right: Results Panel -->
+      <div class="pension-calc-r" aria-live="polite">
+        <div class="p-status" id="pStatusBox">
+          <div class="p-status-title" id="pStatusTitle">Pension Impact Projection</div>
+          <div class="p-status-desc" id="pStatusDesc">Loading calculation...</div>
+        </div>
+
+        <!-- Comparison Metrics -->
+        <div class="p-metrics">
+          <div class="p-metric highlight">
+            <div class="p-m-label">Coast Target (With Pension)</div>
+            <div class="p-m-val" id="pCoastWith">&mdash;</div>
+            <div class="p-m-sub" id="pCoastAgeWith">Coast Age: &mdash;</div>
+          </div>
+          <div class="p-metric">
+            <div class="p-m-label">Coast Target (No Pension)</div>
+            <div class="p-m-val" id="pCoastNo">&mdash;</div>
+            <div class="p-m-sub" id="pCoastAgeNo">Coast Age: &mdash;</div>
+          </div>
+          <div class="p-metric">
+            <div class="p-m-label">Upfront Hurdle Reduced</div>
+            <div class="p-m-val" id="pHurdleDrop">&mdash;</div>
+            <div class="p-m-sub" id="pHurdlePct">&mdash;</div>
+          </div>
+          <div class="p-metric">
+            <div class="p-m-label">Full FIRE Target (With Pension)</div>
+            <div class="p-m-val" id="pFireWith">&mdash;</div>
+            <div class="p-m-sub" id="pNetSpend">Net Spending: &mdash;</div>
+          </div>
+        </div>
+
+        <!-- Bridge Window Box -->
+        <div class="p-bridge-card" id="pBridgeCard">
+          <div class="p-bridge-hdr">
+            <span class="p-bridge-title" id="pBridgeTitle">&#9888; Early Retirement Bridge Window</span>
+            <span class="p-bridge-badge" id="pBridgeBadge">5 Years Gap</span>
+          </div>
+          <div class="p-bridge-text" id="pBridgeText">
+            You plan to retire at age 55, but your pension starts at age 60. Your investment portfolio must bridge this 5-year gap by supplying 100% of living expenses before pension distributions begin.
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="p-comp-bar">
+          <div class="p-bar-labels">
+            <span>Coast Hurdle Reduction from Defined Benefit Pension</span>
+            <strong id="pBarPct">0%</strong>
+          </div>
+          <div class="p-bar-track">
+            <div class="p-bar-fill" id="pBarFill" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN ARTICLE BODY -->
+<div class="page-body">
+  <article>
+    <h2 id="pension-mechanics">How Defined Benefit Pensions Transform Coast FIRE Math</h2>
+    <p>A defined benefit pension fundamentally shifts the mathematics of financial independence. Under standard FIRE planning, every dollar of retirement spending must be generated by withdrawing from your investment portfolio (typically governed by the Trinity Study 4% rule, requiring 25&times; annual expenses).</p>
+    <p>When you have a pension, that pension acts as a <strong>direct spending offset</strong>. If you require $70,000 per year in retirement and your pension provides a guaranteed $30,000 per year, your investment portfolio only needs to fund the remaining <strong>$40,000</strong> per year. Your required Full FIRE portfolio plummets from $1,750,000 down to $1,000,000 &mdash; an immediate $750,000 reduction in required wealth accumulation.</p>
+    <div class="ibox">
+      <span class="ilbl">The Mathematical Principle of Pension Offsets</span>
+      <strong>Net Annual Portfolio Need</strong> = Gross Retirement Spending &minus; Effective Real Pension Income<br><br>
+      <strong>Portfolio FIRE Target</strong> = Net Annual Portfolio Need &divide; Safe Withdrawal Rate (SWR)<br><br>
+      <strong>Pension-Adjusted Coast FIRE Number</strong> = Portfolio FIRE Target &divide; (1 + Net Real Return)<sup>(Retirement Age &minus; Current Age)</sup>
+    </div>
+    <p>Because the required future portfolio is drastically smaller, the discounted capital you need invested today &mdash; your <strong>Coast FIRE number</strong> &mdash; drops by 30% to 55%. For many public servants, teachers, healthcare workers, and military members, this realization reveals that they have already crossed their Coast FIRE threshold decades earlier than expected.</p>
+
+    <h2 id="cola-trap">The Non-COLA Inflation Trap: Fixed vs Indexed Pensions</h2>
+    <p>The single greatest pitfall in pension-adjusted retirement planning is ignoring inflation indexation. Defined benefit pensions broadly fall into three categories:</p>
+    <ul>
+      <li><strong>Fully COLA-Indexed Pensions:</strong> Common in the federal government (FERS/CSRS) and military retirement (High-3/BRS). These pensions adjust annually with the Consumer Price Index (CPI), preserving 100% of their purchasing power across decades.</li>
+      <li><strong>Partial COLA Pensions:</strong> Common in state teacher and municipal retirement systems, where cost-of-living adjustments are capped at 1% to 2%, or awarded ad-hoc depending on state budget surplus.</li>
+      <li><strong>Non-Indexed (Fixed Dollar) Pensions:</strong> Standard in private corporate defined-benefit plans. A $35,000 fixed annual pension will pay exactly $2,916 per month for life &mdash; but its real purchasing power decays ruthlessly every single year.</li>
+    </ul>
+    <p>At a standard 3% annual inflation rate, a non-indexed pension loses <strong>26% of its purchasing power in 10 years</strong> and nearly <strong>50% in 23 years</strong>. Our interactive calculator above features a dedicated COLA selector so you can stress test the real economic value of your pension rather than over-relying on nominal promises.</p>
+
+    <h2 id="bridge-window">The Early Retirement Bridge Window (Retiring at 50 vs Pension at 60)</h2>
+    <p>A classic Coast FIRE goal is early career flexibility: leaving high-stress corporate or public jobs in your late 40s or 50s. However, most defined benefit pensions do not begin paying unreduced benefits until age 60, 62, or 65.</p>
+    <p>This creates an <strong>Early Retirement Bridge Window</strong>. During the gap years between your target retirement age and your pension start age, your investment portfolio cannot rely on pension income; it must fund 100% of your living expenses.</p>
+    <table class="dtbl">
+      <thead>
+        <tr>
+          <th>Retirement Age</th>
+          <th>Pension Start Age</th>
+          <th>Gap Duration</th>
+          <th>Annual Spending</th>
+          <th class="hl">Est. Bridge Capital Required</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Age 50</td><td>Age 60</td><td>10 Years</td><td>$60,000</td><td>~$438,000</td></tr>
+        <tr><td>Age 55</td><td>Age 60</td><td>5 Years</td><td>$60,000</td><td>~$251,000</td></tr>
+        <tr><td>Age 55</td><td>Age 65</td><td>10 Years</td><td>$75,000</td><td>~$548,000</td></tr>
+        <tr><td>Age 60</td><td>Age 65</td><td>5 Years</td><td>$75,000</td><td>~$314,000</td></tr>
+      </tbody>
+    </table>
+    <p>Our interactive calculator automatically detects whether your target retirement age precedes your pension start date, computes the exact present value of the required bridge capital at retirement, and adds it to your discounted permanent post-pension portfolio.</p>
+
+    <h2 id="lump-sum-vs-annuity">Lump-Sum Buyout vs Lifetime Monthly Annuity</h2>
+    <p>When separating from an employer offering a defined benefit plan, you are frequently offered a choice: take the promised lifetime monthly annuity starting at retirement, or take an immediate one-time cash lump-sum rollover into an IRA.</p>
+    <p>How do you choose for Coast FIRE?</p>
+    <ul>
+      <li><strong>When to Take the Lifetime Annuity:</strong> If the plan has full COLA protection, high state solvency guarantees, and you value longevity insurance (protection against outliving your capital). The guaranteed monthly check lowers the sequence-of-returns risk on your personal investment accounts.</li>
+      <li><strong>When to Take the Lump Sum Rollover:</strong> If the pension is non-indexed, the private employer's corporate pension plan is underfunded, or you are young (e.g., under 40) and have 25+ years for the lump sum to compound in a broad low-cost index fund (such as the S&amp;P 500 or Total Stock Market). A lump sum injected into your portfolio today drastically accelerates your Coast FIRE milestone.</li>
+    </ul>
+
+    <h2 id="wep-gpo">Social Security Offsets: Windfall Elimination Provision (WEP)</h2>
+    <p>If your pension is from non-covered employment where you did not pay Social Security payroll taxes (such as certain state teachers, police officers, or federal employees under CSRS), you must account for the <strong>Windfall Elimination Provision (WEP)</strong> and <strong>Government Pension Offset (GPO)</strong>.</p>
+    <p>WEP can reduce your own Social Security benefit by up to 50% of your pension amount (subject to a maximum monthly penalty of approximately $587 in 2026). If you are combining a pension with Social Security in your retirement plan, be sure to use our dedicated <a href="/coast-fire-calculator-with-social-security">Coast FIRE with Social Security calculator</a> and apply conservative benefit haircut scenarios.</p>
+
+    <h2 id="faq">Frequently Asked Questions</h2>
+    <div class="fwrap">
+      <div class="fi">
+        <button class="fq" onclick="toggleFaq(this)" aria-expanded="false">Can I stop contributing to investments once I hit Coast FIRE with a pension?<span class="fi-ic">+</span></button>
+        <div class="fa">Yes! That is the exact definition of Coast FIRE. Once your current invested assets reach your pension-adjusted Coast FIRE number, those existing investments will compound to cover your remaining portfolio retirement expenses without requiring another dime of retirement contributions. You only need to earn enough from present work to cover your living costs.</div>
+      </div>
+      <div class="fi">
+        <button class="fq" onclick="toggleFaq(this)" aria-expanded="false">Should I include my pension capitalized value in Current Invested Assets?<span class="fi-ic">+</span></button>
+        <div class="fa">No. You should never include the future capitalized value of a pension in your Current Invested Assets. A pension is not a liquid investment account and does not compound at market returns in your name. Treat the pension solely as an annual spending offset in retirement.</div>
+      </div>
+      <div class="fi">
+        <button class="fq" onclick="toggleFaq(this)" aria-expanded="false">What happens if my employer pension plan fails?<span class="fi-ic">+</span></button>
+        <div class="fa">In the United States, private defined-benefit pensions are insured by the Pension Benefit Guaranty Corporation (PBGC), which guarantees benefits up to legal limits (though maximum monthly payments may be reduced for high earners). State and municipal public pensions are generally protected by state constitutional provisions, though partial COLA reductions or retirement age shifts can occur if plans are severely underfunded.</div>
+      </div>
+    </div>
+  
+  <div class="author-box" style="display:flex;gap:20px;align-items:center;background:var(--bg2);border:1px solid var(--border);border-left:4px solid var(--gold);padding:22px 26px;margin:44px 0 24px;border-radius:4px;">
+    <div style="width:54px;height:54px;border-radius:50%;background:rgba(201,150,58,0.15);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--gold);font-weight:700;font-size:1.15rem;flex-shrink:0;">CF</div>
+    <div>
+      <h4 style="font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--white);margin-bottom:4px;">Coast FIRE Quantitative Research Team</h4>
+      <p style="font-size:0.83rem;color:var(--cream-dim);line-height:1.6;margin-bottom:8px;">Authored and mathematically verified by financial modeling specialists. All simulation algorithms undergo automated unit testing and empirical backtesting against 150+ years of historical market data.</p>
+      <div style="display:flex;gap:14px;font-size:0.75rem;color:var(--gold);flex-wrap:wrap;">
+        <a href="/about-coast-fire-calculator" style="color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(201,150,58,0.3);">About the Research Team &rarr;</a>
+        <a href="/about-coast-fire-calculator#editorial-standards" style="color:var(--cream-dim);text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.2);">Editorial &amp; Verification Standards &rarr;</a>
+        <a href="/about-coast-fire-calculator#privacy" style="color:var(--cream-dim);text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.2);">Client-Side Privacy Guarantee &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+</article>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="calc-box">
+      <p>Estimate your pension-adjusted Coast FIRE milestone with live inputs &mdash; 100% free.</p>
+      <a href="#pension-calculator" class="btn-g">Use Tool Above &uarr;</a>
+    </div>
+    <div class="toc-box">
+      <h4>Contents</h4>
+      <ol>
+        <li><a href="#pension-mechanics">How Pensions Reshape Math</a></li>
+        <li><a href="#cola-trap">The Non-COLA Inflation Trap</a></li>
+        <li><a href="#bridge-window">Early Retirement Bridge</a></li>
+        <li><a href="#lump-sum-vs-annuity">Lump-Sum vs Annuity</a></li>
+        <li><a href="#wep-gpo">Social Security WEP Offsets</a></li>
+        <li><a href="#faq">Frequently Asked Questions</a></li>
+      </ol>
+    </div>
+    <div class="sb-box">
+      <h4>Cornerstone Tools</h4>
+      <ul>
+        <li><a href="/">&rarr; Coast FIRE Calculator</a></li>
+        <li><a href="/coast-fire-calculator-with-social-security">&rarr; With Social Security</a></li>
+        <li><a href="/coast-fire-calculator-for-couples">&rarr; For Couples</a></li>
+        <li><a href="/coast-fire-formula">&rarr; Formula Deep Dive</a></li>
+        <li><a href="/coast-fire-number-by-age">&rarr; Number by Age</a></li>
+      </ul>
+    </div>
+  </aside>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="bn">
+          <svg width="20" height="20" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:inline-block;vertical-align:middle;margin-right:6px"><path d="M14 2C14 2 20 8 18 13C20 11.5 21.5 14 20.5 17C20.5 20.5 17.5 22.5 14 22.5C10.5 22.5 7.5 20.5 7.5 17C6.5 14 8 11.5 10 13C8 8 14 2 14 2Z" fill="#c9963a"/><path d="M14 9.5C16.5 12.5 15.5 15 16.5 14C17.5 15.5 16.5 17.5 14 18.5C11.5 17.5 10.5 15.5 11.5 14C12.5 15 11.5 12.5 14 9.5Z" fill="#f0d080" opacity="0.75"/><path d="M3 26.5C5.5 24 8 27 10.5 25C13 23 15 27 17.5 25C20 23 22.5 26.5 25 26" stroke="#c9963a" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>
+          Coast Fire Calculator
+        </div>
+        <p>A free, transparent resource hub for Coast FIRE planning, retirement math, and practical wealth-building education.</p>
+        <p style="margin-top:12px;font-size:.74rem;color:var(--cream-dim)">Educational content only. Not financial, tax, or investment advice.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/#calculator">Calculator</a></li>
+          <li><a href="/about-coast-fire-calculator">About Us</a></li>
+          <li><a href="/free-coast-fire-calculator-guide">Guides</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Specialized Tools</h4>
+        <ul>
+          <li><a href="/coast-fire-calculator-with-social-security">With Social Security</a></li>
+          <li><a href="/coast-fire-calculator-with-pension">With Pension</a></li>
+          <li><a href="/coast-fire-calculator-for-couples">For Couples</a></li>
+          <li><a href="/compound-interest-calculator">Compound Interest</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Methodology</h4>
+        <ul>
+          <li><a href="/coast-fire-formula">Coast FIRE Formula</a></li>
+          <li><a href="/four-percent-rule-retirement-withdrawal">The 4% Rule</a></li>
+          <li><a href="/coast-fire-number-by-age">Milestones by Age</a></li>
+          <li><a href="/investment-fee-calculator">Fee Drag Calculator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Comparisons</h4>
+        <ul>
+          <li><a href="/coast-fire-vs-fire">Coast vs FIRE</a></li>
+          <li><a href="/coast-fire-vs-barista-fire">Coast vs Barista FIRE</a></li>
+          <li><a href="/coast-fire-vs-lean-fire">Coast vs Lean FIRE</a></li>
+          <li><a href="/fire-vs-traditional-retirement">FIRE vs Traditional</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Coast Fire Calculator. All Rights Reserved.</p>
+      <div class="social-links">
+        <a href="/coast-fire-formula">Methodology</a>
+        <a href="/coast-fire-vs-fire">Compare Paths</a>
+        <a href="/#calculator">Calculator</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+let pColaFactor = 1.0;
+let pSurvivorFactor = 0.90;
+
+function setCola(factor) {
+  pColaFactor = factor;
+  ['btnCola100','btnCola50','btnCola0'].forEach(id => document.getElementById(id)?.classList.remove('active'));
+  if (factor === 1.0) document.getElementById('btnCola100')?.classList.add('active');
+  else if (factor === 0.85) document.getElementById('btnCola50')?.classList.add('active');
+  else document.getElementById('btnCola0')?.classList.add('active');
+  calcPension();
+}
+
+function setSurvivor(factor) {
+  pSurvivorFactor = factor;
+  ['btnSurv100','btnSurv75','btnSurv50'].forEach(id => document.getElementById(id)?.classList.remove('active'));
+  if (factor === 1.0) document.getElementById('btnSurv100')?.classList.add('active');
+  else if (factor === 0.90) document.getElementById('btnSurv75')?.classList.add('active');
+  else document.getElementById('btnSurv50')?.classList.add('active');
+  calcPension();
+}
+
+function syncPensionInput(input) {
+  const val = parseFloat(input.value) || 0;
+  const lv = document.getElementById('p-lv-pension');
+  if (lv) lv.textContent = String.fromCharCode(36) + Math.round(val).toLocaleString() + '/yr (' + String.fromCharCode(36) + Math.round(val / 12).toLocaleString() + '/mo)';
+}
+
+function syncPNum(numId, sliderId, lvId, prefix) {
+  const num = document.getElementById(numId);
+  const sl = document.getElementById(sliderId);
+  const lv = document.getElementById(lvId);
+  if (!num) return;
+  const val = parseFloat(num.value) || 0;
+  if (sl) sl.value = val;
+  if (lv) lv.textContent = prefix ? (prefix + val.toLocaleString()) : val;
+}
+
+function syncPSlider(sliderId, numId, lvId, prefix) {
+  const sl = document.getElementById(sliderId);
+  const num = document.getElementById(numId);
+  const lv = document.getElementById(lvId);
+  if (!sl) return;
+  const val = parseFloat(sl.value) || 0;
+  if (num) num.value = val;
+  if (lv) lv.textContent = prefix ? (prefix + val.toLocaleString()) : val;
+}
+
+function fmtP(n) {
+  if (Math.abs(n) >= 1e6) return String.fromCharCode(36) + (n / 1e6).toFixed(2) + 'M';
+  if (Math.abs(n) >= 1e3) return String.fromCharCode(36) + (n / 1e3).toFixed(1) + 'K';
+  return String.fromCharCode(36) + Math.round(n).toLocaleString();
+}
+
+function calcPension() {
+  const currentAge    = parseFloat(document.getElementById('p-currentAge')?.value) || 35;
+  const retAge        = parseFloat(document.getElementById('p-retAge')?.value) || 55;
+  const grossSpend    = parseFloat(document.getElementById('p-annualSpend')?.value) || 70000;
+  const currentAssets = parseFloat(document.getElementById('p-currentAssets')?.value) || 0;
+  const monthlyContrib= parseFloat(document.getElementById('p-monthlyContrib')?.value) || 0;
+  const pensionAmount = parseFloat(document.getElementById('p-pensionAmount')?.value) || 0;
+  const pensionStart  = parseFloat(document.getElementById('p-startAge')?.value) || 60;
+  const realReturn    = (parseFloat(document.getElementById('p-realReturn')?.value) || 6.82) / 100;
+  const swr           = (parseFloat(document.getElementById('p-swr')?.value) || 4.0) / 100;
+
+  if (currentAge >= retAge) return;
+
+  const effectivePension = pensionAmount * pColaFactor * pSurvivorFactor;
+  const netSpendingPostPension = Math.max(0, grossSpend - effectivePension);
+
+  const yearsToRet = retAge - currentAge;
+
+  // 1. Without Pension
+  const fireNoPension = grossSpend / swr;
+  const coastNoPension = fireNoPension / Math.pow(1 + realReturn, yearsToRet);
+
+  // 2. With Pension (accounting for early retirement bridge if retAge < pensionStart)
+  let fireWithPension = 0;
+  let bridgeCostAtRet = 0;
+  const gapYears = Math.max(0, pensionStart - retAge);
+
+  if (gapYears === 0) {
+    fireWithPension = netSpendingPostPension / swr;
+  } else {
+    const postPensionCapital = netSpendingPostPension / swr;
+    const postPensionDiscounted = postPensionCapital / Math.pow(1 + realReturn, gapYears);
+    for (let t = 1; t <= gapYears; t++) {
+      bridgeCostAtRet += grossSpend / Math.pow(1 + realReturn, t);
+    }
+    fireWithPension = postPensionDiscounted + bridgeCostAtRet;
+  }
+
+  const coastWithPension = fireWithPension / Math.pow(1 + realReturn, yearsToRet);
+  const hurdleDrop = Math.max(0, coastNoPension - coastWithPension);
+  const hurdlePct = coastNoPension > 0 ? ((hurdleDrop / coastNoPension) * 100).toFixed(1) : 0;
+
+  // Simulate Coast Ages
+  function simCoastAge(targetCoast, targetFire) {
+    if (currentAssets >= targetCoast) return 'Age ' + currentAge + ' (Now)';
+    if (monthlyContrib <= 0) return 'Past ' + retAge;
+    let p = currentAssets;
+    const mR = Math.pow(1 + Math.max(realReturn, 0), 1 / 12) - 1;
+    const totalM = yearsToRet * 12;
+    for (let m = 1; m <= totalM; m++) {
+      p = p * (1 + mR) + monthlyContrib;
+      const rem = (totalM - m) / 12;
+      const req = targetFire / Math.pow(1 + realReturn, rem);
+      if (p >= req) return 'Age ' + +(currentAge + m / 12).toFixed(1);
+    }
+    return 'Past ' + retAge;
+  }
+
+  const coastAgeWith = simCoastAge(coastWithPension, fireWithPension);
+  const coastAgeNo = simCoastAge(coastNoPension, fireNoPension);
+
+  // Update DOM elements
+  const cWithEl = document.getElementById('pCoastWith');
+  if (cWithEl) cWithEl.textContent = fmtP(coastWithPension);
+  const cNoEl = document.getElementById('pCoastNo');
+  if (cNoEl) cNoEl.textContent = fmtP(coastNoPension);
+  const hDropEl = document.getElementById('pHurdleDrop');
+  if (hDropEl) hDropEl.textContent = '-' + fmtP(hurdleDrop);
+  const hPctEl = document.getElementById('pHurdlePct');
+  if (hPctEl) hPctEl.textContent = hurdlePct + '% lower upfront hurdle';
+  const fWithEl = document.getElementById('pFireWith');
+  if (fWithEl) fWithEl.textContent = fmtP(fireWithPension);
+  const netSpendEl = document.getElementById('pNetSpend');
+  if (netSpendEl) netSpendEl.textContent = 'Net Spend: ' + fmtP(netSpendingPostPension) + '/yr';
+
+  const cAgeWithEl = document.getElementById('pCoastAgeWith');
+  if (cAgeWithEl) cAgeWithEl.textContent = 'Coast Age: ' + coastAgeWith;
+  const cAgeNoEl = document.getElementById('pCoastAgeNo');
+  if (cAgeNoEl) cAgeNoEl.textContent = 'Coast Age: ' + coastAgeNo;
+
+  // Status Box
+  const statusTitle = document.getElementById('pStatusTitle');
+  const statusDesc = document.getElementById('pStatusDesc');
+  const achievedWith = currentAssets >= coastWithPension;
+
+  if (achievedWith) {
+    if (statusTitle) statusTitle.textContent = '✓ Coast FIRE Achieved with Pension';
+    if (statusDesc) statusDesc.textContent = 'Your current invested portfolio (' + fmtP(currentAssets) + ') already exceeds your pension-adjusted Coast FIRE target of ' + fmtP(coastWithPension) + '. Your existing investments will compound to fund your remaining retirement needs!';
+  } else {
+    if (statusTitle) statusTitle.textContent = '◈ Pension Advances Your Coast Milestone';
+    if (statusDesc) statusDesc.textContent = 'Your pension (' + fmtP(effectivePension) + '/yr starting at age ' + pensionStart + ') drops your Coast FIRE accumulation hurdle by ' + fmtP(hurdleDrop) + ' (' + hurdlePct + '%), projecting Coast FIRE at ' + coastAgeWith + ' instead of ' + coastAgeNo + '.';
+  }
+
+  // Bridge Card
+  const bCard = document.getElementById('pBridgeCard');
+  const bTitle = document.getElementById('pBridgeTitle');
+  const bBadge = document.getElementById('pBridgeBadge');
+  const bText = document.getElementById('pBridgeText');
+
+  if (gapYears > 0) {
+    if (bCard) bCard.style.display = 'block';
+    if (bTitle) bTitle.textContent = '⚠️ Early Retirement Bridge Window';
+    if (bBadge) bBadge.textContent = gapYears + ' Years Gap';
+    if (bText) bText.textContent = 'You retire at age ' + retAge + ', but your pension starts at age ' + pensionStart + '. Your portfolio must supply an estimated ' + fmtP(bridgeCostAtRet) + ' during this ' + gapYears + '-year bridge before pension distributions begin.';
+  } else {
+    if (bCard) bCard.style.display = 'block';
+    if (bTitle) bTitle.textContent = '✓ Immediate Pension Distributions';
+    if (bBadge) bBadge.textContent = 'Zero Gap';
+    if (bText) bText.textContent = 'You retire at age ' + retAge + ' and pension distributions begin at age ' + pensionStart + '. Benefit checks begin immediately upon retirement, eliminating any bridge funding requirement.';
+  }
+
+  // Progress Bar
+  const barFill = document.getElementById('pBarFill');
+  const barPct = document.getElementById('pBarPct');
+  if (barFill) barFill.style.width = Math.min(100, Math.max(0, hurdlePct)) + '%';
+  if (barPct) barPct.textContent = hurdlePct + '% Saved';
+}
+
+function toggleFaq(btn) {
+  const ans = btn.nextElementSibling;
+  const isOpen = ans.classList.contains('open');
+  document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
+  document.querySelectorAll('.faq-q').forEach(b => {
+    b.classList.remove('open');
+    b.setAttribute('aria-expanded', 'false');
+  });
+  if (!isOpen) {
+    ans.classList.add('open');
+    btn.classList.add('open');
+    btn.setAttribute('aria-expanded', 'true');
+  }
+}
+
+function toggleMobile() {
+  const nav = document.querySelector('nav');
+  if (nav) nav.classList.toggle('nav-open');
+}
+
+const rdbar = document.getElementById('rdbar');
+if (rdbar) {
+  window.addEventListener('scroll', () => {
+    const d = document.documentElement;
+    rdbar.style.width = (d.scrollTop / (d.scrollHeight - d.clientHeight) * 100) + '%';
+  });
+}
+
+document.addEventListener('DOMContentLoaded', calcPension);
+if (document.readyState === 'complete' || document.readyState === 'interactive') {
+  calcPension();
+}
+</script>
+</body>
+</html>

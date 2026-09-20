@@ -1,0 +1,475 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.svg">
+    <meta name="theme-color" content="#0b0f14">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Investment Fee Calculator | How Much Are Fees Costing You?</title>
+<meta name="description" content="Free investment fee calculator. See how much mutual fund fees and expense ratios are costing you over time. Calculate the true cost of high fees.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&q=80&auto=format&fit=crop">
+<link rel="sitemap" type="application/xml" href="https://coast-firecalculator.com/sitemap.xml">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://coast-firecalculator.com/investment-fee-calculator">
+<meta property="og:url" content="https://coast-firecalculator.com/investment-fee-calculator">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Investment Fee Calculator | How Much Are Fees Costing You?">
+<meta property="og:description" content="Free investment fee calculator. See how much mutual fund fees and expense ratios are costing you over time. Calculate the true cost of high fees.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0b0f14;--bg2:#111720;--bg3:#16202b;--gold:#c9963a;--gold-light:#e8b96a;--gold-dim:#7a5a20;--cream:#f0e8d8;--cream-dim:#a89880;--white:#f7f4ef;--red:#c0392b;--green:#27ae60;--border:rgba(201,150,58,0.18);--border2:rgba(255,255,255,0.06);--nav-h:64px}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--cream);font-family:'DM Sans',sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden}
+  body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:1000;opacity:.35}
+  nav{position:fixed;top:0;width:100%;z-index:9999;background:#fff;border-bottom:1px solid #e2e2e2;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+  .nav-inner{max-width:1200px;margin:0 auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:var(--nav-h)}
+  .nav-logo .fl{font-size:1.15rem}
+  .nav-logo{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:#111;text-decoration:none;display:flex;align-items:center;gap:7px;white-space:nowrap}
+  .nav-links{list-style:none;display:flex;align-items:center;position:absolute;left:50%;transform:translateX(-50%)}
+  .nav-links>li{position:relative}
+  .nav-links>li>a,.nav-links>li>button{display:flex;align-items:center;gap:4px;padding:0 17px;height:var(--nav-h);color:#1a1a1a;font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:500;letter-spacing:.11em;text-transform:uppercase;text-decoration:none;border:none;background:none;cursor:pointer;white-space:nowrap;transition:color .2s}
+  .nav-links>li>a:hover,.nav-links>li>button:hover,.nav-links>li>a.active{color:#c9963a}
+  .chev{font-size:.55rem;transition:transform .25s;display:inline-block}
+  .nav-links>li:hover .chev{transform:rotate(180deg)}
+  .nav-drop{display:none;position:absolute;top:var(--nav-h);left:50%;transform:translateX(-50%);background:#fff;border:1px solid #e2e2e2;border-top:3px solid #c9963a;box-shadow:0 10px 36px rgba(0,0,0,.11);min-width:780px;padding:30px 32px;grid-template-columns:repeat(3,1fr);gap:26px;z-index:9999}
+  .nav-links>li:hover .nav-drop{display:grid}
+  .nav-drop.tools-drop{min-width:420px;grid-template-columns:repeat(2,1fr)}
+  .dc h5{font-family:'DM Sans',sans-serif;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:#c9963a;font-weight:600;margin-bottom:10px;padding-bottom:7px;border-bottom:1px solid #f0f0f0}
+  .dc ul{list-style:none}.dc ul li{margin-bottom:6px}
+  .dc ul li a{font-size:.8rem;color:#444;text-decoration:none;transition:color .2s,padding .15s;display:block;font-family:'DM Sans',sans-serif;font-weight:300}
+  .dc ul li a:hover{color:#c9963a;padding-left:4px}
+  .nav-right{display:flex;align-items:center}
+  .nav-burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;background:none;border:none}
+  .nav-burger span{display:block;width:22px;height:2px;background:#111}
+  .container{max-width:1200px;margin:0 auto;padding:0 48px}
+  .section-label{font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:13px;display:block}
+  h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,3.6rem);line-height:1.1;font-weight:700;color:var(--white);letter-spacing:-.02em}
+  h1 em{color:var(--gold);font-style:italic}
+  h2{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,2.4vw,2.4rem);font-weight:700;color:var(--white);letter-spacing:-.02em;line-height:1.2}
+  h3{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:600;color:var(--white);margin-bottom:10px}
+  p{color:var(--cream-dim);margin-bottom:13px}
+  p:last-child{margin-bottom:0}
+  .gold-line{width:52px;height:2px;background:var(--gold);margin:14px 0 24px}
+  .btn-primary{background:var(--gold);color:var(--bg);padding:13px 32px;text-decoration:none;font-weight:500;font-size:.84rem;letter-spacing:.08em;text-transform:uppercase;transition:all .25s;display:inline-block;border-radius:2px}
+  .btn-primary:hover{background:var(--gold-light);transform:translateY(-2px)}
+  .btn-outline{border:1px solid var(--border);color:var(--cream-dim);padding:13px 32px;text-decoration:none;font-size:.84rem;letter-spacing:.08em;text-transform:uppercase;transition:all .25s;display:inline-block;border-radius:2px}
+  .btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+  .tool-hero{min-height:480px;display:flex;align-items:center;padding:calc(var(--nav-h)+60px) 0 60px;position:relative;overflow:hidden;background-image:url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1400&q=80&auto=format&fit=crop');background-size:cover;background-position:center}
+  .tool-hero::before{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(11,15,20,.97) 0%,rgba(11,15,20,.75) 60%,rgba(11,15,20,.4) 100%)}
+  .tool-hero .container{position:relative;z-index:1}
+  .hero-text{max-width:620px}
+  .hero-sub{font-size:.98rem;color:var(--cream-dim);max-width:520px;margin:0 0 30px;line-height:1.8}
+  .hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+  .breadcrumb{padding:16px 0;border-bottom:1px solid var(--border2)}
+  .breadcrumb-inner{max-width:1200px;margin:0 auto;padding:0 48px;font-size:.75rem;color:var(--cream-dim);display:flex;gap:8px;align-items:center}
+  .breadcrumb-inner a{color:var(--cream-dim);text-decoration:none;transition:color .2s}
+  .breadcrumb-inner a:hover{color:var(--gold)}
+  .breadcrumb-sep{color:var(--gold-dim)}
+  #calculator{padding:80px 0;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+  .calc-layout{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;margin-top:40px}
+  .calc-form{background:var(--bg3);padding:36px;border:1px solid var(--border2)}
+  .field{margin-bottom:18px}
+  label{display:block;font-size:.73rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cream-dim);margin-bottom:6px;font-weight:500}
+  input[type="number"]{width:100%;background:var(--bg);border:1px solid var(--border2);color:var(--cream);padding:10px 13px;font-family:'DM Sans',sans-serif;font-size:.92rem;outline:none;transition:border-color .2s;-moz-appearance:textfield}
+  input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none}
+  input[type="number"]:focus{border-color:var(--gold)}
+  .input-suffix{position:relative}
+  .input-suffix input{padding-right:34px}
+  .suffix-label{position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:.8rem}
+  .calc-btn{width:100%;background:var(--gold);color:var(--bg);border:none;padding:14px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;font-size:.84rem;letter-spacing:.12em;text-transform:uppercase;margin-top:8px;transition:all .25s;border-radius:2px}
+  .calc-btn:hover{background:var(--gold-light)}
+  .results-panel{display:flex;flex-direction:column;gap:16px}
+  .fee-comparison{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+  .fee-card{padding:24px;border:2px solid var(--border2);text-align:center}
+  .fee-card.low{border-color:var(--green);background:rgba(39,174,96,.05)}
+  .fee-card.high{border-color:var(--red);background:rgba(192,57,43,.05)}
+  .fee-card-title{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:8px}
+  .fee-card-title.low{color:var(--green)}
+  .fee-card-title.high{color:var(--red)}
+  .fee-card-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--white);line-height:1.1;margin-bottom:4px}
+  .fee-card-sub{font-size:.78rem;color:var(--cream-dim)}
+  .result-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+  .result-card{background:var(--bg3);padding:20px 22px;border:1px solid var(--border2)}
+  .result-label{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cream-dim);margin-bottom:4px}
+  .result-value{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--gold);font-weight:600}
+  .fee-lost{background:var(--bg3);padding:24px;border:2px solid var(--red);text-align:center;display:none}
+  .fee-lost.show{display:block}
+  .fee-lost-num{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:700;color:var(--red);margin-bottom:4px}
+  .fee-lost-label{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cream-dim)}
+  .chart-box{background:var(--bg3);padding:24px;border:1px solid var(--border2)}
+  .chart-box h4{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--cream-dim);margin-bottom:16px}
+  /* FEE TABLE */
+  .fee-ref-table{width:100%;border-collapse:collapse;margin-top:32px}
+  .fee-ref-table th{font-family:'DM Sans',sans-serif;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);padding:12px 16px;text-align:left;border-bottom:2px solid var(--border)}
+  .fee-ref-table td{padding:12px 16px;border-bottom:1px solid var(--border2);font-size:.86rem;color:var(--cream-dim)}
+  .fee-ref-table tr:hover td{background:rgba(255,255,255,.02)}
+  #content{padding:80px 0}
+  .content-grid{display:grid;grid-template-columns:1fr 360px;gap:56px;align-items:start}
+  .content-body p{font-size:.92rem;line-height:1.8}
+  .sidebar{background:var(--bg2);border:1px solid var(--border);padding:28px;position:sticky;top:80px}
+  .sidebar h4{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--border2)}
+  .sidebar ul{list-style:none}.sidebar ul li{margin-bottom:10px}
+  .sidebar ul li a{color:var(--cream-dim);text-decoration:none;font-size:.84rem;transition:color .2s}
+  .sidebar ul li a:hover{color:var(--gold)}
+  #faq{padding:80px 0;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+  .faq-list{margin-top:36px}
+  .faq-item{border-bottom:1px solid var(--border2)}
+  .faq-q{width:100%;background:none;border:none;color:var(--white);font-family:'DM Sans',sans-serif;font-size:.93rem;font-weight:400;text-align:left;padding:18px 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;transition:color .2s}
+  .faq-q:hover{color:var(--gold)}
+  .faq-q .fi{color:var(--gold);font-size:1.1rem;flex-shrink:0;transition:transform .3s}
+  .faq-q.open .fi{transform:rotate(45deg)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;font-size:.86rem;color:var(--cream-dim)}
+  .faq-a.open{max-height:400px;padding-bottom:16px}
+  footer{background:var(--bg);border-top:1px solid var(--border);padding:52px 0 28px}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid var(--border2);margin-bottom:26px}
+  .footer-brand .bn{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--gold);margin-bottom:9px}
+  .footer-brand p{font-size:.82rem}
+  .footer-col h4{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cream);margin-bottom:16px;font-weight:500}
+  .footer-col ul{list-style:none}.footer-col ul li{margin-bottom:8px}
+  .footer-col ul li a{color:var(--cream-dim);text-decoration:none;font-size:.82rem;transition:color .2s}
+  .footer-col ul li a:hover{color:var(--gold)}
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center}
+  .footer-bottom p{font-size:.76rem;color:var(--cream-dim);margin:0}.social-links{display:flex;gap:16px}.social-links a{color:var(--cream-dim);text-decoration:none;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;transition:color .2s}.social-links a:hover{color:var(--gold)}
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.visible{opacity:1;transform:none}
+  @media(max-width:960px){
+  .nav-links{display:none}
+  .nav-burger{display:flex}
+  .calc-layout,.content-grid,.nw-cols,.fee-comparison{grid-template-columns:1fr;gap:20px}
+  .result-grid{grid-template-columns:1fr}
+  .container{padding:0 24px}
+  .breadcrumb-inner{padding:0 24px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:28px}
+}
+.nav-logo svg{display:block;flex-shrink:0}.nav-logo .fl{display:none}
+
+  /* ── Phase 14 Accessibility Styles ── */
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--gold) !important; outline-offset: 2px !important; }
+  .skip-link { position: absolute; top: -100px; left: 16px; background: var(--gold); color: #0b0f14; padding: 10px 18px; font-weight: 600; font-size: 0.82rem; letter-spacing: 0.05em; text-transform: uppercase; z-index: 100000; text-decoration: none; border-radius: 0 0 4px 4px; transition: top 0.15s ease-out; }
+  .skip-link:focus, .skip-link:focus-visible { top: 0; outline: 2px solid #fff; }
+
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://coast-firecalculator.com/investment-fee-calculator#webpage",
+      "url": "https://coast-firecalculator.com/investment-fee-calculator",
+      "name": "Investment Fee Calculator | Coast FIRE Calculator",
+      "description": "Free investment fee and expense ratio calculator. Analyze how mutual fund and advisory fees erode compound portfolio growth over decades.",
+      "dateModified": "2026-09-20",
+      "breadcrumb": {
+        "@id": "https://coast-firecalculator.com/investment-fee-calculator#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://coast-firecalculator.com/investment-fee-calculator#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://coast-firecalculator.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculators",
+          "item": "https://coast-firecalculator.com/#calculator"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Investment Fee Calculator",
+          "item": "https://coast-firecalculator.com/investment-fee-calculator"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://coast-firecalculator.com/investment-fee-calculator#app",
+      "name": "Investment Fee Calculator",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free investment fee and expense ratio calculator. Analyze how mutual fund and advisory fees erode compound portfolio growth over decades.",
+      "url": "https://coast-firecalculator.com/investment-fee-calculator",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://coast-firecalculator.com/#organization",
+        "name": "Coast FIRE Calculator",
+        "url": "https://coast-firecalculator.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://coast-firecalculator.com/logo.png",
+          "width": 512,
+          "height": 512
+        }
+      },
+      "featureList": [
+        "Side-by-side expense ratio comparison",
+        "Compounded lost opportunity cost modeling",
+        "Low-cost index fund benchmark suggestions",
+        "Direct impact on Coast FIRE net real returns"
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body> 
+<a href="#calculator" class="skip-link">Skip to Calculator</a>
+
+<nav><div class="nav-inner"><a href="/" class="nav-logo"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M14 2C14 2 20 8 18 13C20 11.5 21.5 14 20.5 17C20.5 20.5 17.5 22.5 14 22.5C10.5 22.5 7.5 20.5 7.5 17C6.5 14 8 11.5 10 13C8 8 14 2 14 2Z" fill="#c9963a"/><path d="M14 9.5C16.5 12.5 15.5 15 16.5 14C17.5 15.5 16.5 17.5 14 18.5C11.5 17.5 10.5 15.5 11.5 14C12.5 15 11.5 12.5 14 9.5Z" fill="#f0d080" opacity="0.75"/><path d="M3 26.5C5.5 24 8 27 10.5 25C13 23 15 27 17.5 25C20 23 22.5 26.5 25 26" stroke="#c9963a" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg> Coast Fire Calculator</a><ul class="nav-links"><li><a href="/">Home</a></li><li><a href="/about-coast-fire-calculator">About Us</a></li><li><a href="/free-coast-fire-calculator-guide">Guides</a></li><li><button>Blog <span class="chev">&#9662;</span></button><div class="nav-drop"><div class="dc"><h5>FIRE</h5><ul><li><a href="/what-is-fire-financial-independence-retire-early">What Is FIRE?</a></li><li><a href="/what-is-coast-fire-guide">Coast FIRE</a></li><li><a href="/lean-fire-retirement-guide">Lean FIRE</a></li><li><a href="/fat-fire-retirement-guide">Fat FIRE</a></li><li><a href="/barista-fire-retirement-guide">Barista FIRE</a></li><li><a href="/fire-strategies-financial-independence">FIRE Strategies</a></li><li><a href="/fire-planning-roadmap">FIRE Planning Roadmap</a></li><li><a href="/fire-vs-traditional-retirement">FIRE vs Traditional Retirement</a></li></ul><h5 class="gap">Investing</h5><ul><li><a href="/stock-market-basics-for-beginners">Stock Market Basics</a></li><li><a href="/investment-portfolio-strategy">Portfolio Strategy</a></li><li><a href="/index-fund-investing-guide">Index Fund Investing</a></li><li><a href="/dividend-investing-guide">Dividend Investing</a></li><li><a href="/long-term-investing-strategy">Long-Term Investing</a></li><li><a href="/investment-risk-management">Risk Management</a></li><li><a href="/asset-allocation-strategy">Asset Allocation</a></li></ul></div><div class="dc"><h5>Retirement</h5><ul><li><a href="/early-retirement-planning-guide">Early Retirement</a></li><li><a href="/retirement-savings-guide">Retirement Savings</a></li><li><a href="/retirement-income-strategies">Retirement Income Strategies</a></li><li><a href="/four-percent-rule-retirement-withdrawal">Withdrawal Strategies (4% Rule)</a></li><li><a href="/retirement-planning-roadmap">Retirement Planning Roadmap</a></li><li><a href="/retirement-accounts-basics">Retirement Accounts Basics</a></li></ul><h5 class="gap">Personal Finance</h5><ul><li><a href="/budgeting-and-saving-guide">Budgeting &amp; Saving</a></li><li><a href="/expense-tracking-guide">Expense Tracking</a></li><li><a href="/debt-management-strategies">Debt Management</a></li><li><a href="/financial-planning-basics">Financial Planning Basics</a></li><li><a href="/healthy-money-habits">Money Habits</a></li><li><a href="/emergency-fund-planning-guide">Emergency Fund Planning</a></li></ul></div><div class="dc"><h5>Wealth Building</h5><ul><li><a href="/passive-income-ideas">Passive Income</a></li><li><a href="/net-worth-growth-strategies">Net Worth Growth</a></li><li><a href="/asset-building-strategies">Asset Building</a></li><li><a href="/multiple-income-streams-guide">Multiple Income Streams</a></li><li><a href="/wealth-building-strategy">Wealth Strategy</a></li><li><a href="/financial-independence-journey">Financial Independence Journey</a></li></ul><h5 class="gap">Tax Optimization</h5><ul><li><a href="/tax-planning-guide">Tax Planning</a></li><li><a href="/reduce-taxes-legally-strategies">Reduce Taxes Legally</a></li><li><a href="/investment-tax-efficiency">Investment Tax Efficiency</a></li><li><a href="/retirement-tax-strategies">Retirement Tax Strategies</a></li><li><a href="/tax-efficient-withdrawal-strategy">Tax-Efficient Withdrawal</a></li><li><a href="/capital-gains-tax-strategies">Capital Gains Strategies</a></li></ul></div></div></li><li><button>Tools <span class="chev">&#9662;</span></button><div class="nav-drop tools-drop"><div class="dc"><h5>Calculators</h5><ul><li><a href="/compound-interest-calculator">Compound Interest Calculator</a></li><li><a href="/fire-number-calculator">FIRE Number Calculator</a></li><li><a href="/savings-rate-calculator">Savings Rate Calculator</a></li></ul></div><div class="dc"><h5>More Tools</h5><ul><li><a href="/retirement-calculator">Retirement Calculator</a></li><li><a href="/net-worth-calculator">Net Worth Calculator</a></li><li><a href="/investment-fee-calculator">Investment Fee Calculator</a></li></ul></div></div></li></ul><div class="nav-right"><button class="nav-burger" onclick="toggleMobile(this)" aria-label="Toggle Navigation Menu" aria-expanded="false"><span></span><span></span><span></span></button></div></div></nav>
+
+<div class="bc" style="max-width:1200px;margin:calc(var(--nav-h) + 18px) auto 0;padding:0 48px;font-size:.78rem;color:var(--cream-dim);">
+  <a href="/" style="color:var(--cream-dim);text-decoration:none;">Home</a>
+  <span style="color:var(--gold-dim);margin:0 7px;">&rsaquo;</span>
+  <a href="/#calculator" style="color:var(--cream-dim);text-decoration:none;">Calculators</a>
+  <span style="color:var(--gold-dim);margin:0 7px;">&rsaquo;</span>
+  <span style="color:var(--gold);">Investment Fee Calculator</span>
+</div>
+
+<div class="breadcrumb"><div class="breadcrumb-inner"><a href="/">Home</a><span class="breadcrumb-sep">&rsaquo;</span><span>Investment Fee Calculator</span></div></div>
+
+<section class="tool-hero"><div class="container"><div class="hero-text"><span class="section-label">&#128184; Free Calculator</span><h1>Investment Fee <em>Calculator</em></h1><p class="hero-sub">Fees are the silent wealth destroyer. See exactly how much your fund's expense ratio is costing you over time &mdash; and how much you'd have with low-cost index funds instead.</p><div class="hero-btns"><a href="#calculator" class="btn-primary">Calculate Fee Impact &#8595;</a><a href="/" class="btn-outline">Coast FIRE Calculator</a></div></div></div></section>
+
+<section id="calculator">
+  <div class="container">
+    <span class="section-label">The Calculator</span>
+    <h2>Investment Fee Calculator</h2>
+    <div class="gold-line"></div>
+    <div class="calc-layout">
+      <div class="calc-form">
+        <div class="field"><label for="feeInit">Initial Investment ($)</label><input type="number" id="feeInit" aria-label="Initial investment principal in dollars" value="50000" min="0"></div>
+        <div class="field"><label>Annual Return Rate (before fees)</label><div class="input-suffix"><input type="number" id="feeReturn" value="10" min="0" max="20" step="0.1"><span class="suffix-label">%</span></div></div>
+        <div class="field"><label>Your Expense Ratio</label><div class="input-suffix"><input type="number" id="feeRatio" value="0.75" min="0" max="3" step="0.01"><span class="suffix-label">%</span></div></div>
+        <div class="field"><label>Time Period (Years)</label><input type="number" id="feeYears" value="30" min="1" max="50"></div>
+        <div class="field"><label>Monthly Contributions ($)</label><input type="number" id="feeMonthly" value="500" min="0"></div>
+        <p style="font-size:.75rem;color:var(--cream-dim);margin-top:4px">Comparison: Low-cost index fund at 0.05% expense ratio (Vanguard/Fidelity/Schwab level)</p>
+        <button class="calc-btn" onclick="calcFees()">Calculate Fee Cost &rarr;</button>
+      </div>
+      <div class="results-panel" aria-live="polite">
+        <div class="fee-comparison">
+          <div class="fee-card low">
+            <div class="fee-card-title low">Low-Cost (0.05%)</div>
+            <div class="fee-card-num" id="lowBal">&mdash;</div>
+            <div class="fee-card-sub">Final Portfolio Value</div>
+          </div>
+          <div class="fee-card high">
+            <div class="fee-card-title high">Your Fee (<span id="yourFeeLabel">0.75</span>%)</div>
+            <div class="fee-card-num" id="highBal">&mdash;</div>
+            <div class="fee-card-sub">Final Portfolio Value</div>
+          </div>
+        </div>
+        <div class="fee-lost" id="feeLostBox">
+          <div class="fee-lost-num" id="feeLostNum">&mdash;</div>
+          <div class="fee-lost-label">Total Money Lost to Fees</div>
+        </div>
+        <div class="result-grid">
+          <div class="result-card"><div class="result-label">Total Fees Paid</div><div class="result-value" id="totalFeesPaid">&mdash;</div></div>
+          <div class="result-card"><div class="result-label">Fee Drag Per Year</div><div class="result-value" id="feeDragPerYr">&mdash;</div></div>
+          <div class="result-card"><div class="result-label">Years of Extra Work</div><div class="result-value" id="extraYears">&mdash;</div></div>
+          <div class="result-card"><div class="result-label">% Portfolio Lost to Fees</div><div class="result-value" id="pctLost">&mdash;</div></div>
+        </div>
+        <div class="chart-box">
+          <h4>Portfolio Growth: Low-Cost vs High-Fee Fund</h4>
+          <canvas id="feeChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:60px">
+      <span class="section-label">Fee Reference Guide</span>
+      <h2>Common Investment Fees by Fund Type</h2>
+      <div class="gold-line"></div>
+      <table class="fee-ref-table">
+        <thead><tr><th>Fund Type</th><th>Typical Expense Ratio</th><th>Example Funds</th><th>30-Year Cost on $100K</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--green)">Total Market Index (Best)</td><td style="color:var(--green)">0.03%&ndash;0.05%</td><td>FZROX, VTI, SWTSX</td><td style="color:var(--green)">~$900</td></tr>
+          <tr><td style="color:var(--green)">S&amp;P 500 Index</td><td style="color:var(--green)">0.03%&ndash;0.10%</td><td>VOO, FXAIX, IVV</td><td style="color:var(--green)">~$2,900</td></tr>
+          <tr><td style="color:var(--gold)">Target Date Fund</td><td style="color:var(--gold)">0.10%&ndash;0.15%</td><td>VFFVX, FIPFX</td><td style="color:var(--gold)">~$4,500</td></tr>
+          <tr><td style="color:var(--gold)">Robo-Advisor</td><td style="color:var(--gold)">0.25%&ndash;0.50%</td><td>Betterment, Wealthfront</td><td style="color:var(--gold)">~$15,000</td></tr>
+          <tr><td style="color:var(--red)">Active Mutual Fund (Avg)</td><td style="color:var(--red)">0.60%&ndash;1.00%</td><td>Many 401k default funds</td><td style="color:var(--red)">~$55,000</td></tr>
+          <tr><td style="color:var(--red)">Active Mutual Fund (High)</td><td style="color:var(--red)">1.00%&ndash;2.00%</td><td>Some sector/specialty funds</td><td style="color:var(--red)">~$100,000+</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="content">
+  <div class="container">
+    <div class="content-grid">
+      <div class="content-body">
+        <span class="section-label">The Hidden Cost of Investment Fees</span>
+        <h2>Why Investment Expense Ratios Matter More Than Most Investors Realize</h2>
+        <div class="gold-line"></div>
+        <p>A 1% expense ratio sounds insignificant &mdash; it's just one percent. But this seemingly small number has a profound effect on your long-term wealth because fees are charged on your entire portfolio every year, including the gains you've already accumulated. Over 30 years, a 1% fee versus a 0.05% fee can cost you hundreds of thousands of dollars in lost compound growth.</p>
+        <p>Consider two investors who each start with $50,000 and contribute $500/month for 30 years, earning 10% annually before fees. Investor A uses a low-cost index fund (0.05% expense ratio). Investor B uses a typical actively managed fund (1% expense ratio). After 30 years, Investor A has approximately $1.09 million. Investor B has approximately $870,000 &mdash; a difference of over $220,000. That gap represents fees that went to fund managers rather than compound in your portfolio.</p>
+        <h3>Active Management vs Index Funds: The Evidence</h3>
+        <p>Decades of research consistently show that actively managed funds underperform their benchmark index over the long term, particularly after accounting for fees. The SPIVA (S&P Indices Versus Active) scorecard regularly shows that 80-90% of actively managed US stock funds underperform the S&P 500 over 10-20 year periods. The higher the fees, the greater the hurdle the manager must overcome to add value &mdash; and most don't.</p>
+        <p>This is why Jack Bogle, founder of Vanguard, built his company around index funds with minimal expense ratios. The simple insight: you can't control market returns, but you can control costs. Every dollar not paid in fees is a dollar that compounds for you instead.</p>
+        <h3>The Impact of Fees on Your Coast FIRE Number</h3>
+        <p>For Coast FIRE planning specifically, fees directly impact how much you need to have invested today to reach your retirement goal. Higher fees mean a lower net real return, which means you need a larger Coast FIRE number. Our main Coast FIRE Calculator includes a fees field for this exact reason &mdash; the difference between 0.05% and 0.75% fees meaningfully changes when you reach Coast FIRE.</p>
+        <h3>How to Find Low-Cost Index Funds</h3>
+        <p>The major no-cost brokerages (Vanguard, Fidelity, Schwab, and Charles Schwab) all offer index funds with expense ratios of 0.03-0.10%. Fidelity even offers zero-expense-ratio index funds (FZROX, FZILX). For 401(k) accounts where you may have limited fund choices, look for the index funds in your plan &mdash; they almost always have the lowest expense ratios. If your 401(k) offers no funds below 0.50%, advocate for better options or prioritize the IRA for your lowest-fee index funds.</p>
+      </div>
+      <div class="sidebar reveal">
+        <h4>Related Tools</h4>
+        <ul>
+          <li><a href="/">&#128293; Coast FIRE Calculator</a></li>
+          <li><a href="/compound-interest-calculator">&#128290; Compound Interest</a></li>
+          <li><a href="/fire-number-calculator">&#128293; FIRE Number Calculator</a></li>
+          <li><a href="/retirement-calculator">&#127958; Retirement Calculator</a></li>
+          <li><a href="/savings-rate-calculator">&#128176; Savings Rate Calculator</a></li>
+          <li><a href="/net-worth-calculator">&#128202; Net Worth Calculator</a></li>
+        </ul>
+        <h4 style="margin-top:28px">Lowest-Cost Funds (2026)</h4>
+        <ul>
+          <li><a href="/index-fund-investing-guide">FZROX: 0.00% (Fidelity)</a></li>
+          <li><a href="/index-fund-investing-guide">VTI: 0.03% (Vanguard)</a></li>
+          <li><a href="/index-fund-investing-guide">FXAIX: 0.015% (Fidelity)</a></li>
+          <li><a href="/index-fund-investing-guide">SWTSX: 0.03% (Schwab)</a></li>
+          <li><a href="/index-fund-investing-guide">VOO: 0.03% (Vanguard)</a></li>
+        </ul>
+        <div style="margin-top:24px;padding:16px;border:1px solid var(--border2);border-left:2px solid var(--gold)">
+          <p style="font-size:.8rem;margin:0">A 0.70% fee reduction on a $200K portfolio saves roughly $1,400/year &mdash; which compounds to $130,000+ over 20 years.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="coast-bridge-section" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:64px 0;margin:48px 0;">
+  <div class="container" style="max-width:1200px;margin:0 auto;padding:0 48px;">
+    <div style="background:linear-gradient(135deg,rgba(22,32,43,0.95) 0%,rgba(11,15,20,0.95) 100%);border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:4px;padding:36px 40px;">
+      <span style="font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);font-weight:600;display:block;margin-bottom:10px;">Coast FIRE Integration</span>
+      <h3 style="font-family:'Playfair Display',serif;font-size:clamp(1.4rem,2.2vw,1.9rem);color:var(--white);margin-bottom:14px;line-height:1.25;">How Fund Expense Ratios Shift Your Coast FIRE Age</h3>
+      <p style="font-size:0.93rem;color:var(--cream-dim);line-height:1.8;max-width:860px;margin-bottom:24px;">In Coast FIRE planning, fees are compounding in reverse. Because your portfolio compounds over 20 to 40 years without additional contributions, a 0.75% advisory fee or mutual fund expense ratio can delay your Coast FIRE age by 3 to 5 full years or require thousands in extra upfront capital. Lowering fees to low-cost index funds is the easiest guaranteed return boost available.</p>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
+        <a href="/#calculator" class="btn-primary" style="background:var(--gold);color:var(--bg);padding:12px 28px;text-decoration:none;font-weight:600;font-size:0.82rem;letter-spacing:0.08em;text-transform:uppercase;border-radius:2px;display:inline-block;">Run Coast Calculator with Net Returns &rarr;</a>
+        <a href="/about-coast-fire-calculator#methodology" style="color:var(--gold);text-decoration:none;font-size:0.86rem;border-bottom:1px solid rgba(201,150,58,0.3);padding-bottom:2px;">Academic Methodology &amp; Citations &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <span class="section-label reveal">Questions &amp; Answers</span>
+    <h2 class="reveal">Frequently Asked Questions</h2>
+    <div class="gold-line reveal"></div>
+    <div class="faq-list reveal">
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">What is an expense ratio and how does it work?<span class="fi">+</span></button><div class="faq-a">An expense ratio is an annual fee charged by mutual funds and ETFs, expressed as a percentage of your assets under management. It's deducted automatically from the fund's returns, so you never see a direct bill &mdash; but you do see the reduced return. A 0.05% expense ratio on $100,000 costs $50/year. A 1% expense ratio on the same balance costs $1,000/year. As your portfolio grows, the dollar amount of fees grows too, since it's always a percentage of your total balance.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">How much does a 1% fee cost over 30 years?<span class="fi">+</span></button><div class="faq-a">The impact of a 1% fee over 30 years is staggering. On an initial $100,000 investment earning 10% annually, with no additional contributions: a 0.05% expense ratio grows to approximately $1.74 million. A 1% expense ratio grows to approximately $1.32 million. The 0.95% fee difference costs you about $420,000 &mdash; more than 4x your original investment. Use the calculator above to see the fee impact specific to your investment amount and timeline.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">Are actively managed funds ever worth the higher fees?<span class="fi">+</span></button><div class="faq-a">Decades of data suggest not, on average. Studies consistently show that 80-90% of actively managed funds underperform their benchmark index over 10-20 year periods, after accounting for fees. While some managers do outperform, identifying them in advance is essentially impossible &mdash; and past performance doesn't predict future results. Even when an active fund beats the index in one period, the higher fees make it unlikely to outperform consistently over a full investment career. For most long-term investors, low-cost index funds are the evidence-based choice.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">What's a reasonable expense ratio to pay?<span class="fi">+</span></button><div class="faq-a">For broad market index funds: 0.03-0.10% is excellent. For international index funds: 0.05-0.20% is reasonable. For target-date retirement funds: 0.10-0.20% is acceptable. Above 0.50% should require scrutiny &mdash; what are you getting for that extra cost? Above 1.00% is very difficult to justify for most investors. Any fund with a 12b-1 marketing fee or sales load (front-end or back-end) should generally be avoided entirely in favor of no-load funds.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">How do fees affect my Coast FIRE number?<span class="fi">+</span></button><div class="faq-a">Investment fees reduce your effective real return, which directly increases your Coast FIRE number. At 7% real return with 0.05% fees, your net return is 6.95%. At 0.75% fees, your net return is 6.25%. Over 30 years, that difference compounding means you need a larger starting portfolio to coast to the same FIRE number &mdash; or equivalently, your current portfolio will compound to a smaller final value. Our Coast FIRE calculator includes a fees field specifically to account for this effect.</div></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="container"><div class="footer-grid"><div class="footer-brand"><div class="bn"><svg width="20" height="20" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:inline-block;vertical-align:middle;margin-right:6px"><path d="M14 2C14 2 20 8 18 13C20 11.5 21.5 14 20.5 17C20.5 20.5 17.5 22.5 14 22.5C10.5 22.5 7.5 20.5 7.5 17C6.5 14 8 11.5 10 13C8 8 14 2 14 2Z" fill="#c9963a"/><path d="M14 9.5C16.5 12.5 15.5 15 16.5 14C17.5 15.5 16.5 17.5 14 18.5C11.5 17.5 10.5 15.5 11.5 14C12.5 15 11.5 12.5 14 9.5Z" fill="#f0d080" opacity="0.75"/><path d="M3 26.5C5.5 24 8 27 10.5 25C13 23 15 27 17.5 25C20 23 22.5 26.5 25 26" stroke="#c9963a" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>Coast Fire Calculator</div><p>A free, transparent resource hub for Coast FIRE planning, retirement math, and practical wealth-building education.</p><p style="margin-top:12px;font-size:.74rem;color:var(--cream-dim)">Educational content only. Not financial, tax, or investment advice.</p></div><div class="footer-col"><h4>Navigation</h4><ul><li><a href="/">Home</a></li><li><a href="/#calculator">Calculator</a></li><li><a href="/about-coast-fire-calculator">About Us</a></li><li><a href="/free-coast-fire-calculator-guide">Guides</a></li><li><a href="/what-is-fire-financial-independence-retire-early">Blog</a></li></ul></div><div class="footer-col"><h4>FIRE Topics</h4><ul><li><a href="/what-is-coast-fire-guide">Coast FIRE</a></li><li><a href="/what-is-fire-financial-independence-retire-early">What Is FIRE?</a></li><li><a href="/lean-fire-retirement-guide">Lean FIRE</a></li><li><a href="/fat-fire-retirement-guide">Fat FIRE</a></li><li><a href="/barista-fire-retirement-guide">Barista FIRE</a></li><li><a href="/fire-vs-traditional-retirement">FIRE vs Retirement</a></li></ul></div><div class="footer-col"><h4>Resources</h4><ul><li><a href="/four-percent-rule-retirement-withdrawal">The 4% Rule</a></li><li><a href="/index-fund-investing-guide">Index Fund Investing</a></li><li><a href="/retirement-accounts-basics">Retirement Accounts</a></li><li><a href="/coast-fire-formula">Coast FIRE Math</a></li><li><a href="/coast-fire-number-by-age">Coast FIRE by Age</a></li><li><a href="/coast-fire-calculator-for-couples">Coast FIRE for Couples</a></li></ul></div><div class="footer-col"><h4>Tools</h4><ul><li><a href="/compound-interest-calculator">Compound Interest</a></li><li><a href="/retirement-calculator">Retirement Calculator</a></li><li><a href="/fire-number-calculator">FIRE Number</a></li><li><a href="/savings-rate-calculator">Savings Rate</a></li><li><a href="/net-worth-calculator">Net Worth</a></li><li><a href="/investment-fee-calculator">Investment Fees</a></li></ul></div></div><div class="footer-bottom"><p>&copy; 2026 Coast Fire Calculator. All Rights Reserved.</p><div class="social-links"><a href="/coast-fire-formula">Methodology</a><a href="/coast-fire-vs-fire">Compare Paths</a><a href="/#calculator">Calculator</a></div></div></div></footer>
+
+<script>
+
+let chartLoadPromise = null;
+function loadChartJs() {
+  if (window.Chart) return Promise.resolve();
+  if (chartLoadPromise) return chartLoadPromise;
+  chartLoadPromise = new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js';
+    script.async = true;
+    script.onload = resolve;
+    script.onerror = reject;
+    document.head.appendChild(script);
+  });
+  return chartLoadPromise;
+}
+
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:0.07});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+function toggleFaq(btn) {
+  const ans = btn.nextElementSibling;
+  const isOpen = ans.classList.contains('open');
+  document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
+  document.querySelectorAll('.faq-q').forEach(b => {
+    b.classList.remove('open');
+    b.setAttribute('aria-expanded', 'false');
+  });
+  if (!isOpen) {
+    ans.classList.add('open');
+    btn.classList.add('open');
+    btn.setAttribute('aria-expanded', 'true');
+  }
+}
+function toggleMobile(){const ul=document.querySelector('.nav-links');if(ul.style.display==='flex'){ul.style.display='none'}else{ul.style.cssText='display:flex;flex-direction:column;position:fixed;top:64px;left:0;right:0;background:#fff;padding:20px 24px;border-bottom:1px solid #e2e2e2;z-index:9998;max-height:80vh;overflow-y:auto'}}
+function fmt(n){if(Math.abs(n)>=1e6)return'$'+(n/1e6).toFixed(2)+'M';if(Math.abs(n)>=1e3)return'$'+(n/1e3).toFixed(1)+'K';return'$'+Math.round(n).toLocaleString()}
+let feeChartInst=null;
+function calcFees(){
+  const init=parseFloat(document.getElementById('feeInit').value)||50000;
+  const ret=parseFloat(document.getElementById('feeReturn').value)/100||0.10;
+  const ratio=parseFloat(document.getElementById('feeRatio').value)/100||0.0075;
+  const yrs=parseInt(document.getElementById('feeYears').value)||30;
+  const monthly=parseFloat(document.getElementById('feeMonthly').value)||0;
+  const lowFee=0.0005;
+  document.getElementById('yourFeeLabel').textContent=(ratio*100).toFixed(2);
+  const labels=[],lowData=[],highData=[];
+  let lowBal=init,highBal=init;
+  for(let y=0;y<=yrs;y++){
+    labels.push(y===0?'Now':'Yr '+y);
+    lowData.push(Math.round(lowBal));
+    highData.push(Math.round(highBal));
+    if(y<yrs){
+      for(let m=0;m<12;m++){lowBal=lowBal*(1+(ret-lowFee)/12)+monthly;highBal=highBal*(1+(ret-ratio)/12)+monthly;}
+    }
+  }
+  const finalLow=lowData[lowData.length-1];
+  const finalHigh=highData[highData.length-1];
+  const feeLost=finalLow-finalHigh;
+  const totalContrib=init+monthly*12*yrs;
+  const totalFeesPaid=feeLost;
+  const pctLost=Math.round(feeLost/finalLow*100);
+  const extraYrs=(feeLost/(monthly*12)).toFixed(1);
+  document.getElementById('lowBal').textContent=fmt(finalLow);
+  document.getElementById('highBal').textContent=fmt(finalHigh);
+  document.getElementById('feeLostBox').classList.add('show');
+  document.getElementById('feeLostNum').textContent=fmt(feeLost);
+  document.getElementById('totalFeesPaid').textContent=fmt(totalFeesPaid);
+  document.getElementById('feeDragPerYr').textContent=fmt(feeLost/yrs)+'/yr';
+  document.getElementById('extraYears').textContent=Math.max(0,parseFloat(extraYrs)).toFixed(1)+' yrs';
+  document.getElementById('pctLost').textContent=pctLost+'%';
+  loadChartJs().then(() => {
+    if(feeChartInst)feeChartInst.destroy();
+  const ctx=document.getElementById('feeChart').getContext('2d');
+  feeChartInst=new Chart(ctx,{type:'line',data:{labels,datasets:[{label:'Low-Cost Fund (0.05%)',data:lowData,borderColor:'rgba(39,174,96,.8)',backgroundColor:'rgba(39,174,96,.06)',fill:true,tension:.4,pointRadius:0,borderWidth:2},{label:'Your Fund ('+(ratio*100).toFixed(2)+'%)',data:highData,borderColor:'rgba(192,57,43,.8)',backgroundColor:'rgba(192,57,43,.06)',fill:true,tension:.4,pointRadius:0,borderWidth:2}]},options:{responsive:true,interaction:{mode:'index',intersect:false},scales:{x:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#a89880',font:{size:9},maxTicksLimit:10}},y:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#a89880',font:{size:9},callback:v=>v>=1e6?'$'+(v/1e6).toFixed(1)+'M':'$'+(v/1e3).toFixed(0)+'K'}}},plugins:{legend:{labels:{color:'#a89880',font:{size:10},boxWidth:13}},tooltip:{backgroundColor:'#16202b',borderColor:'rgba(201,150,58,.3)',borderWidth:1,titleColor:'#f0e8d8',bodyColor:'#a89880',callbacks:{label:c=>' '+c.dataset.label+': '+fmt(c.raw)}}}}});
+  });
+}
+window.addEventListener('load',calcFees);
+</script>
+</body>
+</html>
+
+

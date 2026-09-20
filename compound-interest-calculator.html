@@ -1,0 +1,470 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.svg">
+    <meta name="theme-color" content="#0b0f14">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compound Interest Calculator | See How Your Money Grows</title>
+<meta name="description" content="Free compound interest calculator. See how your investments grow over time with monthly compounding. Calculate future value of savings instantly.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&q=80&auto=format&fit=crop">
+<link rel="sitemap" type="application/xml" href="https://coast-firecalculator.com/sitemap.xml">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://coast-firecalculator.com/compound-interest-calculator">
+<meta property="og:url" content="https://coast-firecalculator.com/compound-interest-calculator">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Compound Interest Calculator | See How Your Money Grows">
+<meta property="og:description" content="Free compound interest calculator. See how your investments grow over time with monthly compounding. Calculate future value of savings instantly.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0b0f14;--bg2:#111720;--bg3:#16202b;--gold:#c9963a;--gold-light:#e8b96a;--gold-dim:#7a5a20;--cream:#f0e8d8;--cream-dim:#a89880;--white:#f7f4ef;--red:#c0392b;--green:#27ae60;--border:rgba(201,150,58,0.18);--border2:rgba(255,255,255,0.06);--nav-h:64px}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--cream);font-family:'DM Sans',sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden}
+  body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:1000;opacity:.35}
+  nav{position:fixed;top:0;width:100%;z-index:9999;background:#fff;border-bottom:1px solid #e2e2e2;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+  .nav-inner{max-width:1200px;margin:0 auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:var(--nav-h)}
+  .nav-logo .fl{font-size:1.15rem}
+  .nav-logo{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:#111;text-decoration:none;display:flex;align-items:center;gap:7px;white-space:nowrap}
+  .nav-links{list-style:none;display:flex;align-items:center;position:absolute;left:50%;transform:translateX(-50%)}
+  .nav-links>li{position:relative}
+  .nav-links>li>a,.nav-links>li>button{display:flex;align-items:center;gap:4px;padding:0 17px;height:var(--nav-h);color:#1a1a1a;font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:500;letter-spacing:.11em;text-transform:uppercase;text-decoration:none;border:none;background:none;cursor:pointer;white-space:nowrap;transition:color .2s}
+  .nav-links>li>a:hover,.nav-links>li>button:hover{color:#c9963a}
+  .nav-links>li>a.active{color:#c9963a}
+  .chev{font-size:.55rem;transition:transform .25s;display:inline-block}
+  .nav-links>li:hover .chev{transform:rotate(180deg)}
+  .nav-drop{display:none;position:absolute;top:var(--nav-h);left:50%;transform:translateX(-50%);background:#fff;border:1px solid #e2e2e2;border-top:3px solid #c9963a;box-shadow:0 10px 36px rgba(0,0,0,.11);min-width:780px;padding:30px 32px;grid-template-columns:repeat(3,1fr);gap:26px;z-index:9999}
+  .nav-links>li:hover .nav-drop{display:grid}
+  .nav-drop.tools-drop{min-width:420px;grid-template-columns:repeat(2,1fr)}
+  .dc h5{font-family:'DM Sans',sans-serif;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:#c9963a;font-weight:600;margin-bottom:10px;padding-bottom:7px;border-bottom:1px solid #f0f0f0}
+  .dc ul{list-style:none}
+  .dc ul li{margin-bottom:6px}
+  .dc ul li a{font-size:.8rem;color:#444;text-decoration:none;transition:color .2s,padding .15s;display:block;font-family:'DM Sans',sans-serif;font-weight:300}
+  .dc ul li a:hover{color:#c9963a;padding-left:4px}
+  .nav-right{display:flex;align-items:center}
+  .nav-burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;background:none;border:none}
+  .nav-burger span{display:block;width:22px;height:2px;background:#111}
+  .container{max-width:1200px;margin:0 auto;padding:0 48px}
+  .section-label{font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:13px;display:block}
+  h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,3.6rem);line-height:1.1;font-weight:700;color:var(--white);letter-spacing:-.02em}
+  h1 em{color:var(--gold);font-style:italic}
+  h2{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,2.4vw,2.4rem);font-weight:700;color:var(--white);letter-spacing:-.02em;line-height:1.2}
+  h3{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:600;color:var(--white);margin-bottom:10px}
+  p{color:var(--cream-dim);margin-bottom:13px}
+  p:last-child{margin-bottom:0}
+  .gold-line{width:52px;height:2px;background:var(--gold);margin:14px 0 24px}
+  .btn-primary{background:var(--gold);color:var(--bg);padding:13px 32px;text-decoration:none;font-weight:500;font-size:.84rem;letter-spacing:.08em;text-transform:uppercase;transition:all .25s;display:inline-block;border-radius:2px}
+  .btn-primary:hover{background:var(--gold-light);transform:translateY(-2px)}
+  .btn-outline{border:1px solid var(--border);color:var(--cream-dim);padding:13px 32px;text-decoration:none;font-size:.84rem;letter-spacing:.08em;text-transform:uppercase;transition:all .25s;display:inline-block;border-radius:2px}
+  .btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+
+  /* HERO */
+  .tool-hero{min-height:480px;display:flex;align-items:center;padding:calc(var(--nav-h)+60px) 0 60px;position:relative;overflow:hidden;background-image:url('https://images.unsplash.com/photo-1607863680198-23d4b2565df0?w=1400&q=80&auto=format&fit=crop');background-size:cover;background-position:center}
+  .tool-hero::before{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(11,15,20,.97) 0%,rgba(11,15,20,.75) 60%,rgba(11,15,20,.4) 100%)}
+  .tool-hero .container{position:relative;z-index:1}
+  .hero-text{max-width:620px}
+  .hero-sub{font-size:.98rem;color:var(--cream-dim);max-width:520px;margin:0 0 30px;line-height:1.8}
+  .hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+
+  /* BREADCRUMB */
+  .breadcrumb{padding:16px 0;border-bottom:1px solid var(--border2)}
+  .breadcrumb-inner{max-width:1200px;margin:0 auto;padding:0 48px;font-size:.75rem;color:var(--cream-dim);display:flex;gap:8px;align-items:center}
+  .breadcrumb-inner a{color:var(--cream-dim);text-decoration:none;transition:color .2s}
+  .breadcrumb-inner a:hover{color:var(--gold)}
+  .breadcrumb-sep{color:var(--gold-dim)}
+
+  /* CALCULATOR */
+  #calculator{padding:80px 0;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+  .calc-layout{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;margin-top:40px}
+  .calc-form{background:var(--bg3);padding:36px;border:1px solid var(--border2)}
+  .field{margin-bottom:18px}
+  label{display:block;font-size:.73rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cream-dim);margin-bottom:6px;font-weight:500}
+  input[type="number"],select{width:100%;background:var(--bg);border:1px solid var(--border2);color:var(--cream);padding:10px 13px;font-family:'DM Sans',sans-serif;font-size:.92rem;outline:none;transition:border-color .2s;-moz-appearance:textfield}
+  input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none}
+  input[type="number"]:focus,select:focus{border-color:var(--gold)}
+  select option{background:var(--bg3)}
+  .input-suffix{position:relative}
+  .input-suffix input{padding-right:34px}
+  .suffix-label{position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:.8rem}
+  .calc-btn{width:100%;background:var(--gold);color:var(--bg);border:none;padding:14px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;font-size:.84rem;letter-spacing:.12em;text-transform:uppercase;margin-top:8px;transition:all .25s;border-radius:2px}
+  .calc-btn:hover{background:var(--gold-light)}
+  .results-panel{display:flex;flex-direction:column;gap:16px}
+  .result-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+  .result-card{background:var(--bg3);padding:20px 22px;border:1px solid var(--border2)}
+  .result-label{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cream-dim);margin-bottom:4px}
+  .result-value{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--gold);font-weight:600}
+  .chart-box{background:var(--bg3);padding:24px;border:1px solid var(--border2)}
+  .chart-box h4{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--cream-dim);margin-bottom:16px}
+
+  /* CONTENT */
+  #content{padding:80px 0}
+  .content-grid{display:grid;grid-template-columns:1fr 360px;gap:56px;align-items:start}
+  .content-body h2{margin-bottom:14px}
+  .content-body p{font-size:.92rem;line-height:1.8}
+  .sidebar{background:var(--bg2);border:1px solid var(--border);padding:28px;position:sticky;top:80px}
+  .sidebar h4{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--border2)}
+  .sidebar ul{list-style:none}
+  .sidebar ul li{margin-bottom:10px}
+  .sidebar ul li a{color:var(--cream-dim);text-decoration:none;font-size:.84rem;transition:color .2s;display:flex;align-items:center;gap:8px}
+  .sidebar ul li a:hover{color:var(--gold)}
+
+  /* FAQ */
+  #faq{padding:80px 0;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+  .faq-list{margin-top:36px}
+  .faq-item{border-bottom:1px solid var(--border2)}
+  .faq-q{width:100%;background:none;border:none;color:var(--white);font-family:'DM Sans',sans-serif;font-size:.93rem;font-weight:400;text-align:left;padding:18px 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;transition:color .2s}
+  .faq-q:hover{color:var(--gold)}
+  .faq-q .fi{color:var(--gold);font-size:1.1rem;flex-shrink:0;transition:transform .3s}
+  .faq-q.open .fi{transform:rotate(45deg)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;font-size:.86rem;color:var(--cream-dim)}
+  .faq-a.open{max-height:400px;padding-bottom:16px}
+
+  /* FOOTER */
+  footer{background:var(--bg);border-top:1px solid var(--border);padding:52px 0 28px}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid var(--border2);margin-bottom:26px}
+  .footer-brand .bn{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--gold);margin-bottom:9px}
+  .footer-brand p{font-size:.82rem}
+  .footer-col h4{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cream);margin-bottom:16px;font-weight:500}
+  .footer-col ul{list-style:none}
+  .footer-col ul li{margin-bottom:8px}
+  .footer-col ul li a{color:var(--cream-dim);text-decoration:none;font-size:.82rem;transition:color .2s}
+  .footer-col ul li a:hover{color:var(--gold)}
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center}
+  .footer-bottom p{font-size:.76rem;color:var(--cream-dim);margin:0}.social-links{display:flex;gap:16px}.social-links a{color:var(--cream-dim);text-decoration:none;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;transition:color .2s}.social-links a:hover{color:var(--gold)}
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.visible{opacity:1;transform:none}
+  @media(max-width:960px){
+  .nav-links{display:none}
+  .nav-burger{display:flex}
+  .calc-layout,.content-grid,.nw-cols,.fee-comparison{grid-template-columns:1fr;gap:20px}
+  .result-grid{grid-template-columns:1fr}
+  .container{padding:0 24px}
+  .breadcrumb-inner{padding:0 24px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:28px}
+}
+.nav-logo svg{display:block;flex-shrink:0}.nav-logo .fl{display:none}
+
+  /* ── Phase 14 Accessibility Styles ── */
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--gold) !important; outline-offset: 2px !important; }
+  .skip-link { position: absolute; top: -100px; left: 16px; background: var(--gold); color: #0b0f14; padding: 10px 18px; font-weight: 600; font-size: 0.82rem; letter-spacing: 0.05em; text-transform: uppercase; z-index: 100000; text-decoration: none; border-radius: 0 0 4px 4px; transition: top 0.15s ease-out; }
+  .skip-link:focus, .skip-link:focus-visible { top: 0; outline: 2px solid #fff; }
+
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://coast-firecalculator.com/compound-interest-calculator#webpage",
+      "url": "https://coast-firecalculator.com/compound-interest-calculator",
+      "name": "Compound Interest Calculator | Coast FIRE Calculator",
+      "description": "Free compound interest calculator. Calculate future value of savings with monthly contributions, custom compounding frequencies, and visual growth projections.",
+      "dateModified": "2026-09-20",
+      "breadcrumb": {
+        "@id": "https://coast-firecalculator.com/compound-interest-calculator#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://coast-firecalculator.com/compound-interest-calculator#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://coast-firecalculator.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculators",
+          "item": "https://coast-firecalculator.com/#calculator"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Compound Interest Calculator",
+          "item": "https://coast-firecalculator.com/compound-interest-calculator"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://coast-firecalculator.com/compound-interest-calculator#app",
+      "name": "Compound Interest Calculator",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free compound interest calculator. Calculate future value of savings with monthly contributions, custom compounding frequencies, and visual growth projections.",
+      "url": "https://coast-firecalculator.com/compound-interest-calculator",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://coast-firecalculator.com/#organization",
+        "name": "Coast FIRE Calculator",
+        "url": "https://coast-firecalculator.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://coast-firecalculator.com/logo.png",
+          "width": 512,
+          "height": 512
+        }
+      },
+      "featureList": [
+        "Monthly and annual contribution compounding",
+        "Configurable interest compounding frequencies",
+        "Interactive Chart.js principal vs interest breakdown",
+        "Coast FIRE purchasing power guidelines"
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body> 
+<a href="#calculator" class="skip-link">Skip to Calculator</a>
+
+<nav><div class="nav-inner"><a href="/" class="nav-logo"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M14 2C14 2 20 8 18 13C20 11.5 21.5 14 20.5 17C20.5 20.5 17.5 22.5 14 22.5C10.5 22.5 7.5 20.5 7.5 17C6.5 14 8 11.5 10 13C8 8 14 2 14 2Z" fill="#c9963a"/><path d="M14 9.5C16.5 12.5 15.5 15 16.5 14C17.5 15.5 16.5 17.5 14 18.5C11.5 17.5 10.5 15.5 11.5 14C12.5 15 11.5 12.5 14 9.5Z" fill="#f0d080" opacity="0.75"/><path d="M3 26.5C5.5 24 8 27 10.5 25C13 23 15 27 17.5 25C20 23 22.5 26.5 25 26" stroke="#c9963a" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg> Coast Fire Calculator</a><ul class="nav-links"><li><a href="/">Home</a></li><li><a href="/about-coast-fire-calculator">About Us</a></li><li><a href="/free-coast-fire-calculator-guide">Guides</a></li><li><button>Blog <span class="chev">&#9662;</span></button><div class="nav-drop"><div class="dc"><h5>FIRE</h5><ul><li><a href="/what-is-fire-financial-independence-retire-early">What Is FIRE?</a></li><li><a href="/what-is-coast-fire-guide">Coast FIRE</a></li><li><a href="/lean-fire-retirement-guide">Lean FIRE</a></li><li><a href="/fat-fire-retirement-guide">Fat FIRE</a></li><li><a href="/barista-fire-retirement-guide">Barista FIRE</a></li><li><a href="/fire-strategies-financial-independence">FIRE Strategies</a></li><li><a href="/fire-planning-roadmap">FIRE Planning Roadmap</a></li><li><a href="/fire-vs-traditional-retirement">FIRE vs Traditional Retirement</a></li></ul><h5 class="gap">Investing</h5><ul><li><a href="/stock-market-basics-for-beginners">Stock Market Basics</a></li><li><a href="/investment-portfolio-strategy">Portfolio Strategy</a></li><li><a href="/index-fund-investing-guide">Index Fund Investing</a></li><li><a href="/dividend-investing-guide">Dividend Investing</a></li><li><a href="/long-term-investing-strategy">Long-Term Investing</a></li><li><a href="/investment-risk-management">Risk Management</a></li><li><a href="/asset-allocation-strategy">Asset Allocation</a></li></ul></div><div class="dc"><h5>Retirement</h5><ul><li><a href="/early-retirement-planning-guide">Early Retirement</a></li><li><a href="/retirement-savings-guide">Retirement Savings</a></li><li><a href="/retirement-income-strategies">Retirement Income Strategies</a></li><li><a href="/four-percent-rule-retirement-withdrawal">Withdrawal Strategies (4% Rule)</a></li><li><a href="/retirement-planning-roadmap">Retirement Planning Roadmap</a></li><li><a href="/retirement-accounts-basics">Retirement Accounts Basics</a></li></ul><h5 class="gap">Personal Finance</h5><ul><li><a href="/budgeting-and-saving-guide">Budgeting &amp; Saving</a></li><li><a href="/expense-tracking-guide">Expense Tracking</a></li><li><a href="/debt-management-strategies">Debt Management</a></li><li><a href="/financial-planning-basics">Financial Planning Basics</a></li><li><a href="/healthy-money-habits">Money Habits</a></li><li><a href="/emergency-fund-planning-guide">Emergency Fund Planning</a></li></ul></div><div class="dc"><h5>Wealth Building</h5><ul><li><a href="/passive-income-ideas">Passive Income</a></li><li><a href="/net-worth-growth-strategies">Net Worth Growth</a></li><li><a href="/asset-building-strategies">Asset Building</a></li><li><a href="/multiple-income-streams-guide">Multiple Income Streams</a></li><li><a href="/wealth-building-strategy">Wealth Strategy</a></li><li><a href="/financial-independence-journey">Financial Independence Journey</a></li></ul><h5 class="gap">Tax Optimization</h5><ul><li><a href="/tax-planning-guide">Tax Planning</a></li><li><a href="/reduce-taxes-legally-strategies">Reduce Taxes Legally</a></li><li><a href="/investment-tax-efficiency">Investment Tax Efficiency</a></li><li><a href="/retirement-tax-strategies">Retirement Tax Strategies</a></li><li><a href="/tax-efficient-withdrawal-strategy">Tax-Efficient Withdrawal</a></li><li><a href="/capital-gains-tax-strategies">Capital Gains Strategies</a></li></ul></div></div></li><li><button>Tools <span class="chev">&#9662;</span></button><div class="nav-drop tools-drop"><div class="dc"><h5>Calculators</h5><ul><li><a href="/compound-interest-calculator">Compound Interest Calculator</a></li><li><a href="/fire-number-calculator">FIRE Number Calculator</a></li><li><a href="/savings-rate-calculator">Savings Rate Calculator</a></li></ul></div><div class="dc"><h5>More Tools</h5><ul><li><a href="/retirement-calculator">Retirement Calculator</a></li><li><a href="/net-worth-calculator">Net Worth Calculator</a></li><li><a href="/investment-fee-calculator">Investment Fee Calculator</a></li></ul></div></div></li></ul><div class="nav-right"><button class="nav-burger" onclick="toggleMobile(this)" aria-label="Toggle Navigation Menu" aria-expanded="false"><span></span><span></span><span></span></button></div></div></nav>
+
+<div class="bc" style="max-width:1200px;margin:calc(var(--nav-h) + 18px) auto 0;padding:0 48px;font-size:.78rem;color:var(--cream-dim);">
+  <a href="/" style="color:var(--cream-dim);text-decoration:none;">Home</a>
+  <span style="color:var(--gold-dim);margin:0 7px;">&rsaquo;</span>
+  <a href="/#calculator" style="color:var(--cream-dim);text-decoration:none;">Calculators</a>
+  <span style="color:var(--gold-dim);margin:0 7px;">&rsaquo;</span>
+  <span style="color:var(--gold);">Compound Interest Calculator</span>
+</div>
+
+<div class="breadcrumb"><div class="breadcrumb-inner"><a href="/">Home</a><span class="breadcrumb-sep">&rsaquo;</span><a href="/#calculator">Tools</a><span class="breadcrumb-sep">&rsaquo;</span><span>Compound Interest Calculator</span></div></div>
+
+<section class="tool-hero">
+  <div class="container">
+    <div class="hero-text">
+      <span class="section-label">&#128290; Free Calculator</span>
+      <h1>Compound Interest Calculator</h1>
+      <p class="hero-sub">See exactly how your investments grow over time. Visualize the power of compounding with any principal, rate, and time horizon &mdash; instantly, free, no sign-up needed.</p>
+      <div class="hero-btns">
+        <a href="#calculator" class="btn-primary">Calculate Now &#8595;</a>
+        <a href="/" class="btn-outline">Coast FIRE Calculator</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="calculator">
+  <div class="container">
+    <span class="section-label">The Calculator</span>
+    <h2>Compound Interest Calculator</h2>
+    <div class="gold-line"></div>
+    <div class="calc-layout">
+      <div class="calc-form">
+        <div class="field"><label for="principal">Principal Amount ($)</label><input type="number" id="principal" aria-label="Initial principal investment in dollars" value="10000" min="0"></div>
+        <div class="field"><label for="rate">Annual Interest Rate (%)</label><div class="input-suffix"><input type="number" id="rate" aria-label="Annual interest rate percentage" value="7" min="0" max="50" step="0.1"><span class="suffix-label">%</span></div></div>
+        <div class="field"><label for="freq">Compounding Frequency</label>
+          <select id="freq" aria-label="Compounding frequency">
+            <option value="12">Monthly</option>
+            <option value="4">Quarterly</option>
+            <option value="1">Annually</option>
+            <option value="365">Daily</option>
+          </select>
+        </div>
+        <div class="field"><label for="years">Time Period (Years)</label><input type="number" id="years" aria-label="Investment time horizon in years" value="20" min="1" max="50"></div>
+        <div class="field"><label for="monthly">Monthly Additions ($)</label><input type="number" id="monthly" aria-label="Monthly addition in dollars" value="500" min="0"></div>
+        <button class="calc-btn" onclick="calcCompound()">Calculate Growth &rarr;</button>
+      </div>
+      <div class="results-panel">
+        <div class="result-grid" aria-live="polite">
+          <div class="result-card"><div class="result-label">Final Balance</div><div class="result-value" id="finalBal">&mdash;</div></div>
+          <div class="result-card"><div class="result-label">Total Interest Earned</div><div class="result-value" id="totalInt">&mdash;</div></div>
+          <div class="result-card"><div class="result-label">Total Contributions</div><div class="result-value" id="totalContrib">&mdash;</div></div>
+          <div class="result-card"><div class="result-label">Return Multiple</div><div class="result-value" id="multiple">&mdash;</div></div>
+        </div>
+        <div class="chart-box">
+          <h4>Growth Over Time</h4>
+          <canvas id="compChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="content">
+  <div class="container">
+    <div class="content-grid">
+      <div class="content-body">
+        <span class="section-label">Understanding Compound Interest</span>
+        <h2>Why Compound Interest Is the Foundation of Wealth Building</h2>
+        <div class="gold-line"></div>
+        <p>Compound interest is often called the eighth wonder of the world &mdash; and for good reason. Unlike simple interest, which is calculated only on your principal, compound interest is calculated on both your principal and the accumulated interest from previous periods. This creates an exponential growth curve that accelerates the longer your money remains invested.</p>
+        <p>The compound interest formula is: A = P(1 + r/n)^(nt), where P is the principal, r is the annual interest rate, n is the number of compounding periods per year, and t is time in years. Our compound interest calculator automates this formula for you, adding monthly contributions to give you a realistic projection of your investment growth.</p>
+        <h3>The Rule of 72</h3>
+        <p>One of the most useful mental shortcuts in personal finance is the Rule of 72. To estimate how long it takes for an investment to double, simply divide 72 by your annual interest rate. At 7% annual return, your money doubles every 72 &divide; 7 &asymp; 10.3 years. At 10%, it doubles every 7.2 years. This rule illustrates why starting early is so powerful &mdash; an extra decade of compounding can result in 2x more wealth at retirement.</p>
+        <h3>Why Compounding Frequency Matters</h3>
+        <p>Monthly compounding produces more interest than annual compounding at the same rate. For example, $10,000 at 7% compounded annually grows to $19,672 in 10 years. The same amount compounded monthly grows to $20,097 &mdash; a difference of $425 just from the compounding frequency. Over 30 years, this difference becomes much more significant, which is why most investment accounts compound monthly or even daily.</p>
+        <h3>Compound Interest and FIRE Planning</h3>
+        <p>For anyone pursuing Financial Independence, Retire Early (FIRE), compound interest is the engine that makes early retirement possible. The Coast FIRE strategy specifically relies on compound interest to grow your portfolio to your FIRE number without additional contributions. If you've hit your Coast FIRE number, your money is literally working for you while you sleep.</p>
+        <p>The key insight is that time in the market beats timing the market. An investor who starts at age 22 and contributes $500 per month for just 10 years, then stops, will typically end up with more money at 65 than someone who starts at 32 and contributes every single month until retirement &mdash; thanks to those extra 10 years of compounding.</p>
+        <h3>How Monthly Contributions Amplify Compounding</h3>
+        <p>Adding regular contributions to a compounding investment account dramatically accelerates wealth accumulation. Each new contribution immediately begins earning compound interest, creating multiple overlapping compounding curves. Our calculator shows you this combined effect, distinguishing between your principal, total contributions, and the interest earned &mdash; so you can see exactly how much wealth your money is creating versus your deposits.</p>
+        <p>For FIRE planners, this matters enormously. Increasing your monthly contribution by even $200 can add tens of thousands of dollars to your final portfolio value over 20-30 years, thanks to the multiplier effect of compounding. Use the compound interest calculator above to test different contribution scenarios.</p>
+        <h3>Inflation and Real Returns</h3>
+        <p>When using a compound interest calculator for retirement planning, it's important to consider real returns (after inflation) rather than nominal returns. Historically, the US stock market has returned approximately 10% nominally per year, but after 3% inflation, the real return is approximately 7%. This is why 7% is the most commonly used rate in FIRE planning calculators. Our Coast FIRE Calculator on the homepage automatically handles this inflation adjustment for you.</p>
+      </div>
+      <div class="sidebar reveal">
+        <h4>Related Tools</h4>
+        <ul>
+          <li><a href="/">&#128293; Coast FIRE Calculator</a></li>
+          <li><a href="/retirement-calculator">&#127958; Retirement Calculator</a></li>
+          <li><a href="/fire-number-calculator">&#128293; FIRE Number Calculator</a></li>
+          <li><a href="/savings-rate-calculator">&#128176; Savings Rate Calculator</a></li>
+          <li><a href="/net-worth-calculator">&#128202; Net Worth Calculator</a></li>
+          <li><a href="/investment-fee-calculator">&#128184; Investment Fee Calculator</a></li>
+        </ul>
+        <h4 style="margin-top:28px">Key Rates</h4>
+        <ul>
+          <li><a href="/index-fund-investing-guide">S&amp;P 500 avg: ~10% nominal</a></li>
+          <li><a href="/four-percent-rule-retirement-withdrawal">Real return: ~7% after inflation</a></li>
+          <li><a href="/four-percent-rule-retirement-withdrawal">FIRE withdrawal rate: 4%</a></li>
+          <li><a href="/index-fund-investing-guide">Index fund fees: 0.03-0.20%</a></li>
+        </ul>
+        <div style="margin-top:24px;padding:16px;border:1px solid var(--border2);border-left:2px solid var(--gold)">
+          <p style="font-size:.8rem;margin:0">For Coast FIRE planning, use a 6-7% real return rate in this calculator to account for inflation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="coast-bridge-section" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:64px 0;margin:48px 0;">
+  <div class="container" style="max-width:1200px;margin:0 auto;padding:0 48px;">
+    <div style="background:linear-gradient(135deg,rgba(22,32,43,0.95) 0%,rgba(11,15,20,0.95) 100%);border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:4px;padding:36px 40px;">
+      <span style="font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);font-weight:600;display:block;margin-bottom:10px;">Coast FIRE Integration</span>
+      <h3 style="font-family:'Playfair Display',serif;font-size:clamp(1.4rem,2.2vw,1.9rem);color:var(--white);margin-bottom:14px;line-height:1.25;">How Compound Interest Powers Coast FIRE</h3>
+      <p style="font-size:0.93rem;color:var(--cream-dim);line-height:1.8;max-width:860px;margin-bottom:24px;">The entire concept of Coast FIRE is powered by exponential compound interest. Once your early contributions reach a critical threshold, investment returns generate far more capital each year than your salary contributions ever could. Instead of grinding for 30 continuous years, you front-load your compounding so your investments do the heavy lifting while you downshift into flexible work.</p>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
+        <a href="/#calculator" class="btn-primary" style="background:var(--gold);color:var(--bg);padding:12px 28px;text-decoration:none;font-weight:600;font-size:0.82rem;letter-spacing:0.08em;text-transform:uppercase;border-radius:2px;display:inline-block;">Calculate Your Coast FIRE Milestone &rarr;</a>
+        <a href="/coast-fire-formula" style="color:var(--gold);text-decoration:none;font-size:0.86rem;border-bottom:1px solid rgba(201,150,58,0.3);padding-bottom:2px;">Coast FIRE Formula &amp; Math &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <span class="section-label reveal">Questions &amp; Answers</span>
+    <h2 class="reveal">Frequently Asked Questions</h2>
+    <div class="gold-line reveal"></div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">What is the difference between simple and compound interest?<span class="fi">+</span></button>
+        <div class="faq-a">Simple interest is calculated only on your original principal. Compound interest is calculated on both your principal and any previously earned interest. Over time, compound interest grows exponentially while simple interest grows linearly. For example, $10,000 at 7% simple interest earns $700/year every year. At 7% compound interest, you earn $700 the first year, but $749 the second year, $801 the third, and so on as the interest compounds.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">What annual return rate should I use in the compound interest calculator?<span class="fi">+</span></button>
+        <div class="faq-a">For US stock market investments in broad index funds, the historical nominal return is approximately 10% per year. After inflation (~3%) and fees (~0.05-0.18%), a real return of 6-7% is a reasonable assumption for long-term planning. Use 7% for a moderate estimate, 5-6% for a conservative projection, or 8-9% for an optimistic scenario. Always run multiple scenarios to understand your range of outcomes.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">How does compounding frequency affect my investment growth?<span class="fi">+</span></button>
+        <div class="faq-a">More frequent compounding produces slightly higher returns. Daily compounding generates the most interest, followed by monthly, quarterly, and annual. However, the difference between monthly and daily compounding is small. The more important factor is your interest rate and time horizon. Most investment accounts (brokerage, 401k, Roth IRA) effectively compound continuously since dividends and capital gains are reinvested regularly.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">How much should I invest monthly to reach $1 million?<span class="fi">+</span></button>
+        <div class="faq-a">At a 7% annual return: to reach $1 million in 30 years, you'd need to invest approximately $820/month. In 25 years, about $1,285/month. In 20 years, approximately $2,175/month. Starting with a lump sum changes these numbers significantly. Use the compound interest calculator above, entering $1,000,000 as your target and adjusting monthly contributions until the final balance matches. The earlier you start, the less you need to contribute each month.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">What is the Rule of 72 and how do I use it?<span class="fi">+</span></button>
+        <div class="faq-a">The Rule of 72 is a quick mental calculation to estimate how long it takes for an investment to double. Divide 72 by your annual interest rate. At 6%: 72 &divide; 6 = 12 years to double. At 8%: 72 &divide; 8 = 9 years. At 10%: 72 &divide; 10 = 7.2 years. You can also use it in reverse: to double in 10 years, you need a 72 &divide; 10 = 7.2% annual return. This rule works best for rates between 6% and 10% and is accurate within about 1% of the exact calculation.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="container"><div class="footer-grid"><div class="footer-brand"><div class="bn"><svg width="20" height="20" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:inline-block;vertical-align:middle;margin-right:6px"><path d="M14 2C14 2 20 8 18 13C20 11.5 21.5 14 20.5 17C20.5 20.5 17.5 22.5 14 22.5C10.5 22.5 7.5 20.5 7.5 17C6.5 14 8 11.5 10 13C8 8 14 2 14 2Z" fill="#c9963a"/><path d="M14 9.5C16.5 12.5 15.5 15 16.5 14C17.5 15.5 16.5 17.5 14 18.5C11.5 17.5 10.5 15.5 11.5 14C12.5 15 11.5 12.5 14 9.5Z" fill="#f0d080" opacity="0.75"/><path d="M3 26.5C5.5 24 8 27 10.5 25C13 23 15 27 17.5 25C20 23 22.5 26.5 25 26" stroke="#c9963a" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>Coast Fire Calculator</div><p>A free, transparent resource hub for Coast FIRE planning, retirement math, and practical wealth-building education.</p><p style="margin-top:12px;font-size:.74rem;color:var(--cream-dim)">Educational content only. Not financial, tax, or investment advice.</p></div><div class="footer-col"><h4>Navigation</h4><ul><li><a href="/">Home</a></li><li><a href="/#calculator">Calculator</a></li><li><a href="/about-coast-fire-calculator">About Us</a></li><li><a href="/free-coast-fire-calculator-guide">Guides</a></li><li><a href="/what-is-fire-financial-independence-retire-early">Blog</a></li></ul></div><div class="footer-col"><h4>FIRE Topics</h4><ul><li><a href="/what-is-coast-fire-guide">Coast FIRE</a></li><li><a href="/what-is-fire-financial-independence-retire-early">What Is FIRE?</a></li><li><a href="/lean-fire-retirement-guide">Lean FIRE</a></li><li><a href="/fat-fire-retirement-guide">Fat FIRE</a></li><li><a href="/barista-fire-retirement-guide">Barista FIRE</a></li><li><a href="/fire-vs-traditional-retirement">FIRE vs Retirement</a></li></ul></div><div class="footer-col"><h4>Resources</h4><ul><li><a href="/four-percent-rule-retirement-withdrawal">The 4% Rule</a></li><li><a href="/index-fund-investing-guide">Index Fund Investing</a></li><li><a href="/retirement-accounts-basics">Retirement Accounts</a></li><li><a href="/coast-fire-formula">Coast FIRE Math</a></li><li><a href="/coast-fire-number-by-age">Coast FIRE by Age</a></li><li><a href="/coast-fire-calculator-for-couples">Coast FIRE for Couples</a></li></ul></div><div class="footer-col"><h4>Tools</h4><ul><li><a href="/compound-interest-calculator">Compound Interest</a></li><li><a href="/retirement-calculator">Retirement Calculator</a></li><li><a href="/fire-number-calculator">FIRE Number</a></li><li><a href="/savings-rate-calculator">Savings Rate</a></li><li><a href="/net-worth-calculator">Net Worth</a></li><li><a href="/investment-fee-calculator">Investment Fees</a></li></ul></div></div><div class="footer-bottom"><p>&copy; 2026 Coast Fire Calculator. All Rights Reserved.</p><div class="social-links"><a href="/coast-fire-formula">Methodology</a><a href="/coast-fire-vs-fire">Compare Paths</a><a href="/#calculator">Calculator</a></div></div></div></footer>
+
+<script>
+
+let chartLoadPromise = null;
+function loadChartJs() {
+  if (window.Chart) return Promise.resolve();
+  if (chartLoadPromise) return chartLoadPromise;
+  chartLoadPromise = new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js';
+    script.async = true;
+    script.onload = resolve;
+    script.onerror = reject;
+    document.head.appendChild(script);
+  });
+  return chartLoadPromise;
+}
+
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:0.07});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+function toggleFaq(btn) {
+  const ans = btn.nextElementSibling;
+  const isOpen = ans.classList.contains('open');
+  document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
+  document.querySelectorAll('.faq-q').forEach(b => {
+    b.classList.remove('open');
+    b.setAttribute('aria-expanded', 'false');
+  });
+  if (!isOpen) {
+    ans.classList.add('open');
+    btn.classList.add('open');
+    btn.setAttribute('aria-expanded', 'true');
+  }
+}
+function toggleMobile(){const ul=document.querySelector('.nav-links');if(ul.style.display==='flex'){ul.style.display='none'}else{ul.style.cssText='display:flex;flex-direction:column;position:fixed;top:64px;left:0;right:0;background:#fff;padding:20px 24px;border-bottom:1px solid #e2e2e2;z-index:9998;max-height:80vh;overflow-y:auto'}}
+function fmt(n){if(Math.abs(n)>=1e6)return'$'+(n/1e6).toFixed(2)+'M';if(Math.abs(n)>=1e3)return'$'+(n/1e3).toFixed(1)+'K';return'$'+Math.round(n).toLocaleString()}
+let compChart=null;
+function calcCompound(){
+  const P=parseFloat(document.getElementById('principal').value)||0;
+  const r=parseFloat(document.getElementById('rate').value)/100||0;
+  const n=parseInt(document.getElementById('freq').value)||12;
+  const t=parseInt(document.getElementById('years').value)||20;
+  const m=parseFloat(document.getElementById('monthly').value)||0;
+  const labels=[],balances=[],contributions=[],interest=[];
+  let bal=P,totalContrib=P;
+  for(let y=0;y<=t;y++){
+    labels.push(y===0?'Now':'Yr '+y);
+    contributions.push(Math.round(totalContrib));
+    interest.push(Math.round(bal-totalContrib));
+    balances.push(Math.round(bal));
+    if(y<t){
+      for(let p=0;p<n;p++){bal=bal*(1+r/n)+m*(12/n);totalContrib+=m*(12/n)}
+    }
+  }
+  const finalBal=balances[balances.length-1];
+  const totalC=totalContrib;
+  const totalI=finalBal-totalC;
+  document.getElementById('finalBal').textContent=fmt(finalBal);
+  document.getElementById('totalInt').textContent=fmt(totalI);
+  document.getElementById('totalContrib').textContent=fmt(totalC);
+  document.getElementById('multiple').textContent=(finalBal/P).toFixed(1)+'x';
+  loadChartJs().then(() => {
+    if(compChart)compChart.destroy();
+  const ctx=document.getElementById('compChart').getContext('2d');
+  compChart=new Chart(ctx,{type:'bar',data:{labels,datasets:[{label:'Principal',data:Array(labels.length).fill(P),backgroundColor:'rgba(201,150,58,0.15)',borderColor:'transparent'},{label:'Contributions',data:contributions.map((c,i)=>Math.max(0,c-P)),backgroundColor:'rgba(201,150,58,0.3)',borderColor:'transparent',stack:'a'},{label:'Interest Earned',data:interest,backgroundColor:'rgba(201,150,58,0.65)',borderColor:'transparent',stack:'a'}]},options:{responsive:true,scales:{x:{stacked:true,grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#a89880',font:{size:9},maxTicksLimit:10}},y:{stacked:true,grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#a89880',font:{size:9},callback:v=>v>=1e6?'$'+(v/1e6).toFixed(1)+'M':'$'+(v/1e3).toFixed(0)+'K'}}},plugins:{legend:{labels:{color:'#a89880',font:{size:10},boxWidth:12}},tooltip:{backgroundColor:'#16202b',borderColor:'rgba(201,150,58,.3)',borderWidth:1,titleColor:'#f0e8d8',bodyColor:'#a89880',callbacks:{label:ctx=>' '+ctx.dataset.label+': '+fmt(ctx.raw)}}}}});
+  });
+}
+window.addEventListener('load',calcCompound);
+</script>
+</body>
+</html>
+
+

@@ -1,0 +1,446 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.svg">
+    <meta name="theme-color" content="#0b0f14">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Savings Rate Calculator | Coast FIRE Calculator</title>
+<meta name="description" content="Free savings rate calculator. Calculate your personal savings rate and see how it affects your path to financial independence and early retirement.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&q=80&auto=format&fit=crop">
+<link rel="sitemap" type="application/xml" href="https://coast-firecalculator.com/sitemap.xml">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://coast-firecalculator.com/savings-rate-calculator">
+<meta property="og:url" content="https://coast-firecalculator.com/savings-rate-calculator">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Savings Rate Calculator | Find Your Path to Financial Independence">
+<meta property="og:description" content="Free savings rate calculator. Calculate your personal savings rate and see how it affects your path to financial independence and early retirement.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0b0f14;--bg2:#111720;--bg3:#16202b;--gold:#c9963a;--gold-light:#e8b96a;--gold-dim:#7a5a20;--cream:#f0e8d8;--cream-dim:#a89880;--white:#f7f4ef;--red:#c0392b;--green:#27ae60;--border:rgba(201,150,58,0.18);--border2:rgba(255,255,255,0.06);--nav-h:64px}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--cream);font-family:'DM Sans',sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden}
+  body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:1000;opacity:.35}
+  nav{position:fixed;top:0;width:100%;z-index:9999;background:#fff;border-bottom:1px solid #e2e2e2;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+  .nav-inner{max-width:1200px;margin:0 auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:var(--nav-h)}
+  .nav-logo .fl{font-size:1.15rem}
+  .nav-logo{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:#111;text-decoration:none;display:flex;align-items:center;gap:7px;white-space:nowrap}
+  .nav-links{list-style:none;display:flex;align-items:center;position:absolute;left:50%;transform:translateX(-50%)}
+  .nav-links>li{position:relative}
+  .nav-links>li>a,.nav-links>li>button{display:flex;align-items:center;gap:4px;padding:0 17px;height:var(--nav-h);color:#1a1a1a;font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:500;letter-spacing:.11em;text-transform:uppercase;text-decoration:none;border:none;background:none;cursor:pointer;white-space:nowrap;transition:color .2s}
+  .nav-links>li>a:hover,.nav-links>li>button:hover,.nav-links>li>a.active{color:#c9963a}
+  .chev{font-size:.55rem;transition:transform .25s;display:inline-block}
+  .nav-links>li:hover .chev{transform:rotate(180deg)}
+  .nav-drop{display:none;position:absolute;top:var(--nav-h);left:50%;transform:translateX(-50%);background:#fff;border:1px solid #e2e2e2;border-top:3px solid #c9963a;box-shadow:0 10px 36px rgba(0,0,0,.11);min-width:780px;padding:30px 32px;grid-template-columns:repeat(3,1fr);gap:26px;z-index:9999}
+  .nav-links>li:hover .nav-drop{display:grid}
+  .nav-drop.tools-drop{min-width:420px;grid-template-columns:repeat(2,1fr)}
+  .dc h5{font-family:'DM Sans',sans-serif;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:#c9963a;font-weight:600;margin-bottom:10px;padding-bottom:7px;border-bottom:1px solid #f0f0f0}
+  .dc ul{list-style:none}.dc ul li{margin-bottom:6px}
+  .dc ul li a{font-size:.8rem;color:#444;text-decoration:none;transition:color .2s,padding .15s;display:block;font-family:'DM Sans',sans-serif;font-weight:300}
+  .dc ul li a:hover{color:#c9963a;padding-left:4px}
+  .nav-right{display:flex;align-items:center}
+  .nav-burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;background:none;border:none}
+  .nav-burger span{display:block;width:22px;height:2px;background:#111}
+  .container{max-width:1200px;margin:0 auto;padding:0 48px}
+  .section-label{font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:13px;display:block}
+  h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,3.6rem);line-height:1.1;font-weight:700;color:var(--white);letter-spacing:-.02em}
+  h1 em{color:var(--gold);font-style:italic}
+  h2{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,2.4vw,2.4rem);font-weight:700;color:var(--white);letter-spacing:-.02em;line-height:1.2}
+  h3{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:600;color:var(--white);margin-bottom:10px}
+  p{color:var(--cream-dim);margin-bottom:13px}
+  p:last-child{margin-bottom:0}
+  .gold-line{width:52px;height:2px;background:var(--gold);margin:14px 0 24px}
+  .btn-primary{background:var(--gold);color:var(--bg);padding:13px 32px;text-decoration:none;font-weight:500;font-size:.84rem;letter-spacing:.08em;text-transform:uppercase;transition:all .25s;display:inline-block;border-radius:2px}
+  .btn-primary:hover{background:var(--gold-light);transform:translateY(-2px)}
+  .btn-outline{border:1px solid var(--border);color:var(--cream-dim);padding:13px 32px;text-decoration:none;font-size:.84rem;letter-spacing:.08em;text-transform:uppercase;transition:all .25s;display:inline-block;border-radius:2px}
+  .btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+  .tool-hero{min-height:480px;display:flex;align-items:center;padding:calc(var(--nav-h)+60px) 0 60px;position:relative;overflow:hidden;background-image:url('https://images.unsplash.com/photo-1553729459-efe14ef6055d?w=1400&q=80&auto=format&fit=crop');background-size:cover;background-position:center}
+  .tool-hero::before{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(11,15,20,.97) 0%,rgba(11,15,20,.75) 60%,rgba(11,15,20,.4) 100%)}
+  .tool-hero .container{position:relative;z-index:1}
+  .hero-text{max-width:620px}
+  .hero-sub{font-size:.98rem;color:var(--cream-dim);max-width:520px;margin:0 0 30px;line-height:1.8}
+  .hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+  .breadcrumb{padding:16px 0;border-bottom:1px solid var(--border2)}
+  .breadcrumb-inner{max-width:1200px;margin:0 auto;padding:0 48px;font-size:.75rem;color:var(--cream-dim);display:flex;gap:8px;align-items:center}
+  .breadcrumb-inner a{color:var(--cream-dim);text-decoration:none;transition:color .2s}
+  .breadcrumb-inner a:hover{color:var(--gold)}
+  .breadcrumb-sep{color:var(--gold-dim)}
+  #calculator{padding:80px 0;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+  .calc-layout{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;margin-top:40px}
+  .calc-form{background:var(--bg3);padding:36px;border:1px solid var(--border2)}
+  .field{margin-bottom:18px}
+  label{display:block;font-size:.73rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cream-dim);margin-bottom:6px;font-weight:500}
+  input[type="number"]{width:100%;background:var(--bg);border:1px solid var(--border2);color:var(--cream);padding:10px 13px;font-family:'DM Sans',sans-serif;font-size:.92rem;outline:none;transition:border-color .2s;-moz-appearance:textfield}
+  input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none}
+  input[type="number"]:focus{border-color:var(--gold)}
+  .calc-btn{width:100%;background:var(--gold);color:var(--bg);border:none;padding:14px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;font-size:.84rem;letter-spacing:.12em;text-transform:uppercase;margin-top:8px;transition:all .25s;border-radius:2px}
+  .calc-btn:hover{background:var(--gold-light)}
+  .results-panel{display:flex;flex-direction:column;gap:16px}
+  .result-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+  .result-card{background:var(--bg3);padding:20px 22px;border:1px solid var(--border2)}
+  .result-label{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cream-dim);margin-bottom:4px}
+  .result-value{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--gold);font-weight:600}
+  .big-rate{background:var(--bg3);padding:28px;border:1px solid var(--gold-dim);text-align:center;display:none}
+  .big-rate.show{display:block}
+  .big-rate-num{font-family:'Playfair Display',serif;font-size:4rem;font-weight:700;color:var(--gold);line-height:1}
+  .big-rate-label{font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;color:var(--cream-dim);margin-top:8px}
+  .chart-box{background:var(--bg3);padding:24px;border:1px solid var(--border2)}
+  .chart-box h4{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--cream-dim);margin-bottom:16px}
+  /* FI TABLE */
+  .fi-table{width:100%;border-collapse:collapse;margin-top:32px}
+  .fi-table th{font-family:'DM Sans',sans-serif;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);padding:12px 16px;text-align:left;border-bottom:2px solid var(--border)}
+  .fi-table td{padding:12px 16px;border-bottom:1px solid var(--border2);font-size:.86rem;color:var(--cream-dim)}
+  .fi-table tr.highlight td{background:rgba(201,150,58,.06);color:var(--cream)}
+  .fi-table tr:hover td{background:rgba(255,255,255,.02)}
+  #content{padding:80px 0}
+  .content-grid{display:grid;grid-template-columns:1fr 360px;gap:56px;align-items:start}
+  .content-body p{font-size:.92rem;line-height:1.8}
+  .sidebar{background:var(--bg2);border:1px solid var(--border);padding:28px;position:sticky;top:80px}
+  .sidebar h4{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--border2)}
+  .sidebar ul{list-style:none}.sidebar ul li{margin-bottom:10px}
+  .sidebar ul li a{color:var(--cream-dim);text-decoration:none;font-size:.84rem;transition:color .2s;display:flex;align-items:center;gap:8px}
+  .sidebar ul li a:hover{color:var(--gold)}
+  #faq{padding:80px 0;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+  .faq-list{margin-top:36px}
+  .faq-item{border-bottom:1px solid var(--border2)}
+  .faq-q{width:100%;background:none;border:none;color:var(--white);font-family:'DM Sans',sans-serif;font-size:.93rem;font-weight:400;text-align:left;padding:18px 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;transition:color .2s}
+  .faq-q:hover{color:var(--gold)}
+  .faq-q .fi{color:var(--gold);font-size:1.1rem;flex-shrink:0;transition:transform .3s}
+  .faq-q.open .fi{transform:rotate(45deg)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;font-size:.86rem;color:var(--cream-dim)}
+  .faq-a.open{max-height:400px;padding-bottom:16px}
+  footer{background:var(--bg);border-top:1px solid var(--border);padding:52px 0 28px}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid var(--border2);margin-bottom:26px}
+  .footer-brand .bn{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--gold);margin-bottom:9px}
+  .footer-brand p{font-size:.82rem}
+  .footer-col h4{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cream);margin-bottom:16px;font-weight:500}
+  .footer-col ul{list-style:none}.footer-col ul li{margin-bottom:8px}
+  .footer-col ul li a{color:var(--cream-dim);text-decoration:none;font-size:.82rem;transition:color .2s}
+  .footer-col ul li a:hover{color:var(--gold)}
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center}
+  .footer-bottom p{font-size:.76rem;color:var(--cream-dim);margin:0}.social-links{display:flex;gap:16px}.social-links a{color:var(--cream-dim);text-decoration:none;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;transition:color .2s}.social-links a:hover{color:var(--gold)}
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.visible{opacity:1;transform:none}
+  @media(max-width:960px){
+  .nav-links{display:none}
+  .nav-burger{display:flex}
+  .calc-layout,.content-grid,.nw-cols,.fee-comparison{grid-template-columns:1fr;gap:20px}
+  .result-grid{grid-template-columns:1fr}
+  .container{padding:0 24px}
+  .breadcrumb-inner{padding:0 24px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:28px}
+}
+.nav-logo svg{display:block;flex-shrink:0}.nav-logo .fl{display:none}
+
+  /* ── Phase 14 Accessibility Styles ── */
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--gold) !important; outline-offset: 2px !important; }
+  .skip-link { position: absolute; top: -100px; left: 16px; background: var(--gold); color: #0b0f14; padding: 10px 18px; font-weight: 600; font-size: 0.82rem; letter-spacing: 0.05em; text-transform: uppercase; z-index: 100000; text-decoration: none; border-radius: 0 0 4px 4px; transition: top 0.15s ease-out; }
+  .skip-link:focus, .skip-link:focus-visible { top: 0; outline: 2px solid #fff; }
+
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://coast-firecalculator.com/savings-rate-calculator#webpage",
+      "url": "https://coast-firecalculator.com/savings-rate-calculator",
+      "name": "Savings Rate Calculator | Coast FIRE Calculator",
+      "description": "Free savings rate calculator. Calculate your personal savings percentage and see exactly how savings rates accelerate your years to financial independence.",
+      "dateModified": "2026-09-20",
+      "breadcrumb": {
+        "@id": "https://coast-firecalculator.com/savings-rate-calculator#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://coast-firecalculator.com/savings-rate-calculator#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://coast-firecalculator.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculators",
+          "item": "https://coast-firecalculator.com/#calculator"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Savings Rate Calculator",
+          "item": "https://coast-firecalculator.com/savings-rate-calculator"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://coast-firecalculator.com/savings-rate-calculator#app",
+      "name": "Savings Rate Calculator",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free savings rate calculator. Calculate your personal savings percentage and see exactly how savings rates accelerate your years to financial independence.",
+      "url": "https://coast-firecalculator.com/savings-rate-calculator",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://coast-firecalculator.com/#organization",
+        "name": "Coast FIRE Calculator",
+        "url": "https://coast-firecalculator.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://coast-firecalculator.com/logo.png",
+          "width": 512,
+          "height": 512
+        }
+      },
+      "featureList": [
+        "Gross vs net savings rate calculation",
+        "Years to Financial Independence projection table",
+        "Interactive savings breakdown visualization",
+        "Front-loading Coast FIRE strategy integration"
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body> 
+<a href="#calculator" class="skip-link">Skip to Calculator</a>
+
+<nav><div class="nav-inner"><a href="/" class="nav-logo"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M14 2C14 2 20 8 18 13C20 11.5 21.5 14 20.5 17C20.5 20.5 17.5 22.5 14 22.5C10.5 22.5 7.5 20.5 7.5 17C6.5 14 8 11.5 10 13C8 8 14 2 14 2Z" fill="#c9963a"/><path d="M14 9.5C16.5 12.5 15.5 15 16.5 14C17.5 15.5 16.5 17.5 14 18.5C11.5 17.5 10.5 15.5 11.5 14C12.5 15 11.5 12.5 14 9.5Z" fill="#f0d080" opacity="0.75"/><path d="M3 26.5C5.5 24 8 27 10.5 25C13 23 15 27 17.5 25C20 23 22.5 26.5 25 26" stroke="#c9963a" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg> Coast Fire Calculator</a><ul class="nav-links"><li><a href="/">Home</a></li><li><a href="/about-coast-fire-calculator">About Us</a></li><li><a href="/free-coast-fire-calculator-guide">Guides</a></li><li><button>Blog <span class="chev">&#9662;</span></button><div class="nav-drop"><div class="dc"><h5>FIRE</h5><ul><li><a href="/what-is-fire-financial-independence-retire-early">What Is FIRE?</a></li><li><a href="/what-is-coast-fire-guide">Coast FIRE</a></li><li><a href="/lean-fire-retirement-guide">Lean FIRE</a></li><li><a href="/fat-fire-retirement-guide">Fat FIRE</a></li><li><a href="/barista-fire-retirement-guide">Barista FIRE</a></li><li><a href="/fire-strategies-financial-independence">FIRE Strategies</a></li><li><a href="/fire-planning-roadmap">FIRE Planning Roadmap</a></li><li><a href="/fire-vs-traditional-retirement">FIRE vs Traditional Retirement</a></li></ul><h5 class="gap">Investing</h5><ul><li><a href="/stock-market-basics-for-beginners">Stock Market Basics</a></li><li><a href="/investment-portfolio-strategy">Portfolio Strategy</a></li><li><a href="/index-fund-investing-guide">Index Fund Investing</a></li><li><a href="/dividend-investing-guide">Dividend Investing</a></li><li><a href="/long-term-investing-strategy">Long-Term Investing</a></li><li><a href="/investment-risk-management">Risk Management</a></li><li><a href="/asset-allocation-strategy">Asset Allocation</a></li></ul></div><div class="dc"><h5>Retirement</h5><ul><li><a href="/early-retirement-planning-guide">Early Retirement</a></li><li><a href="/retirement-savings-guide">Retirement Savings</a></li><li><a href="/retirement-income-strategies">Retirement Income Strategies</a></li><li><a href="/four-percent-rule-retirement-withdrawal">Withdrawal Strategies (4% Rule)</a></li><li><a href="/retirement-planning-roadmap">Retirement Planning Roadmap</a></li><li><a href="/retirement-accounts-basics">Retirement Accounts Basics</a></li></ul><h5 class="gap">Personal Finance</h5><ul><li><a href="/budgeting-and-saving-guide">Budgeting &amp; Saving</a></li><li><a href="/expense-tracking-guide">Expense Tracking</a></li><li><a href="/debt-management-strategies">Debt Management</a></li><li><a href="/financial-planning-basics">Financial Planning Basics</a></li><li><a href="/healthy-money-habits">Money Habits</a></li><li><a href="/emergency-fund-planning-guide">Emergency Fund Planning</a></li></ul></div><div class="dc"><h5>Wealth Building</h5><ul><li><a href="/passive-income-ideas">Passive Income</a></li><li><a href="/net-worth-growth-strategies">Net Worth Growth</a></li><li><a href="/asset-building-strategies">Asset Building</a></li><li><a href="/multiple-income-streams-guide">Multiple Income Streams</a></li><li><a href="/wealth-building-strategy">Wealth Strategy</a></li><li><a href="/financial-independence-journey">Financial Independence Journey</a></li></ul><h5 class="gap">Tax Optimization</h5><ul><li><a href="/tax-planning-guide">Tax Planning</a></li><li><a href="/reduce-taxes-legally-strategies">Reduce Taxes Legally</a></li><li><a href="/investment-tax-efficiency">Investment Tax Efficiency</a></li><li><a href="/retirement-tax-strategies">Retirement Tax Strategies</a></li><li><a href="/tax-efficient-withdrawal-strategy">Tax-Efficient Withdrawal</a></li><li><a href="/capital-gains-tax-strategies">Capital Gains Strategies</a></li></ul></div></div></li><li><button>Tools <span class="chev">&#9662;</span></button><div class="nav-drop tools-drop"><div class="dc"><h5>Calculators</h5><ul><li><a href="/compound-interest-calculator">Compound Interest Calculator</a></li><li><a href="/fire-number-calculator">FIRE Number Calculator</a></li><li><a href="/savings-rate-calculator">Savings Rate Calculator</a></li></ul></div><div class="dc"><h5>More Tools</h5><ul><li><a href="/retirement-calculator">Retirement Calculator</a></li><li><a href="/net-worth-calculator">Net Worth Calculator</a></li><li><a href="/investment-fee-calculator">Investment Fee Calculator</a></li></ul></div></div></li></ul><div class="nav-right"><button class="nav-burger" onclick="toggleMobile(this)" aria-label="Toggle Navigation Menu" aria-expanded="false"><span></span><span></span><span></span></button></div></div></nav>
+
+<div class="bc" style="max-width:1200px;margin:calc(var(--nav-h) + 18px) auto 0;padding:0 48px;font-size:.78rem;color:var(--cream-dim);">
+  <a href="/" style="color:var(--cream-dim);text-decoration:none;">Home</a>
+  <span style="color:var(--gold-dim);margin:0 7px;">&rsaquo;</span>
+  <a href="/#calculator" style="color:var(--cream-dim);text-decoration:none;">Calculators</a>
+  <span style="color:var(--gold-dim);margin:0 7px;">&rsaquo;</span>
+  <span style="color:var(--gold);">Savings Rate Calculator</span>
+</div>
+
+<div class="breadcrumb"><div class="breadcrumb-inner"><a href="/">Home</a><span class="breadcrumb-sep">&rsaquo;</span><span>Savings Rate Calculator</span></div></div>
+
+<section class="tool-hero"><div class="container"><div class="hero-text"><span class="section-label">&#128176; Free Calculator</span><h1>Savings Rate <em>Calculator</em></h1><p class="hero-sub">Your savings rate is the single most important factor in reaching financial independence. Calculate yours instantly and see how many years until you're free.</p><div class="hero-btns"><a href="#calculator" class="btn-primary">Calculate My Savings Rate &#8595;</a><a href="/" class="btn-outline">Coast FIRE Calculator</a></div></div></div></section>
+
+<section id="calculator">
+  <div class="container">
+    <span class="section-label">The Calculator</span>
+    <h2>Savings Rate Calculator</h2>
+    <div class="gold-line"></div>
+    <div class="calc-layout">
+      <div class="calc-form">
+        <div class="field"><label>Monthly Take-Home Pay ($)</label><input type="number" id="takeHome" value="6000" min="0"></div>
+        <div class="field"><label>Monthly Total Expenses ($)</label><input type="number" id="expenses" value="3500" min="0"></div>
+        <div class="field"><label>Monthly Savings / Investments ($)</label><input type="number" id="savings" value="2000" min="0"></div>
+        <div class="field"><label for="srAssets">Current Invested Assets ($)</label><input type="number" id="srAssets" aria-label="Current invested assets in dollars" value="50000" min="0"></div>
+        <div class="field"><label>Expected Annual Return</label>
+          <div style="position:relative"><input type="number" id="srReturn" value="7" min="0" max="20" step="0.1" style="padding-right:34px"><span style="position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:.8rem">%</span></div>
+        </div>
+        <button class="calc-btn" onclick="calcSavingsRate()">Calculate My Savings Rate &rarr;</button>
+      </div>
+      <div class="results-panel">
+        <div class="big-rate" id="bigRate" aria-live="polite">
+          <div class="big-rate-num" id="bigRateNum">&mdash;</div>
+          <div class="big-rate-label">Your Savings Rate</div>
+        </div>
+        <div class="result-grid">
+          <div class="result-card"><div class="result-label">Years to FI</div><div class="result-value" id="srYears">&mdash;</div></div>
+          <div class="result-card"><div class="result-label">Monthly Surplus</div><div class="result-value" id="srSurplus">&mdash;</div></div>
+          <div class="result-card"><div class="result-label">FIRE Number</div><div class="result-value" id="srFireNum">&mdash;</div></div>
+          <div class="result-card"><div class="result-label">FI Date (est.)</div><div class="result-value" id="srDate">&mdash;</div></div>
+        </div>
+        <div class="chart-box">
+          <h4>Portfolio Growth to Financial Independence</h4>
+          <canvas id="srChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:60px">
+      <span class="section-label">The Famous Table</span>
+      <h2>Savings Rate vs Years to Financial Independence</h2>
+      <div class="gold-line"></div>
+      <p style="max-width:640px;font-size:.9rem">This table, popularized by Mr. Money Mustache, shows how dramatically your savings rate determines how quickly you reach financial independence &mdash; completely regardless of your income level.</p>
+      <table class="fi-table" id="fiTable">
+        <thead><tr><th>Savings Rate</th><th>Years to FI</th><th>Annual Expenses Covered</th><th>FI Category</th></tr></thead>
+        <tbody>
+          <tr><td>5%</td><td>66 years</td><td>$570/yr of $600/mo</td><td style="color:var(--cream-dim)">Standard</td></tr>
+          <tr><td>10%</td><td>43 years</td><td>$540/yr of $600/mo</td><td style="color:var(--cream-dim)">Standard</td></tr>
+          <tr><td>20%</td><td>32 years</td><td>$480/yr of $600/mo</td><td style="color:var(--cream-dim)">Good</td></tr>
+          <tr><td>30%</td><td>25 years</td><td>$420/yr of $600/mo</td><td style="color:var(--gold)">FIRE Focused</td></tr>
+          <tr><td>40%</td><td>20 years</td><td>$360/yr of $600/mo</td><td style="color:var(--gold)">FIRE Focused</td></tr>
+          <tr><td>50%</td><td>17 years</td><td>$300/yr of $600/mo</td><td style="color:var(--gold-light)">FIRE Accelerated</td></tr>
+          <tr><td>60%</td><td>13 years</td><td>$240/yr of $600/mo</td><td style="color:var(--gold-light)">FIRE Accelerated</td></tr>
+          <tr><td>70%</td><td>9 years</td><td>$180/yr of $600/mo</td><td style="color:var(--green)">Extreme FIRE</td></tr>
+          <tr><td>75%</td><td>7 years</td><td>$150/yr of $600/mo</td><td style="color:var(--green)">Extreme FIRE</td></tr>
+          <tr><td>80%</td><td>5.5 years</td><td>$120/yr of $600/mo</td><td style="color:var(--green)">Extreme FIRE</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="content">
+  <div class="container">
+    <div class="content-grid">
+      <div class="content-body">
+        <span class="section-label">Why Savings Rate Is Everything</span>
+        <h2>Why Your Savings Rate Matters More Than Your Income</h2>
+        <div class="gold-line"></div>
+        <p>The FIRE community's most counterintuitive insight is that your savings rate matters far more than your income in determining when you'll reach financial independence. A person earning $50,000 and saving 50% will reach FI faster than someone earning $150,000 and saving 15% &mdash; because your savings rate determines both how quickly you accumulate wealth and how much you'll need in retirement (since low spending means a smaller required portfolio).</p>
+        <p>The logic is elegant: if you spend 90% of your income (10% savings rate), you need 90 times your current expenses saved before you can retire. If you spend 50% (50% savings rate), you only need 17 years' worth of expenses. The math works regardless of whether your income is $30,000 or $300,000 per year.</p>
+        <h3>How to Calculate Your Savings Rate</h3>
+        <p>The most common method is: Savings Rate = Monthly Savings &divide; Monthly Take-Home Pay &times; 100. Some calculate it using gross income (before taxes), which produces a different number. For FI planning purposes, using take-home pay is more practical since that's what you actually have available to allocate between spending and saving.</p>
+        <p>Include all forms of saving: 401(k) contributions, Roth IRA contributions, brokerage investments, and debt paydown beyond minimum payments. If your employer matches 401(k) contributions, you can include that match in your savings total since it counts toward your wealth accumulation.</p>
+        <h3>Strategies to Increase Your Savings Rate</h3>
+        <p>The two levers are income and expenses. On the expense side: housing is typically the biggest opportunity (20-30% of most budgets), followed by transportation and food. On the income side: job-hopping, skill development, and side income streams can meaningfully increase earnings. A 5-10% increase in take-home pay, combined with keeping expenses flat, can push your savings rate up dramatically.</p>
+        <p>The most powerful move is often the simplest: automate your savings. Transfer money to investment accounts on the same day your paycheck arrives, before you can spend it. This forces you to live on what remains rather than trying to save what's left over at the end of the month &mdash; which typically doesn't work.</p>
+      </div>
+      <div class="sidebar reveal">
+        <h4>Related Tools</h4>
+        <ul>
+          <li><a href="/">&#128293; Coast FIRE Calculator</a></li>
+          <li><a href="/fire-number-calculator">&#128293; FIRE Number Calculator</a></li>
+          <li><a href="/compound-interest-calculator">&#128290; Compound Interest</a></li>
+          <li><a href="/retirement-calculator">&#127958; Retirement Calculator</a></li>
+          <li><a href="/net-worth-calculator">&#128202; Net Worth Calculator</a></li>
+          <li><a href="/investment-fee-calculator">&#128184; Investment Fee Calculator</a></li>
+        </ul>
+        <h4 style="margin-top:28px">Quick Reference</h4>
+        <ul>
+          <li><a href="/retirement-savings-guide">10% savings = 43 yrs to FI</a></li>
+          <li><a href="/budgeting-and-saving-guide">25% savings = 32 yrs to FI</a></li>
+          <li><a href="/what-is-fire-financial-independence-retire-early">50% savings = 17 yrs to FI</a></li>
+          <li><a href="/fire-strategies-financial-independence">75% savings = 7 yrs to FI</a></li>
+        </ul>
+        <div style="margin-top:24px;padding:16px;border:1px solid var(--border2);border-left:2px solid var(--gold)">
+          <p style="font-size:.8rem;margin:0">Assumes 5% real return on investments and starting from zero. With existing savings, your timeline is shorter.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="coast-bridge-section" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:64px 0;margin:48px 0;">
+  <div class="container" style="max-width:1200px;margin:0 auto;padding:0 48px;">
+    <div style="background:linear-gradient(135deg,rgba(22,32,43,0.95) 0%,rgba(11,15,20,0.95) 100%);border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:4px;padding:36px 40px;">
+      <span style="font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);font-weight:600;display:block;margin-bottom:10px;">Coast FIRE Integration</span>
+      <h3 style="font-family:'Playfair Display',serif;font-size:clamp(1.4rem,2.2vw,1.9rem);color:var(--white);margin-bottom:14px;line-height:1.25;">Front-Loading Your Savings Rate: The Coast FIRE Strategy</h3>
+      <p style="font-size:0.93rem;color:var(--cream-dim);line-height:1.8;max-width:860px;margin-bottom:24px;">Conventional FIRE requires maintaining an extreme 50% to 70% savings rate for 15 to 20 grueling years. Coast FIRE flips this dynamic: maintain an aggressive savings rate for just 5 to 7 years in your 20s or 30s until your milestone is funded, then reduce your ongoing savings rate to zero percent. Earn only what you spend, spend 100% of your earnings guilt-free, and let compounding finish the race.</p>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
+        <a href="/#calculator" class="btn-primary" style="background:var(--gold);color:var(--bg);padding:12px 28px;text-decoration:none;font-weight:600;font-size:0.82rem;letter-spacing:0.08em;text-transform:uppercase;border-radius:2px;display:inline-block;">Check When Your Savings Rate Hits 0% &rarr;</a>
+        <a href="/coast-fire-vs-barista-fire" style="color:var(--gold);text-decoration:none;font-size:0.86rem;border-bottom:1px solid rgba(201,150,58,0.3);padding-bottom:2px;">Coast vs Barista FIRE Guide &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <span class="section-label reveal">Questions &amp; Answers</span>
+    <h2 class="reveal">Frequently Asked Questions</h2>
+    <div class="gold-line reveal"></div>
+    <div class="faq-list reveal">
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">What is a good savings rate?<span class="fi">+</span></button><div class="faq-a">For standard retirement at 65, a 15% savings rate is commonly recommended. For early retirement (FIRE), a savings rate of 30-50% or higher is typical. The higher your savings rate, the faster you reach financial independence. Even moving from a 10% to a 20% savings rate reduces your working years by about 11 years. A "good" savings rate depends on when you want to retire &mdash; use the calculator above to see your specific timeline.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">Should I include employer 401(k) match in my savings rate?<span class="fi">+</span></button><div class="faq-a">Yes, you can include your employer's 401(k) match in your savings rate calculation since it directly contributes to your wealth accumulation. If you contribute 6% and your employer matches 3%, your effective contribution rate is 9%. Some FI practitioners calculate two numbers: their personal savings rate (just their contributions) and their total savings rate (including employer match). Both are useful to know.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">How does the savings rate affect how long I need to work?<span class="fi">+</span></button><div class="faq-a">The relationship is dramatic and non-linear. Going from a 10% to a 20% savings rate cuts your working years from 43 to 32 years. Going from 30% to 50% cuts it from 25 years to just 17 years. This is because your savings rate simultaneously determines how fast you accumulate wealth AND how much you'll need (lower expenses means a smaller required portfolio). Both effects compound in your favor as your savings rate increases.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">What's the best way to increase my savings rate quickly?<span class="fi">+</span></button><div class="faq-a">The fastest levers are: (1) Reduce housing costs, the largest expense for most people. Downsizing, house hacking, or moving to a lower cost-of-living area can save $500-$1,500/month. (2) Eliminate car payments, especially high-interest auto loans. (3) Audit subscriptions and recurring expenses. (4) Meal prep instead of dining out. On the income side: asking for a raise, developing a marketable skill, or starting a side income stream can increase take-home pay. Automate savings to avoid spending money you intended to save.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">Can I reach financial independence on a modest income?<span class="fi">+</span></button><div class="faq-a">Yes. Financial independence is about the ratio between saving and spending, not the absolute level of income. Someone earning $40,000 and saving 50% ($20,000/year) will reach FI in approximately 17 years with a $500,000 portfolio (at 4% withdrawal, $20,000/year income). The math works at any income level. Low-cost-of-living areas, geographic arbitrage, and minimalist lifestyles all make high savings rates achievable on moderate incomes.</div></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="container"><div class="footer-grid"><div class="footer-brand"><div class="bn"><svg width="20" height="20" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:inline-block;vertical-align:middle;margin-right:6px"><path d="M14 2C14 2 20 8 18 13C20 11.5 21.5 14 20.5 17C20.5 20.5 17.5 22.5 14 22.5C10.5 22.5 7.5 20.5 7.5 17C6.5 14 8 11.5 10 13C8 8 14 2 14 2Z" fill="#c9963a"/><path d="M14 9.5C16.5 12.5 15.5 15 16.5 14C17.5 15.5 16.5 17.5 14 18.5C11.5 17.5 10.5 15.5 11.5 14C12.5 15 11.5 12.5 14 9.5Z" fill="#f0d080" opacity="0.75"/><path d="M3 26.5C5.5 24 8 27 10.5 25C13 23 15 27 17.5 25C20 23 22.5 26.5 25 26" stroke="#c9963a" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>Coast Fire Calculator</div><p>A free, transparent resource hub for Coast FIRE planning, retirement math, and practical wealth-building education.</p><p style="margin-top:12px;font-size:.74rem;color:var(--cream-dim)">Educational content only. Not financial, tax, or investment advice.</p></div><div class="footer-col"><h4>Navigation</h4><ul><li><a href="/">Home</a></li><li><a href="/#calculator">Calculator</a></li><li><a href="/about-coast-fire-calculator">About Us</a></li><li><a href="/free-coast-fire-calculator-guide">Guides</a></li><li><a href="/what-is-fire-financial-independence-retire-early">Blog</a></li></ul></div><div class="footer-col"><h4>FIRE Topics</h4><ul><li><a href="/what-is-coast-fire-guide">Coast FIRE</a></li><li><a href="/what-is-fire-financial-independence-retire-early">What Is FIRE?</a></li><li><a href="/lean-fire-retirement-guide">Lean FIRE</a></li><li><a href="/fat-fire-retirement-guide">Fat FIRE</a></li><li><a href="/barista-fire-retirement-guide">Barista FIRE</a></li><li><a href="/fire-vs-traditional-retirement">FIRE vs Retirement</a></li></ul></div><div class="footer-col"><h4>Resources</h4><ul><li><a href="/four-percent-rule-retirement-withdrawal">The 4% Rule</a></li><li><a href="/index-fund-investing-guide">Index Fund Investing</a></li><li><a href="/retirement-accounts-basics">Retirement Accounts</a></li><li><a href="/coast-fire-formula">Coast FIRE Math</a></li><li><a href="/coast-fire-number-by-age">Coast FIRE by Age</a></li><li><a href="/coast-fire-calculator-for-couples">Coast FIRE for Couples</a></li></ul></div><div class="footer-col"><h4>Tools</h4><ul><li><a href="/compound-interest-calculator">Compound Interest</a></li><li><a href="/retirement-calculator">Retirement Calculator</a></li><li><a href="/fire-number-calculator">FIRE Number</a></li><li><a href="/savings-rate-calculator">Savings Rate</a></li><li><a href="/net-worth-calculator">Net Worth</a></li><li><a href="/investment-fee-calculator">Investment Fees</a></li></ul></div></div><div class="footer-bottom"><p>&copy; 2026 Coast Fire Calculator. All Rights Reserved.</p><div class="social-links"><a href="/coast-fire-formula">Methodology</a><a href="/coast-fire-vs-fire">Compare Paths</a><a href="/#calculator">Calculator</a></div></div></div></footer>
+
+<script>
+
+let chartLoadPromise = null;
+function loadChartJs() {
+  if (window.Chart) return Promise.resolve();
+  if (chartLoadPromise) return chartLoadPromise;
+  chartLoadPromise = new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js';
+    script.async = true;
+    script.onload = resolve;
+    script.onerror = reject;
+    document.head.appendChild(script);
+  });
+  return chartLoadPromise;
+}
+
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:0.07});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+function toggleFaq(btn) {
+  const ans = btn.nextElementSibling;
+  const isOpen = ans.classList.contains('open');
+  document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
+  document.querySelectorAll('.faq-q').forEach(b => {
+    b.classList.remove('open');
+    b.setAttribute('aria-expanded', 'false');
+  });
+  if (!isOpen) {
+    ans.classList.add('open');
+    btn.classList.add('open');
+    btn.setAttribute('aria-expanded', 'true');
+  }
+}
+function toggleMobile(){const ul=document.querySelector('.nav-links');if(ul.style.display==='flex'){ul.style.display='none'}else{ul.style.cssText='display:flex;flex-direction:column;position:fixed;top:64px;left:0;right:0;background:#fff;padding:20px 24px;border-bottom:1px solid #e2e2e2;z-index:9998;max-height:80vh;overflow-y:auto'}}
+function fmt(n){if(Math.abs(n)>=1e6)return'$'+(n/1e6).toFixed(2)+'M';if(Math.abs(n)>=1e3)return'$'+(n/1e3).toFixed(1)+'K';return'$'+Math.round(n).toLocaleString()}
+let srChartInst=null;
+function calcSavingsRate(){
+  const takeHome=parseFloat(document.getElementById('takeHome').value)||6000;
+  const expenses=parseFloat(document.getElementById('expenses').value)||3500;
+  const sav=parseFloat(document.getElementById('savings').value)||2000;
+  const assets=parseFloat(document.getElementById('srAssets').value)||0;
+  const ret=parseFloat(document.getElementById('srReturn').value)/100||0.07;
+  const sr=Math.max(0,Math.min(100,(sav/takeHome)*100));
+  const surplus=takeHome-expenses;
+  const annualSpend=(takeHome-sav)*12;
+  const fireNum=annualSpend/0.04;
+  let bal=assets,years=0;
+  while(bal<fireNum&&years<100){bal=bal*(1+ret)+sav*12;years++}
+  const fiYear=new Date().getFullYear()+years;
+  document.getElementById('bigRate').classList.add('show');
+  document.getElementById('bigRateNum').textContent=sr.toFixed(1)+'%';
+  document.getElementById('srYears').textContent=years<100?years+' yrs':'40+ yrs';
+  document.getElementById('srSurplus').textContent=fmt(surplus)+'/mo';
+  document.getElementById('srFireNum').textContent=fmt(fireNum);
+  document.getElementById('srDate').textContent=years<100?fiYear:'40+ yrs';
+  const labels=[],balData=[],target=[];
+  let b=assets;
+  for(let y=0;y<=Math.min(years+3,60);y++){labels.push('Yr '+y);balData.push(Math.round(b));target.push(Math.round(fireNum));if(y<60)b=b*(1+ret)+sav*12}
+  loadChartJs().then(() => {
+    if(srChartInst)srChartInst.destroy();
+  const ctx=document.getElementById('srChart').getContext('2d');
+  srChartInst=new Chart(ctx,{type:'line',data:{labels,datasets:[{label:'Portfolio Value',data:balData,borderColor:'#c9963a',backgroundColor:'rgba(201,150,58,.08)',fill:true,tension:.4,pointRadius:0,borderWidth:2},{label:'FI Number (FIRE)',data:target,borderColor:'rgba(39,174,96,.55)',borderDash:[4,4],fill:false,pointRadius:0,borderWidth:1.5}]},options:{responsive:true,interaction:{mode:'index',intersect:false},scales:{x:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#a89880',font:{size:9},maxTicksLimit:10}},y:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#a89880',font:{size:9},callback:v=>v>=1e6?'$'+(v/1e6).toFixed(1)+'M':'$'+(v/1e3).toFixed(0)+'K'}}},plugins:{legend:{labels:{color:'#a89880',font:{size:10},boxWidth:13}},tooltip:{backgroundColor:'#16202b',borderColor:'rgba(201,150,58,.3)',borderWidth:1,titleColor:'#f0e8d8',bodyColor:'#a89880',callbacks:{label:c=>' '+c.dataset.label+': '+fmt(c.raw)}}}}});
+  });
+}
+window.addEventListener('load',calcSavingsRate);
+</script>
+</body>
+</html>
+
+
+

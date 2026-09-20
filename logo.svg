@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#16202b"/>
+      <stop offset="100%" stop-color="#0b0f14"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e8b96a"/>
+      <stop offset="100%" stop-color="#c9963a"/>
+    </linearGradient>
+    <linearGradient id="innerGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff0cc"/>
+      <stop offset="100%" stop-color="#f0d080"/>
+    </linearGradient>
+  </defs>
+  <!-- Background with subtle border -->
+  <rect width="512" height="512" rx="48" fill="url(#bgGrad)"/>
+  <rect x="8" y="8" width="496" height="496" rx="42" fill="none" stroke="#c9963a" stroke-width="3" stroke-opacity="0.25"/>
+
+  <!-- Main Flame Graphic scaled to center -->
+  <g transform="translate(136, 60) scale(8.5)">
+    <!-- Outer Flame -->
+    <path d="M14 2C14 2 20 8 18 13C20 11.5 21.5 14 20.5 17C20.5 20.5 17.5 22.5 14 22.5C10.5 22.5 7.5 20.5 7.5 17C6.5 14 8 11.5 10 13C8 8 14 2 14 2Z" fill="url(#goldGrad)"/>
+    <!-- Inner Flame -->
+    <path d="M14 9.5C16.5 12.5 15.5 15 16.5 14C17.5 15.5 16.5 17.5 14 18.5C11.5 17.5 10.5 15.5 11.5 14C12.5 15 11.5 12.5 14 9.5Z" fill="url(#innerGold)" opacity="0.85"/>
+    <!-- Wave -->
+    <path d="M3 26.5C5.5 24 8 27 10.5 25C13 23 15 27 17.5 25C20 23 22.5 26.5 25 26" stroke="#c9963a" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+  </g>
+
+  <!-- Brand Typography -->
+  <text x="256" y="380" font-family="'Playfair Display', Georgia, serif" font-size="34" font-weight="700" fill="#f7f4ef" text-anchor="middle" letter-spacing="1">COAST FIRE</text>
+  <text x="256" y="420" font-family="'DM Sans', Helvetica, Arial, sans-serif" font-size="20" font-weight="500" fill="#c9963a" text-anchor="middle" letter-spacing="4">CALCULATOR</text>
+  <text x="256" y="455" font-family="'DM Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="300" fill="#a89880" text-anchor="middle" letter-spacing="2">EMPIRICAL RETIREMENT SIMULATION</text>
+</svg>
