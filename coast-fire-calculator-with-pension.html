@@ -391,8 +391,22 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:52px 0 28
           <div class="p-group-title"><span>&#128200;</span> Portfolio Assumptions</div>
           <div class="p-form-row">
             <div class="p-field">
-              <label>Net Real Return <span class="p-live">6.82%</span></label>
-              <input type="number" id="p-realReturn" value="6.82" min="1" max="15" step="0.1" oninput="calcPension()">
+              <label>Gross Nominal Return</label>
+              <input type="number" id="p-grossReturn" value="10" min="-50" max="50" step="0.1" oninput="calcPension()">
+            </div>
+            <div class="p-field">
+              <label>Inflation</label>
+              <input type="number" id="p-inflation" value="3" min="-5" max="20" step="0.1" oninput="calcPension()">
+            </div>
+          </div>
+          <div class="p-form-row" style="margin-top:14px">
+            <div class="p-field">
+              <label>Annual Fee</label>
+              <input type="number" id="p-fee" value="0.18" min="0" max="5" step="0.01" oninput="calcPension()">
+            </div>
+            <div class="p-field">
+              <label>Resulting Real Return</label>
+              <input type="number" id="p-realReturn" value="6.60" readonly aria-readonly="true">
             </div>
             <div class="p-field">
               <label>Safe Withdrawal Rate <span class="p-live">4.0%</span></label>
@@ -506,23 +520,22 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:52px 0 28
     </table>
     <p>Our interactive calculator automatically detects whether your target retirement age precedes your pension start date, computes the exact present value of the required bridge capital at retirement, and adds it to your discounted permanent post-pension portfolio.</p>
 
-    <h2 id="lump-sum-vs-annuity">Lump-Sum Buyout vs Lifetime Monthly Annuity</h2>
+    <h2 id="lump-sum-vs-annuity">Factors in Comparing a Lump Sum and Lifetime Annuity</h2>
     <p>When separating from an employer offering a defined benefit plan, you are frequently offered a choice: take the promised lifetime monthly annuity starting at retirement, or take an immediate one-time cash lump-sum rollover into an IRA.</p>
     <p>How do you choose for Coast FIRE?</p>
     <ul>
-      <li><strong>When to Take the Lifetime Annuity:</strong> If the plan has full COLA protection, high state solvency guarantees, and you value longevity insurance (protection against outliving your capital). The guaranteed monthly check lowers the sequence-of-returns risk on your personal investment accounts.</li>
-      <li><strong>When to Take the Lump Sum Rollover:</strong> If the pension is non-indexed, the private employer's corporate pension plan is underfunded, or you are young (e.g., under 40) and have 25+ years for the lump sum to compound in a broad low-cost index fund (such as the S&amp;P 500 or Total Stock Market). A lump sum injected into your portfolio today drastically accelerates your Coast FIRE milestone.</li>
+      <li><strong>Lifetime-income factors:</strong> Compare the annuity's guaranteed-income value, COLA terms, survivor protection, payment options, and the value of longevity and sequence-risk protection.</li>
+      <li><strong>Lump-sum factors:</strong> Compare plan funding, any applicable PBGC limits, taxes and rollover treatment, liquidity needs, investment risk, fees, longevity, estate goals, and personal circumstances. Age alone or an assumed market return is not enough to decide.</li>
     </ul>
 
-    <h2 id="wep-gpo">Social Security Offsets: Windfall Elimination Provision (WEP)</h2>
-    <p>If your pension is from non-covered employment where you did not pay Social Security payroll taxes (such as certain state teachers, police officers, or federal employees under CSRS), you must account for the <strong>Windfall Elimination Provision (WEP)</strong> and <strong>Government Pension Offset (GPO)</strong>.</p>
-    <p>WEP can reduce your own Social Security benefit by up to 50% of your pension amount (subject to a maximum monthly penalty of approximately $587 in 2026). If you are combining a pension with Social Security in your retirement plan, be sure to use our dedicated <a href="/coast-fire-calculator-with-social-security">Coast FIRE with Social Security calculator</a> and apply conservative benefit haircut scenarios.</p>
+    <h2 id="wep-gpo">Social Security Fairness Act: WEP and GPO Repealed</h2>
+    <p>The Social Security Fairness Act was signed on January 5, 2025. It repealed the Windfall Elimination Provision (WEP) and Government Pension Offset (GPO) for benefits payable after December 2023. This pension calculator therefore does not reduce future Social Security benefits for WEP or GPO. References to those provisions are historical only.</p>
 
     <h2 id="faq">Frequently Asked Questions</h2>
     <div class="fwrap">
       <div class="fi">
         <button class="fq" onclick="toggleFaq(this)" aria-expanded="false">Can I stop contributing to investments once I hit Coast FIRE with a pension?<span class="fi-ic">+</span></button>
-        <div class="fa">Yes! That is the exact definition of Coast FIRE. Once your current invested assets reach your pension-adjusted Coast FIRE number, those existing investments will compound to cover your remaining portfolio retirement expenses without requiring another dime of retirement contributions. You only need to earn enough from present work to cover your living costs.</div>
+        <div class="fa">Under the assumptions entered, the projection may reach its target with no further contributions. Actual returns, pension terms, inflation, taxes, and spending can differ, so the result is not a guarantee or a recommendation to stop contributing.</div>
       </div>
       <div class="fi">
         <button class="fq" onclick="toggleFaq(this)" aria-expanded="false">Should I include my pension capitalized value in Current Invested Assets?<span class="fi-ic">+</span></button>
@@ -537,8 +550,8 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:52px 0 28
   <div class="author-box" style="display:flex;gap:20px;align-items:center;background:var(--bg2);border:1px solid var(--border);border-left:4px solid var(--gold);padding:22px 26px;margin:44px 0 24px;border-radius:4px;">
     <div style="width:54px;height:54px;border-radius:50%;background:rgba(201,150,58,0.15);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--gold);font-weight:700;font-size:1.15rem;flex-shrink:0;">CF</div>
     <div>
-      <h4 style="font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--white);margin-bottom:4px;">Coast FIRE Quantitative Research Team</h4>
-      <p style="font-size:0.83rem;color:var(--cream-dim);line-height:1.6;margin-bottom:8px;">Authored and mathematically verified by financial modeling specialists. All simulation algorithms undergo automated unit testing and empirical backtesting against 150+ years of historical market data.</p>
+      <h4 style="font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--white);margin-bottom:4px;">Coast FIRE Calculator Editorial Team</h4>
+      <p style="font-size:0.83rem;color:var(--cream-dim);line-height:1.6;margin-bottom:8px;">Educational modeling content with documented formulas, regression tests, and primary-source references. It is not individualized pension or investment advice.</p>
       <div style="display:flex;gap:14px;font-size:0.75rem;color:var(--gold);flex-wrap:wrap;">
         <a href="/about-coast-fire-calculator" style="color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(201,150,58,0.3);">About the Research Team &rarr;</a>
         <a href="/about-coast-fire-calculator#editorial-standards" style="color:var(--cream-dim);text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.2);">Editorial &amp; Verification Standards &rarr;</a>
@@ -639,6 +652,7 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:52px 0 28
   </div>
 </footer>
 
+<script src="/coast-fire-math.js"></script>
 <script>
 let pColaFactor = 1.0;
 let pSurvivorFactor = 0.90;
@@ -701,7 +715,11 @@ function calcPension() {
   const monthlyContrib= parseFloat(document.getElementById('p-monthlyContrib')?.value) || 0;
   const pensionAmount = parseFloat(document.getElementById('p-pensionAmount')?.value) || 0;
   const pensionStart  = parseFloat(document.getElementById('p-startAge')?.value) || 60;
-  const realReturn    = (parseFloat(document.getElementById('p-realReturn')?.value) || 6.82) / 100;
+  const grossReturn   = (parseFloat(document.getElementById('p-grossReturn')?.value) || 0) / 100;
+  const inflation     = (parseFloat(document.getElementById('p-inflation')?.value) || 0) / 100;
+  const fee           = (parseFloat(document.getElementById('p-fee')?.value) || 0) / 100;
+  const realReturn    = CoastFireMath.calculateRealReturn(grossReturn, inflation, fee);
+  document.getElementById('p-realReturn').value = (realReturn * 100).toFixed(2);
   const swr           = (parseFloat(document.getElementById('p-swr')?.value) || 4.0) / 100;
 
   if (currentAge >= retAge) return;
@@ -712,26 +730,21 @@ function calcPension() {
   const yearsToRet = retAge - currentAge;
 
   // 1. Without Pension
-  const fireNoPension = grossSpend / swr;
-  const coastNoPension = fireNoPension / Math.pow(1 + realReturn, yearsToRet);
+  const fireNoPension = CoastFireMath.calculateFireNumber(grossSpend, swr, 0);
+  const coastNoPension = CoastFireMath.calculateCoastFireNumber(fireNoPension, realReturn, yearsToRet);
 
   // 2. With Pension (accounting for early retirement bridge if retAge < pensionStart)
   let fireWithPension = 0;
   let bridgeCostAtRet = 0;
   const gapYears = Math.max(0, pensionStart - retAge);
 
-  if (gapYears === 0) {
-    fireWithPension = netSpendingPostPension / swr;
-  } else {
-    const postPensionCapital = netSpendingPostPension / swr;
-    const postPensionDiscounted = postPensionCapital / Math.pow(1 + realReturn, gapYears);
-    for (let t = 1; t <= gapYears; t++) {
-      bridgeCostAtRet += grossSpend / Math.pow(1 + realReturn, t);
-    }
-    fireWithPension = postPensionDiscounted + bridgeCostAtRet;
-  }
+  const bridge = CoastFireMath.calculateBridgeFireTarget(
+    grossSpend, swr, effectivePension, retAge, pensionStart, realReturn
+  );
+  bridgeCostAtRet = bridge.bridgeCapitalAtRet;
+  fireWithPension = bridge.totalFireTargetAtRet;
 
-  const coastWithPension = fireWithPension / Math.pow(1 + realReturn, yearsToRet);
+  const coastWithPension = CoastFireMath.calculateCoastFireNumber(fireWithPension, realReturn, yearsToRet);
   const hurdleDrop = Math.max(0, coastNoPension - coastWithPension);
   const hurdlePct = coastNoPension > 0 ? ((hurdleDrop / coastNoPension) * 100).toFixed(1) : 0;
 

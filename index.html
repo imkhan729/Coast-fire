@@ -606,7 +606,7 @@
       <div class="stat-card"><div class="stat-num">7%</div><div class="stat-label">Avg Real Return</div></div>
       <div class="stat-card"><div class="stat-num">4%</div><div class="stat-label">Safe Withdrawal Rate</div></div>
       <div class="stat-card"><div class="stat-num">25&times;</div><div class="stat-label">FIRE Multiplier</div></div>
-      <div class="stat-card"><div class="stat-num">&infin;</div><div class="stat-label">Years of Freedom</div></div>
+      <div class="stat-card"><div class="stat-num">0%</div><div class="stat-label">Post-Coast Savings Req.</div></div>
     </div>
   </div>
   
@@ -662,18 +662,21 @@
               <input type="number" id="currentAssets" value="100000" min="0" aria-label="Current invested assets in dollars" oninput="autoCalc()">
             </div>
           </div>
-          <div class="field">
-            <label for="monthlyContrib">Monthly Contributions ($) <span class="live-val" id="lv-contrib">$1,000</span></label>
-            <input type="number" id="monthlyContrib" value="1000" min="0" aria-label="Monthly contributions in dollars" oninput="syncSlider(this,'sl-contrib','lv-contrib','$');autoCalc()">
-            <input type="range" id="sl-contrib" min="0" max="5000" step="50" value="1000" aria-label="Monthly contributions slider" oninput="syncNum(this,'monthlyContrib','lv-contrib','$')">
+          <div class="field" style="margin-top:14px">
+            <label for="monthlyContrib">Monthly Contribution ($/mo) <span class="live-val" id="lv-contrib">$1,000</span></label>
+            <div class="input-suffix">
+              <input type="number" id="monthlyContrib" value="1000" min="0" max="50000" step="50" aria-label="Monthly savings contribution" oninput="syncSlider(this,'sl-contrib','lv-contrib','$');autoCalc()">
+              <span class="suffix-label">$</span>
+            </div>
+            <input type="range" id="sl-contrib" min="0" max="5000" step="50" value="1000" aria-label="Monthly savings slider" oninput="syncNum(this,'monthlyContrib','lv-contrib','$')">
           </div>
         </div>
 
-        <!-- Group 3: Return Assumptions -->
+        <!-- Group 3: Market Assumptions -->
         <div class="input-group">
           <div class="group-heading">
             <div class="group-icon">&#128200;</div>
-            <span class="group-title">Return Assumptions</span>
+            <span class="group-title">Market Assumptions</span>
           </div>
           <div class="form-row">
             <div class="field">
@@ -683,64 +686,61 @@
             </div>
             <div class="field">
               <label for="inflationRate">Inflation Rate <span class="live-val" id="lv-infl">3%</span></label>
-              <div class="input-suffix"><input type="number" id="inflationRate" value="3" min="0" max="20" step="0.1" aria-label="Inflation rate percent" oninput="syncSlider(this,'sl-infl','lv-infl','%');autoCalc()"><span class="suffix-label">%</span></div>
-              <input type="range" id="sl-infl" min="0" max="10" step="0.5" value="3" aria-label="Inflation rate slider" oninput="syncNum(this,'inflationRate','lv-infl','%')">
+              <div class="input-suffix"><input type="number" id="inflationRate" value="3" min="0" max="15" step="0.1" aria-label="Expected annual inflation rate percent" oninput="syncSlider(this,'sl-infl','lv-infl','%');autoCalc()"><span class="suffix-label">%</span></div>
+              <input type="range" id="sl-infl" min="1" max="8" step="0.2" value="3" aria-label="Expected annual inflation rate slider" oninput="syncNum(this,'inflationRate','lv-infl','%')">
             </div>
           </div>
-          <div class="form-row">
+          <div class="form-row" style="margin-top:14px">
             <div class="field">
-              <label for="swr">Withdrawal Rate <span class="live-val" id="lv-swr">4%</span></label>
+              <label for="swr">Safe Withdrawal Rate <span class="live-val" id="lv-swr">4%</span></label>
               <div class="input-suffix"><input type="number" id="swr" value="4" min="1" max="10" step="0.1" aria-label="Safe withdrawal rate percent" oninput="syncSlider(this,'sl-swr','lv-swr','%');autoCalc()"><span class="suffix-label">%</span></div>
-              <input type="range" id="sl-swr" min="2" max="7" step="0.1" value="4" aria-label="Safe withdrawal rate slider" oninput="syncNum(this,'swr','lv-swr','%')">
+              <input type="range" id="sl-swr" min="2.5" max="6" step="0.1" value="4" aria-label="Safe withdrawal rate slider" oninput="syncNum(this,'swr','lv-swr','%')">
             </div>
             <div class="field">
-              <label for="fees">Investment Fees <span class="live-val" id="lv-fees">0.18%</span></label>
-              <div class="input-suffix"><input type="number" id="fees" value="0.18" min="0" max="3" step="0.01" aria-label="Investment fees percent" oninput="syncSlider(this,'sl-fees','lv-fees','%');autoCalc()"><span class="suffix-label">%</span></div>
-              <input type="range" id="sl-fees" min="0" max="2" step="0.05" value="0.18" aria-label="Investment fees slider" oninput="syncNum(this,'fees','lv-fees','%')">
+              <label for="fees">Annual Fees (Expense Ratio) <span class="live-val" id="lv-fees">0.18%</span></label>
+              <div class="input-suffix"><input type="number" id="fees" value="0.18" min="0" max="5" step="0.01" aria-label="Annual investment fee percent" oninput="syncSlider(this,'sl-fees','lv-fees','%');autoCalc()"><span class="suffix-label">%</span></div>
+              <input type="range" id="sl-fees" min="0" max="2" step="0.01" value="0.18" aria-label="Annual investment fee slider" oninput="syncNum(this,'fees','lv-fees','%')">
             </div>
           </div>
         </div>
 
-        <!-- Group 4: Advanced Scenarios (Collapsible) -->
-        <div class="input-group adv-group">
-          <button type="button" class="adv-toggle-btn" id="advToggleBtn" onclick="toggleAdvOptions()" aria-expanded="false">
-            <span class="adv-toggle-left">
-              <span class="group-icon">&#9881;</span>
-              <span class="group-title">Advanced Planning (Windfalls, Social Security &amp; Presets)</span>
-            </span>
-            <span class="adv-chev" id="advChev">&#9662;</span>
+        <!-- Group 4: Advanced Options Drawer -->
+        <div class="adv-drawer">
+          <button type="button" class="adv-toggle-btn" id="advToggleBtn" onclick="toggleAdvDrawer()" aria-expanded="false" aria-controls="advDrawerContent">
+            <span>&#9881; Advanced Simulation Settings</span>
+            <span class="adv-icon" id="advIcon">&#9662;</span>
           </button>
           
-          <div class="adv-drawer" id="advDrawer" style="display:none">
-            <!-- Preset Return Buttons -->
-            <div class="field">
-              <label>Quick Return Presets</label>
-              <div class="preset-btns">
-                <button type="button" class="preset-btn" id="presetCons" onclick="applyPreset('conservative')">Conservative (5% Gross)</button>
-                <button type="button" class="preset-btn active" id="presetHist" onclick="applyPreset('historical')">S&amp;P 500 (10% Gross)</button>
-                <button type="button" class="preset-btn" id="presetOpt" onclick="applyPreset('aggressive')">Growth (11.5% Gross)</button>
+          <div class="adv-content" id="advDrawerContent" style="display:none">
+            <!-- Market Presets -->
+            <div class="adv-presets-row">
+              <span class="adv-presets-label">Return Presets:</span>
+              <div class="preset-pills">
+                <button type="button" class="preset-pill" onclick="applyPreset(7, 2.5, 0.05)">Conservative (7% / 2.5%)</button>
+                <button type="button" class="preset-pill active" onclick="applyPreset(10, 3, 0.18)">Historical Baseline (10% / 3%)</button>
+                <button type="button" class="preset-pill" onclick="applyPreset(11.5, 2.8, 0.03)">Optimistic (11.5% / 2.8%)</button>
               </div>
             </div>
 
-            <!-- Guaranteed Retirement Income (Social Security / Pension) -->
-            <div class="field" style="margin-top:16px">
-              <label>Guaranteed Retirement Income ($/yr) <span class="live-val" id="lv-guaranteed">$0</span></label>
+            <!-- Guaranteed Retirement Income -->
+            <div class="field" style="margin-top:14px">
+              <label for="guaranteedIncome">Guaranteed Income at Retirement ($/yr)</label>
               <div class="input-suffix">
-                <input type="number" id="guaranteedIncome" value="0" min="0" step="500" aria-label="Guaranteed annual retirement income from Social Security or pension" oninput="syncGuaranteed(this);autoCalc()">
+                <input type="number" id="guaranteedIncome" value="0" min="0" step="500" aria-label="Guaranteed income at retirement in dollars" oninput="autoCalc()">
                 <span class="suffix-label">$</span>
               </div>
-              <span class="adv-hint">Social Security, pension, or annuity income that directly offsets annual retirement spending needs.</span>
+              <span class="adv-hint">Guaranteed lifetime income starting at your retirement age (e.g. immediate annuity). For delayed benefits starting later (such as Social Security at 67/70 or deferred pensions), use our dedicated <a href="/coast-fire-calculator-with-social-security">Social Security</a> and <a href="/coast-fire-calculator-with-pension">Pension</a> calculators to model bridge years accurately.</span>
             </div>
 
             <!-- Lump Sum Windfall Inflow -->
             <div class="form-row" style="margin-top:14px">
               <div class="field">
-                <label>Lump-Sum Windfall ($)</label>
+                <label for="lumpSumAmount">Lump-Sum Windfall ($)</label>
                 <input type="number" id="lumpSumAmount" value="0" min="0" step="1000" aria-label="Future lump sum amount" oninput="autoCalc()">
                 <span class="adv-hint">Inheritance, business liquidity, or RSU vest.</span>
               </div>
               <div class="field">
-                <label>At Age</label>
+                <label for="lumpSumAge">At Age</label>
                 <input type="number" id="lumpSumAge" value="40" min="18" max="99" aria-label="Age when lump sum occurs" oninput="autoCalc()">
                 <span class="adv-hint">When the windfall is received.</span>
               </div>
@@ -748,7 +748,7 @@
 
             <!-- Post-Coast Monthly Contributions -->
             <div class="field" style="margin-top:14px">
-              <label>Post-Coast Monthly Savings ($/mo)</label>
+              <label for="postCoastContrib">Post-Coast Monthly Savings ($/mo)</label>
               <input type="number" id="postCoastContrib" value="0" min="0" step="50" aria-label="Post-coast monthly savings amount" oninput="autoCalc()">
               <span class="adv-hint">Optional partial monthly savings after reaching Coast FIRE (default is $0).</span>
             </div>
@@ -756,8 +756,8 @@
         </div>
 
         <div id="calcWarning" class="calc-warning"></div>
-        <button class="calc-btn" onclick="onCalculateClick()">Calculate &amp; Update Projection &rarr;</button>
-        <p style="font-size:.7rem;color:var(--cream-dim);margin-top:11px;line-height:1.6">Defaults use historical S&amp;P&nbsp;500 averages and the Trinity Study 4% rule. Results update automatically as you adjust sliders. For a coast fire calculator with social security, subtract expected SS income from Annual Spending first.</p>
+        <button class="calc-btn" onclick="onCalculateClick()">Refresh Projection &rarr;</button>
+        <p style="font-size:.7rem;color:var(--cream-dim);margin-top:11px;line-height:1.6">Defaults use historical S&amp;P&nbsp;500 averages and the Trinity Study 4% rule. Results update automatically as you adjust inputs. To model delayed benefits with bridge years, see our dedicated <a href="/coast-fire-calculator-with-social-security" style="color:var(--gold)">Social Security Calculator</a>.</p>
       </div>
 
       <!-- ── RIGHT: RESULTS PANEL ─────────────── -->
@@ -767,7 +767,7 @@
         <div class="empty-state" id="emptyState">
           <div class="empty-icon">&#9889;</div>
           <h4>Your Results Appear Here</h4>
-          <p>Adjust the sliders or enter your numbers, then click Calculate.</p>
+          <p>Adjust the inputs above to view your real-time Coast FIRE projection.</p>
         </div>
 
         <!-- Status -->
@@ -836,7 +836,7 @@
               <div class="sens-sub" id="sensAgeBear">Coast Age: &mdash;</div>
             </div>
             <div class="sens-card active">
-              <div class="sens-badge sens-base">Base Plan (<span id="sensBaseReal">6.82%</span> Real)</div>
+              <div class="sens-badge sens-base">Base Plan (<span id="sensBaseReal">6.60%</span> Real)</div>
               <div class="sens-val" id="sensCoastBase">&mdash;</div>
               <div class="sens-sub" id="sensAgeBase">Coast Age: &mdash;</div>
             </div>
@@ -865,7 +865,7 @@
         <div class="gold-line"></div>
         <p>Coast FIRE means you have invested enough today that your portfolio can grow to your full retirement number by your target retirement age without needing additional retirement contributions.</p>
         <p>You may still work to cover your current living expenses, but your existing investments are expected to coast toward your future retirement goal. The <a href="/coast-fire-formula" style="color:var(--gold);text-decoration:underline">Coast FIRE formula</a> and our step-by-step breakdown below show how the calculator turns that concept into an exact number.</p>
-        <p>Unlike traditional full FIRE &mdash; which requires accumulating 25&times; your annual spending before you can leave work entirely &mdash; Coast FIRE is achievable much earlier. You still work after reaching your coast fire number, but only to cover current living expenses. Your long-term financial future is already secured.</p>
+        <p>Unlike traditional full FIRE &mdash; which requires accumulating 25&times; your annual spending before you can leave work entirely &mdash; Coast FIRE is achievable much earlier. You still work after reaching your coast fire number, but only to cover current living expenses. Your long-term retirement target is projected to compound autonomously under baseline return assumptions.</p>
         <ul class="feature-list">
           <li>Stop mandatory retirement contributions once you hit your coast fire number</li>
           <li>Continue working &mdash; only to cover present-day expenses</li>
@@ -995,7 +995,8 @@
       <div class="ftitle">Full Coast Fire Calculation Formula</div>
       Coast FIRE Number = (Annual Spending &divide; Safe Withdrawal Rate) &divide; (1 + Real Return Rate) ^ Years Until Retirement
       <br><br>
-      Real Return = Nominal Growth Rate &minus; Inflation Rate &minus; Investment Fees
+      Net Nominal = (1 + Gross Nominal) &times; (1 &minus; Fee) &minus; 1<br>
+      Real Return = (1 + Net Nominal) &divide; (1 + Inflation) &minus; 1
       <br><br>
       Example: ($50,000 &divide; 0.04) &divide; (1.07)^35 = $1,250,000 &divide; 10.68 &asymp; <strong>$117,050</strong>
     </div>
@@ -1048,7 +1049,7 @@
       <div class="benefit-card reveal">
         <div class="benefit-icon-wrap">&#129309;</div>
         <h3>More Career Flexibility</h3>
-        <p style="font-size:.88rem">With long-term retirement secured, career pivots become lower-stakes decisions. Many people move into part-time work, freelance roles, teaching, mission-driven organisations, or entrepreneurial ventures &mdash; accepting less income because they no longer need to maximise earnings for retirement.</p>
+        <p style="font-size:.88rem">With long-term retirement capital compounding toward your target, career pivots become lower-stakes decisions. Many people move into part-time work, freelance roles, teaching, mission-driven organisations, or entrepreneurial ventures &mdash; accepting less income because they no longer need to maximise earnings for retirement.</p>
       </div>
       <div class="benefit-card reveal">
         <div class="benefit-icon-wrap">&#127919;</div>
@@ -1091,7 +1092,7 @@
           <div style="display:flex;flex-direction:column;gap:16px">
             <div style="display:flex;gap:12px;align-items:flex-start">
               <div style="width:10px;height:10px;background:var(--green);flex-shrink:0;margin-top:5px"></div>
-              <div><strong style="color:var(--white);font-size:.86rem">Coast FIRE Achieved</strong><p style="font-size:.8rem;margin-top:2px">Your current portfolio will compound to your FIRE number by retirement with zero additional contributions. You are officially coasting.</p></div>
+              <div><strong style="color:var(--white);font-size:.86rem">Coast FIRE Milestone Met</strong><p style="font-size:.8rem;margin-top:2px">Under the assumptions entered, your current portfolio is projected to compound to your FIRE target by retirement without requiring mandatory future contributions.</p></div>
             </div>
             <div style="display:flex;gap:12px;align-items:flex-start">
               <div style="width:10px;height:10px;background:var(--gold);flex-shrink:0;margin-top:5px"></div>
@@ -1229,7 +1230,7 @@
           <div><div class="case-metric-val">$1M</div><div class="case-metric-label">FIRE Target</div></div>
           <div><div class="case-metric-val">29 yrs</div><div class="case-metric-label">Growth Window</div></div>
         </div>
-        <p style="font-size:.82rem">Priya continues teaching &mdash; work she values &mdash; and now redirects savings toward a home purchase, knowing retirement is secured.</p>
+        <p style="font-size:.82rem">Priya continues teaching &mdash; work she values &mdash; and now redirects savings toward a home purchase, knowing her retirement trajectory is on track under baseline assumptions.</p>
       </div>
       <div class="case-card reveal">
         <div class="case-name">Marcus, 44</div>
@@ -1339,6 +1340,7 @@
 <footer><div class="container"><div class="footer-grid"><div class="footer-brand"><div class="bn"><svg width="20" height="20" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:inline-block;vertical-align:middle;margin-right:6px"><path d="M14 2C14 2 20 8 18 13C20 11.5 21.5 14 20.5 17C20.5 20.5 17.5 22.5 14 22.5C10.5 22.5 7.5 20.5 7.5 17C6.5 14 8 11.5 10 13C8 8 14 2 14 2Z" fill="#c9963a"/><path d="M14 9.5C16.5 12.5 15.5 15 16.5 14C17.5 15.5 16.5 17.5 14 18.5C11.5 17.5 10.5 15.5 11.5 14C12.5 15 11.5 12.5 14 9.5Z" fill="#f0d080" opacity="0.75"/><path d="M3 26.5C5.5 24 8 27 10.5 25C13 23 15 27 17.5 25C20 23 22.5 26.5 25 26" stroke="#c9963a" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>Coast Fire Calculator</div><p>A free, transparent resource hub for Coast FIRE planning, retirement math, and practical wealth-building education.</p><p style="margin-top:12px;font-size:.74rem;color:var(--cream-dim)">Educational content only. Not financial, tax, or investment advice.</p></div><div class="footer-col"><h4>Navigation</h4><ul><li><a href="/">Home</a></li><li><a href="/#calculator">Calculator</a></li><li><a href="/about-coast-fire-calculator">About Us</a></li><li><a href="/free-coast-fire-calculator-guide">Guides</a></li><li><a href="/what-is-fire-financial-independence-retire-early">Blog</a></li></ul></div><div class="footer-col"><h4>FIRE Topics</h4><ul><li><a href="/what-is-coast-fire-guide">Coast FIRE</a></li><li><a href="/what-is-fire-financial-independence-retire-early">What Is FIRE?</a></li><li><a href="/lean-fire-retirement-guide">Lean FIRE</a></li><li><a href="/fat-fire-retirement-guide">Fat FIRE</a></li><li><a href="/barista-fire-retirement-guide">Barista FIRE</a></li><li><a href="/fire-vs-traditional-retirement">FIRE vs Retirement</a></li></ul></div><div class="footer-col"><h4>Resources</h4><ul><li><a href="/four-percent-rule-retirement-withdrawal">The 4% Rule</a></li><li><a href="/index-fund-investing-guide">Index Fund Investing</a></li><li><a href="/retirement-accounts-basics">Retirement Accounts</a></li><li><a href="/coast-fire-formula">Coast FIRE Math</a></li><li><a href="/coast-fire-number-by-age">Coast FIRE by Age</a></li><li><a href="/coast-fire-calculator-for-couples">Coast FIRE for Couples</a></li></ul></div><div class="footer-col"><h4>Tools</h4><ul><li><a href="/compound-interest-calculator">Compound Interest</a></li><li><a href="/retirement-calculator">Retirement Calculator</a></li><li><a href="/fire-number-calculator">FIRE Number</a></li><li><a href="/savings-rate-calculator">Savings Rate</a></li><li><a href="/net-worth-calculator">Net Worth</a></li><li><a href="/investment-fee-calculator">Investment Fees</a></li></ul></div></div><div class="footer-bottom"><p>&copy; 2026 Coast Fire Calculator. All Rights Reserved.</p><div class="social-links"><a href="/coast-fire-formula">Methodology</a><a href="/coast-fire-vs-fire">Compare Paths</a><a href="/#calculator">Calculator</a></div></div></div></footer>
 
 
+<script src="/coast-fire-math.js"></script>
 <script>
 const observer = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
@@ -1383,15 +1385,15 @@ function toggleDropdown(btn) {
 }
 
 
-function toggleAdvOptions() {
-  const drawer = document.getElementById('advDrawer');
+function toggleAdvDrawer() {
+  const drawer = document.getElementById('advDrawerContent');
   const btn = document.getElementById('advToggleBtn');
-  const chev = document.getElementById('advChev');
+  const chev = document.getElementById('advIcon');
   if (!drawer) return;
-  const isHidden = drawer.style.display === 'none';
-  drawer.style.display = isHidden ? 'block' : 'none';
-  if (btn) btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
-  if (chev) chev.classList.toggle('rotated', isHidden);
+  const isOpen = drawer.style.display === 'none';
+  drawer.style.display = isOpen ? 'block' : 'none';
+  if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  if (chev) chev.classList.toggle('rotated', isOpen);
 }
 
 function syncGuaranteed(input) {
@@ -1400,29 +1402,16 @@ function syncGuaranteed(input) {
   if (lv) lv.textContent = String.fromCharCode(36) + val.toLocaleString();
 }
 
-function applyPreset(type) {
+function applyPreset(growth, inflation, fee) {
   const growthEl = document.getElementById('growthRate');
   const inflEl = document.getElementById('inflationRate');
   const feesEl = document.getElementById('fees');
-  const btns = document.querySelectorAll('.preset-btn');
+  const btns = document.querySelectorAll('.preset-pill');
   btns.forEach(b => b.classList.remove('active'));
-
-  if (type === 'conservative') {
-    if (growthEl) growthEl.value = 5.0;
-    if (inflEl) inflEl.value = 2.5;
-    if (feesEl) feesEl.value = 0.15;
-    document.getElementById('presetCons')?.classList.add('active');
-  } else if (type === 'historical') {
-    if (growthEl) growthEl.value = 10.0;
-    if (inflEl) inflEl.value = 3.0;
-    if (feesEl) feesEl.value = 0.18;
-    document.getElementById('presetHist')?.classList.add('active');
-  } else if (type === 'aggressive') {
-    if (growthEl) growthEl.value = 11.5;
-    if (inflEl) inflEl.value = 2.5;
-    if (feesEl) feesEl.value = 0.05;
-    document.getElementById('presetOpt')?.classList.add('active');
-  }
+  if (growthEl) growthEl.value = growth;
+  if (inflEl) inflEl.value = inflation;
+  if (feesEl) feesEl.value = fee;
+  if (document.activeElement?.classList.contains('preset-pill')) document.activeElement.classList.add('active');
 
   syncSlider(growthEl, 'sl-growth', 'lv-growth', '%');
   syncSlider(inflEl, 'sl-infl', 'lv-infl', '%');
@@ -1614,12 +1603,15 @@ function calculate() {
   if (warnEl) warnEl.classList.remove('show');
 
   const years      = retirementAge - currentAge;
-  const realReturn = growthRate - inflationRate - fees;
+  // Fisher equation with proportional asset fee:
+  // Net Nominal = (1 + Gross Nominal) * (1 - Fee Rate) - 1
+  // Real Return = (1 + Net Nominal) / (1 + Inflation Rate) - 1
+  const realReturn = CoastFireMath.calculateRealReturn(growthRate, inflationRate, fees);
   
   // Net annual spending required after guaranteed income offset
   const netAnnualSpend = Math.max(0, annualSpend - guaranteedIncome);
-  const fireNum    = netAnnualSpend / swr;
-  const coastNum   = fireNum / Math.pow(1 + realReturn, years);
+  const fireNum    = CoastFireMath.calculateFireNumber(annualSpend, swr, guaranteedIncome);
+  const coastNum   = CoastFireMath.calculateCoastFireNumber(fireNum, realReturn, years);
 
   // Coast Age & Time to Coast Calculation (with Lump Sum & Monthly simulation)
   const achieved = currentAssets >= coastNum;
@@ -1719,10 +1711,10 @@ function calculate() {
   if (achieved) {
     statusEl.className = 'result-status show achieved';
     pillEl.className = 'status-pill pill-achieved';
-    pillEl.textContent = '✓ Coast FIRE Achieved';
+    pillEl.textContent = '✓ Coast FIRE Milestone Met';
     document.getElementById('statusIcon').textContent = '🌊';
-    document.getElementById('statusTitle').textContent = 'You Are Coasting';
-    document.getElementById('statusMsg').textContent = 'Your current portfolio (' + fmt(currentAssets) + ') already exceeds your Coast FIRE target of ' + fmt(coastNum) + '. It will compound to your Full FIRE target (' + fmt(fireNum) + ') by age ' + retirementAge + ' with zero additional contributions required.';
+    document.getElementById('statusTitle').textContent = 'On Track to Coast FIRE';
+    document.getElementById('statusMsg').textContent = 'Under the assumptions entered, your current portfolio (' + fmt(currentAssets) + ') meets or exceeds your Coast FIRE target of ' + fmt(coastNum) + '. At your assumed net real return, it is projected to compound to your Full FIRE target (' + fmt(fireNum) + ') by age ' + retirementAge + ' without requiring mandatory additional savings.';
   } else if (coastAge !== null) {
     statusEl.className = 'result-status show not-achieved';
     pillEl.className = 'status-pill pill-not';
@@ -1773,7 +1765,7 @@ function calculate() {
   const yrsLeftEl = document.getElementById('yearsLeft');
   if (yrsLeftEl) yrsLeftEl.textContent = years + ' yrs';
   const realRetEl = document.getElementById('realReturn');
-  if (realRetEl) realRetEl.textContent = (realReturn * 100).toFixed(2) + '%';
+  if (realRetEl) realRetEl.innerHTML = (realReturn * 100).toFixed(2) + '%<small style="display:block;font-size:.65rem;color:var(--cream-dim);font-weight:400">Gross nominal ' + (growthRate * 100).toFixed(2) + '% · Inflation ' + (inflationRate * 100).toFixed(2) + '% · Fee ' + (fees * 100).toFixed(2) + '%</small>';
 
   renderGrowthChart(labels, withC, noC, fireNum);
 

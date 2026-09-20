@@ -43,12 +43,12 @@
         {
           "@type": "HowToStep",
           "name": "Calculate Real Return Rate",
-          "text": "Nominal return minus inflation minus fees. Example: 10% - 3% - 0.18% = 6.82%"
+          "text": "Net Nominal = (1 + Gross Nominal) × (1 - Fee) - 1. Real Return = (1 + Net Nominal) ÷ (1 + Inflation) - 1. At 10% gross, 3% inflation, and a 0.18% fee, real return is 6.60%."
         },
         {
           "@type": "HowToStep",
           "name": "Discount to Today",
-          "text": "FIRE Number ÷ (1 + Real Return)^Years. Example: $1,250,000 ÷ (1.0682)^35 ≈ $120,000"
+          "text": "FIRE Number ÷ (1 + Real Return)^Years. Example: $1,250,000 ÷ (1.0660)^35 ≈ $133,307"
         },
         {
           "@type": "HowToStep",
@@ -65,7 +65,7 @@
           "name": "How to calculate coast fire number?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Coast Fire Number = (Annual Spending ÷ SWR) ÷ (1 + Real Return)^Years. Real Return = Nominal Growth Rate - Inflation - Fees. Or use the free coast fire calculator to compute it instantly."
+            "text": "Coast Fire Number = (Annual Spending ÷ SWR) ÷ (1 + Real Return)^Years. The calculator applies an annual proportional fee to gross nominal return, then uses the Fisher equation to remove inflation."
           }
         },
         {
@@ -315,7 +315,7 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:52px 0 28
 <article>
   <div class="stats-strip rev">
     <div class="sstat"><div class="sv">4</div><div class="sl">Steps to Coast Number</div></div>
-    <div class="sstat"><div class="sv">6.82%</div><div class="sl">Default Real Return (10-3-0.18)</div></div>
+    <div class="sstat"><div class="sv">6.60%</div><div class="sl">Default Resulting Real Return</div></div>
     <div class="sstat"><div class="sv">25&times;</div><div class="sl">Annual Spending = FIRE Number</div></div>
     <div class="sstat"><div class="sv">60 sec</div><div class="sl">Using the Free Calculator</div></div>
   </div>
@@ -333,15 +333,16 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:52px 0 28
     $48,000/yr &rarr; $1,200,000 &nbsp;|&nbsp; $60,000/yr &rarr; $1,500,000 &nbsp;|&nbsp; $80,000/yr &rarr; $2,000,000
   </div>
   <p><strong>Important:</strong> Use your <em>retirement</em> spending estimate, not current spending. Account for healthcare, travel, hobbies, and any lifestyle changes you expect in retirement. A 10&ndash;15% buffer above your estimate is prudent.</p>
-  <p>For a <a href="/coast-fire-calculator-with-social-security">coast fire calculator with social security</a> or pension: subtract your expected annual benefit from your spending figure before entering it. $60,000 spending minus $14,000 SS = $46,000 &mdash; enter $46,000 as Annual Spending.</p>
+  <p>For Social Security or a deferred pension, use the dedicated calculator so income is applied only from its actual start age and bridge years are included.</p>
 
   <h2 id="step2">Step 2: Calculate Your Real Return Rate</h2>
   <p>The real return rate is what your investments actually earn after inflation and fees &mdash; the rate that matters for <strong>how to calculate coast fire</strong> accurately.</p>
   <div class="ibox">
     <span class="ilbl">Real Return Formula</span>
-    Real Return = Nominal Growth Rate &minus; Inflation Rate &minus; Investment Fees<br><br>
-    Default (our calculator): 10% &minus; 3% &minus; 0.18% = <strong style="color:var(--gold)">6.82%</strong><br><br>
-    Conservative planning: 8% &minus; 3% &minus; 0.18% = <strong style="color:var(--gold)">4.82%</strong>
+    Net Nominal = (1 + Gross Nominal Return) &times; (1 &minus; Fee Rate) &minus; 1<br>
+    Real Return = (1 + Net Nominal) &divide; (1 + Inflation) &minus; 1<br><br>
+    Default: [(1 + 10%) &times; (1 &minus; 0.18%) &divide; (1 + 3%)] &minus; 1 = <strong style="color:var(--gold)">6.60%</strong><br><br>
+    The fee is modeled as a proportional annual asset fee. Simple subtraction is only an approximation, not the exact formula used.
   </div>
   <p>The S&P 500 has historically returned approximately 10% per year in nominal terms. After inflation (~3%) and typical index fund fees (0.03&ndash;0.20%), a real return of 6.5&ndash;7% is a standard coast fire planning assumption. For conservative planning, use 5&ndash;6% real &mdash; especially for very early retirees targeting 40+ year horizons.</p>
   <p>This is why the <a href="/">coastfire calculator</a> includes a separate inflation field and fees field: entering 10% growth without subtracting inflation and fees produces a real return that overstates your actual purchasing power growth, giving you a falsely low coast fire number.</p>
@@ -405,34 +406,34 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:52px 0 28
   <div class="callout"><strong>Coast FIRE Test:</strong> Set Monthly Contributions to $0 in the <a href="/">coast fire calc</a>. If the result shows green ("Coast FIRE Achieved") &mdash; your current assets are already sufficient to coast to retirement. You may have already crossed the milestone without realising it.</div>
 
   <h2 id="sensitivity">Running Sensitivity Analysis</h2>
-  <p>Because the coast fire calculation is sensitive to the real return assumption, always run three scenarios:</p>
+  <p>Because the calculation is sensitive to the real-return assumption, comparing multiple scenarios can show the range of possible outputs:</p>
   <table class="dtbl">
     <thead><tr><th>Scenario</th><th>Nominal Return</th><th class="hl">Real Return (~)</th><th>Coast Fire Number (35 yr, $1.25M target)</th></tr></thead>
     <tbody>
-      <tr><td>Conservative</td><td>8%</td><td>4.82%</td><td>~$175,000</td></tr>
-      <tr><td>Base Case</td><td>10%</td><td>6.82%</td><td>~$117,000</td></tr>
-      <tr><td>Optimistic</td><td>12%</td><td>8.82%</td><td>~$77,000</td></tr>
+      <tr><td>Conservative</td><td>8%</td><td>4.67%</td><td>$253,377</td></tr>
+      <tr><td>Base Case</td><td>10%</td><td>6.60%</td><td>$133,307</td></tr>
+      <tr><td>Optimistic</td><td>12%</td><td>8.54%</td><td>$70,952</td></tr>
     </tbody>
   </table>
-  <p>Target 110&ndash;120% of your base-case coast fire number for a built-in buffer against market underperformance.</p>
+  <p>A user may choose to compare a higher target as a buffer scenario, but the appropriate margin depends on risk tolerance, spending flexibility, other income, taxes, and personal circumstances.</p>
 
   <h2 id="faq-sec">Frequently Asked Questions</h2>
   <div class="fwrap">
     <div class="fi"><button class="fq" onclick="toggleFaq(this)">What is the coast fire number formula?<span class="fi-ic">+</span></button>
-    <div class="fa">Coast Fire Number = (Annual Spending &divide; SWR) &divide; (1 + Real Return)^Years. Where Real Return = Nominal Growth &minus; Inflation &minus; Fees. At defaults (10% growth, 3% inflation, 0.18% fees, 4% SWR, 35 years): Coast Number = ($50,000 &divide; 0.04) &divide; (1.0682)^35 &asymp; $117,000. The <a href="/">coastfire calculator</a> automates this entirely.</div></div>
+    <div class="fa">Coast Fire Number = (Annual Spending &divide; SWR) &divide; (1 + Real Return)^Years. At defaults (10% gross nominal, 3% inflation, 0.18% annual fee, 4% SWR, 35 years), the resulting real return is 6.60% and the Coast number is about $133,307.</div></div>
     <div class="fi"><button class="fq" onclick="toggleFaq(this)">How to calculate coast fi number manually?<span class="fi-ic">+</span></button>
-    <div class="fa">Step 1: FIRE Number = Annual Spending &times; 25. Step 2: Real Return = Nominal Growth % &minus; Inflation % &minus; Fees %. Step 3: Coast Fi Number = FIRE Number &divide; (1 + Real Return)^Years. Or use the free <a href="/">coast fi calc</a> to skip the maths entirely.</div></div>
+    <div class="fa">Step 1: FIRE Number = Annual Spending &divide; SWR. Step 2: apply the annual proportional fee to gross nominal return, then remove inflation with the Fisher equation. Step 3: Coast Fi Number = FIRE Number &divide; (1 + Real Return)^Years.</div></div>
     <div class="fi"><button class="fq" onclick="toggleFaq(this)">What return rate should I use to calculate coast fire?<span class="fi-ic">+</span></button>
     <div class="fa">Use 6&ndash;7% real return for standard planning (10% nominal minus 3% inflation minus fees). For conservative planning use 4.5&ndash;5.5% real. Always run both scenarios to understand your range. The <a href="/">coast fire retirement calculator</a> lets you adjust this in real time to see the impact on your coastfire number.</div></div>
     <div class="fi"><button class="fq" onclick="toggleFaq(this)">How to calculate coast fire number for a couple?<span class="fi-ic">+</span></button>
-    <div class="fa">For a <a href="/coast-fire-calculator-for-couples">coast fire calculator for couples</a> result: run the calculation twice &mdash; once per partner &mdash; using each person's individual assets and the same shared annual retirement spending target. Alternatively, combine both partners' assets and run a single calculation with the household's annual retirement spending. See our <a href="/coast-fire-calculator-for-couples">detailed couples guide</a>.</div></div>
+    <div class="fa">For separate partner calculations, allocate the household spending target between partners so the shares total 100%; never assign the full household target to both. Alternatively, combine assets and use the household spending total once.</div></div>
   </div>
 
   <div class="author-box" style="display:flex;gap:20px;align-items:center;background:var(--bg2);border:1px solid var(--border);border-left:4px solid var(--gold);padding:22px 26px;margin:44px 0 24px;border-radius:4px;">
     <div style="width:54px;height:54px;border-radius:50%;background:rgba(201,150,58,0.15);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--gold);font-weight:700;font-size:1.15rem;flex-shrink:0;">CF</div>
     <div>
-      <h4 style="font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--white);margin-bottom:4px;">Coast FIRE Quantitative Research Team</h4>
-      <p style="font-size:0.83rem;color:var(--cream-dim);line-height:1.6;margin-bottom:8px;">Authored and mathematically verified by financial modeling specialists. All simulation algorithms undergo automated unit testing and empirical backtesting against 150+ years of historical market data.</p>
+      <h4 style="font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--white);margin-bottom:4px;">Coast FIRE Calculator Editorial Team</h4>
+      <p style="font-size:0.83rem;color:var(--cream-dim);line-height:1.6;margin-bottom:8px;">Educational content with documented formulas and automated regression tests. Assumptions and limitations are published in the calculator methodology.</p>
       <div style="display:flex;gap:14px;font-size:0.75rem;color:var(--gold);flex-wrap:wrap;">
         <a href="/about-coast-fire-calculator" style="color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(201,150,58,0.3);">About the Research Team &rarr;</a>
         <a href="/about-coast-fire-calculator#editorial-standards" style="color:var(--cream-dim);text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.2);">Editorial &amp; Verification Standards &rarr;</a>

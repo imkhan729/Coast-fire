@@ -458,8 +458,22 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:52px 0 28
 
           <div class="c-form-row" style="margin-top:10px">
             <div class="c-field">
-              <label>Net Real Return <span class="c-live">6.82%</span></label>
-              <input type="number" id="c-return" value="6.82" min="1" max="15" step="0.1" oninput="calcCouples()">
+              <label>Gross Nominal Return</label>
+              <input type="number" id="c-grossReturn" value="10" min="-50" max="50" step="0.1" oninput="calcCouples()">
+            </div>
+            <div class="c-field">
+              <label>Inflation</label>
+              <input type="number" id="c-inflation" value="3" min="-5" max="20" step="0.1" oninput="calcCouples()">
+            </div>
+          </div>
+          <div class="c-form-row" style="margin-top:10px">
+            <div class="c-field">
+              <label>Annual Fee</label>
+              <input type="number" id="c-fee" value="0.18" min="0" max="5" step="0.01" oninput="calcCouples()">
+            </div>
+            <div class="c-field">
+              <label>Resulting Real Return</label>
+              <input type="number" id="c-return" value="6.60" readonly aria-readonly="true">
             </div>
             <div class="c-field">
               <label>Safe Withdrawal <span class="c-live">4.0%</span></label>
@@ -582,12 +596,12 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:52px 0 28
   <p>This is the more precise approach and reveals which partner has reached their coast fire number, even if the other hasn't. It's particularly useful when partners have different ages, very different asset balances, or plan to retire at different ages.</p>
   <div class="ibox"><span class="ilbl">Separate Method &mdash; Partner A</span>
     Use Partner A's age, retirement age, and their individual share of household assets.<br>
-    Annual Spending: full household retirement spending (shared target)<br>
+    Annual Spending: Partner 1's allocated share of household retirement spending<br>
     Current Assets: Partner A's invested accounts only
   </div>
   <div class="ibox"><span class="ilbl">Separate Method &mdash; Partner B</span>
     Use Partner B's age, retirement age, and their individual share of household assets.<br>
-    Annual Spending: full household retirement spending (same shared target)<br>
+    Annual Spending: Partner 2's allocated share; the two shares must total the household target<br>
     Current Assets: Partner B's invested accounts only
   </div>
   <p>Compare both results. If Partner A has $180,000 and the calculation shows their coast fire number is $164,000 &mdash; Partner A has reached coast FIRE. If Partner B has $105,000 and their number is $130,000 &mdash; Partner B has not yet reached it. The household-level decision depends on both individual milestones.</p>
@@ -597,7 +611,7 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:52px 0 28
   <p>If partners plan to retire at different ages &mdash; one at 60, one at 65 &mdash; run each calculation separately with each person's target retirement age for the most accurate picture.</p>
 
   <h2 id="dual-income">The Dual-Income Advantage</h2>
-  <p>The most powerful aspect of Coast FIRE for couples is that dual incomes often make the coastfire milestone reachable in 5&ndash;8 years rather than 10&ndash;15 for single-income households. When both partners invest aggressively and coordinate on the same FIRE timeline, the combined portfolio grows much faster than either individual account alone.</p>
+  <p>Separate calculations must allocate the household spending target once, not assign the full amount to each partner. The live model supports equal, asset-proportional, and savings-proportional splits. These are comparison methods rather than recommendations; couples can choose another documented allocation that totals 100%.</p>
   <p>Once one partner has reached their coast fire number, they gain career flexibility immediately &mdash; potentially stepping back to part-time work, changing fields, or taking a sabbatical &mdash; while the other continues at full earnings pace. This phased approach is a natural outcome of the separate calculation method.</p>
   <table class="dtbl">
     <thead><tr><th>Scenario</th><th>Combined Monthly Investment</th><th class="hl">Years to $400K Combined Coast Number</th></tr></thead>
@@ -627,8 +641,8 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:52px 0 28
   <div class="author-box" style="display:flex;gap:20px;align-items:center;background:var(--bg2);border:1px solid var(--border);border-left:4px solid var(--gold);padding:22px 26px;margin:44px 0 24px;border-radius:4px;">
     <div style="width:54px;height:54px;border-radius:50%;background:rgba(201,150,58,0.15);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--gold);font-weight:700;font-size:1.15rem;flex-shrink:0;">CF</div>
     <div>
-      <h4 style="font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--white);margin-bottom:4px;">Coast FIRE Quantitative Research Team</h4>
-      <p style="font-size:0.83rem;color:var(--cream-dim);line-height:1.6;margin-bottom:8px;">Authored and mathematically verified by financial modeling specialists. All simulation algorithms undergo automated unit testing and empirical backtesting against 150+ years of historical market data.</p>
+      <h4 style="font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--white);margin-bottom:4px;">Coast FIRE Calculator Editorial Team</h4>
+      <p style="font-size:0.83rem;color:var(--cream-dim);line-height:1.6;margin-bottom:8px;">Educational modeling content with documented formulas and regression tests. Results depend on the ages, retirement dates, expense split, and return assumptions entered.</p>
       <div style="display:flex;gap:14px;font-size:0.75rem;color:var(--gold);flex-wrap:wrap;">
         <a href="/about-coast-fire-calculator" style="color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(201,150,58,0.3);">About the Research Team &rarr;</a>
         <a href="/about-coast-fire-calculator#editorial-standards" style="color:var(--cream-dim);text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.2);">Editorial &amp; Verification Standards &rarr;</a>
@@ -672,6 +686,7 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:52px 0 28
   <p>Use the free coastfire calculator &mdash; run combined or separate for each partner.</p>
   <a href="/#calculator" class="btn-g" style="display:inline-block;width:auto;padding:13px 36px">Open Free Calculator &rarr;</a>
 </div></section><footer><div class="container"><div class="footer-grid"><div class="footer-brand"><div class="bn"><svg width="20" height="20" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:inline-block;vertical-align:middle;margin-right:6px"><path d="M14 2C14 2 20 8 18 13C20 11.5 21.5 14 20.5 17C20.5 20.5 17.5 22.5 14 22.5C10.5 22.5 7.5 20.5 7.5 17C6.5 14 8 11.5 10 13C8 8 14 2 14 2Z" fill="#c9963a"/><path d="M14 9.5C16.5 12.5 15.5 15 16.5 14C17.5 15.5 16.5 17.5 14 18.5C11.5 17.5 10.5 15.5 11.5 14C12.5 15 11.5 12.5 14 9.5Z" fill="#f0d080" opacity="0.75"/><path d="M3 26.5C5.5 24 8 27 10.5 25C13 23 15 27 17.5 25C20 23 22.5 26.5 25 26" stroke="#c9963a" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>Coast Fire Calculator</div><p>A free, transparent resource hub for Coast FIRE planning, retirement math, and practical wealth-building education.</p><p style="margin-top:12px;font-size:.74rem;color:var(--cream-dim)">Educational content only. Not financial, tax, or investment advice.</p></div><div class="footer-col"><h4>Navigation</h4><ul><li><a href="/">Home</a></li><li><a href="/#calculator">Calculator</a></li><li><a href="/about-coast-fire-calculator">About Us</a></li><li><a href="/free-coast-fire-calculator-guide">Guides</a></li><li><a href="/what-is-fire-financial-independence-retire-early">Blog</a></li></ul></div><div class="footer-col"><h4>FIRE Topics</h4><ul><li><a href="/what-is-coast-fire-guide">Coast FIRE</a></li><li><a href="/what-is-fire-financial-independence-retire-early">What Is FIRE?</a></li><li><a href="/lean-fire-retirement-guide">Lean FIRE</a></li><li><a href="/fat-fire-retirement-guide">Fat FIRE</a></li><li><a href="/barista-fire-retirement-guide">Barista FIRE</a></li><li><a href="/fire-vs-traditional-retirement">FIRE vs Retirement</a></li></ul></div><div class="footer-col"><h4>Resources</h4><ul><li><a href="/four-percent-rule-retirement-withdrawal">The 4% Rule</a></li><li><a href="/index-fund-investing-guide">Index Fund Investing</a></li><li><a href="/retirement-accounts-basics">Retirement Accounts</a></li><li><a href="/coast-fire-formula">Coast FIRE Math</a></li><li><a href="/coast-fire-number-by-age">Coast FIRE by Age</a></li><li><a href="/coast-fire-calculator-for-couples">Coast FIRE for Couples</a></li></ul></div><div class="footer-col"><h4>Tools</h4><ul><li><a href="/compound-interest-calculator">Compound Interest</a></li><li><a href="/retirement-calculator">Retirement Calculator</a></li><li><a href="/fire-number-calculator">FIRE Number</a></li><li><a href="/savings-rate-calculator">Savings Rate</a></li><li><a href="/net-worth-calculator">Net Worth</a></li><li><a href="/investment-fee-calculator">Investment Fees</a></li></ul></div></div><div class="footer-bottom"><p>&copy; 2026 Coast Fire Calculator. All Rights Reserved.</p><div class="social-links"><a href="/coast-fire-formula">Methodology</a><a href="/coast-fire-vs-fire">Compare Paths</a><a href="/#calculator">Calculator</a></div></div></div></footer>
+<script src="/coast-fire-math.js"></script>
 <script>
 const ob=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.07});
 document.querySelectorAll('.rev').forEach(el=>ob.observe(el));
@@ -743,7 +758,11 @@ function calcCouples() {
   var p2Contrib = parseFloat(document.getElementById('c-p2-contrib') ? document.getElementById('c-p2-contrib').value : 0) || 0;
 
   var grossSpend = parseFloat(document.getElementById('c-spend') ? document.getElementById('c-spend').value : 80000) || 80000;
-  var realReturn = (parseFloat(document.getElementById('c-return') ? document.getElementById('c-return').value : 6.82) || 6.82) / 100;
+  var grossReturn = (parseFloat(document.getElementById('c-grossReturn')?.value) || 0) / 100;
+  var inflation = (parseFloat(document.getElementById('c-inflation')?.value) || 0) / 100;
+  var fee = (parseFloat(document.getElementById('c-fee')?.value) || 0) / 100;
+  var realReturn = CoastFireMath.calculateRealReturn(grossReturn, inflation, fee);
+  document.getElementById('c-return').value = (realReturn * 100).toFixed(2);
   var swr = (parseFloat(document.getElementById('c-swr') ? document.getElementById('c-swr').value : 4.0) || 4.0) / 100;
 
   var p1Sum = document.getElementById('c-lv-p1-summary');
@@ -753,13 +772,13 @@ function calcCouples() {
 
   var jointAssets = p1Assets + p2Assets;
   var jointContrib = p1Contrib + p2Contrib;
-  var jointFire = grossSpend / swr;
+  var jointFire = CoastFireMath.calculateFireNumber(grossSpend, swr, 0);
 
   var p1Years = Math.max(1, p1Ret - p1Age);
   var p2Years = Math.max(1, p2Ret - p2Age);
   var jointYears = Math.min(p1Years, p2Years);
 
-  var jointCoast = jointFire / Math.pow(1 + realReturn, jointYears);
+  var jointCoast = CoastFireMath.calculateCoastFireNumber(jointFire, realReturn, jointYears);
   var jointSurplus = jointAssets - jointCoast;
   var jointProgressPct = jointCoast > 0 ? ((jointAssets / jointCoast) * 100) : 0;
 
@@ -792,11 +811,11 @@ function calcCouples() {
   var p1Spend = grossSpend * p1SplitRatio;
   var p2Spend = grossSpend * p2SplitRatio;
 
-  var p1Fire = p1Spend / swr;
-  var p2Fire = p2Spend / swr;
+  var p1Fire = CoastFireMath.calculateFireNumber(p1Spend, swr, 0);
+  var p2Fire = CoastFireMath.calculateFireNumber(p2Spend, swr, 0);
 
-  var p1Coast = p1Fire / Math.pow(1 + realReturn, p1Years);
-  var p2Coast = p2Fire / Math.pow(1 + realReturn, p2Years);
+  var p1Coast = CoastFireMath.calculateCoastFireNumber(p1Fire, realReturn, p1Years);
+  var p2Coast = CoastFireMath.calculateCoastFireNumber(p2Fire, realReturn, p2Years);
 
   var p1Met = p1Assets >= p1Coast;
   var p2Met = p2Assets >= p2Coast;

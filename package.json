@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/financial-regression.test.js",
+    "audit:financial": "node tests/financial-regression.test.js"
+  }
+}

@@ -63,7 +63,7 @@
           "name": "Should I use a conservative haircut for Social Security in FIRE planning?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Many planners model a 20-25% reduction (75-80% payable benefit) based on Social Security Trustees projections regarding trust fund reserves around 2035."
+            "text": "The optional 78% scenario mirrors the 2026 Trustees Report's OASI payable-benefit projection at projected reserve depletion in Q4 2032. It is a dated planning stress test, not a prediction of any individual's future benefit."
           }
         }
       ]
@@ -409,11 +409,17 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:52px 0 28
           </div>
 
           <div class="ss-field" style="margin-top:14px">
+            <label>Birth Year <span class="ss-live" id="ss-lv-fra">FRA 67</span></label>
+            <input type="number" id="ss-birthYear" value="1990" min="1900" max="2010" step="1" oninput="calcSS()">
+            <p style="font-size:.72rem;color:var(--cream-dim);margin-top:6px">Used to apply the official SSA full-retirement-age schedule. Enter your own SSA benefit estimate above.</p>
+          </div>
+
+          <div class="ss-field" style="margin-top:14px">
             <label>Claiming Age</label>
             <div class="ss-btn-row">
-              <button type="button" class="ss-toggle-btn" id="btnClaim62" onclick="setClaimAge(62)">Age 62 (-30%)</button>
-              <button type="button" class="ss-toggle-btn active" id="btnClaim67" onclick="setClaimAge(67)">Age 67 (FRA 100%)</button>
-              <button type="button" class="ss-toggle-btn" id="btnClaim70" onclick="setClaimAge(70)">Age 70 (+24%)</button>
+              <button type="button" class="ss-toggle-btn" id="btnClaim62" onclick="setClaimAge(62)">Age 62</button>
+              <button type="button" class="ss-toggle-btn active" id="btnClaimFRA" onclick="setClaimAge('fra')">Full Retirement Age</button>
+              <button type="button" class="ss-toggle-btn" id="btnClaim70" onclick="setClaimAge(70)">Age 70</button>
             </div>
           </div>
 
@@ -421,7 +427,7 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:52px 0 28
             <label>Trust Fund Solvency Scenario</label>
             <div class="ss-btn-row">
               <button type="button" class="ss-toggle-btn active" id="btnHaircut100" onclick="setHaircut(1.0)">100% Full</button>
-              <button type="button" class="ss-toggle-btn" id="btnHaircut80" onclick="setHaircut(0.80)">80% Haircut</button>
+              <button type="button" class="ss-toggle-btn" id="btnHaircut78" onclick="setHaircut(0.78)">78% of Scheduled Benefit (2026 OASI Stress Test)</button>
               <button type="button" class="ss-toggle-btn" id="btnHaircut0" onclick="setHaircut(0.0)">0% Excluded</button>
             </div>
           </div>
@@ -432,8 +438,22 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:52px 0 28
           <div class="ss-group-title"><span>&#128200;</span> Return &amp; Withdrawal</div>
           <div class="ss-form-row">
             <div class="ss-field">
-              <label>Net Real Return <span class="ss-live" id="ss-lv-retRate">6.82%</span></label>
-              <input type="number" id="ss-realReturn" value="6.82" min="1" max="15" step="0.1" oninput="calcSS()">
+              <label>Gross Nominal Return</label>
+              <input type="number" id="ss-grossReturn" value="10" min="-50" max="50" step="0.1" oninput="calcSS()">
+            </div>
+            <div class="ss-field">
+              <label>Inflation</label>
+              <input type="number" id="ss-inflation" value="3" min="-5" max="20" step="0.1" oninput="calcSS()">
+            </div>
+          </div>
+          <div class="ss-form-row" style="margin-top:14px">
+            <div class="ss-field">
+              <label>Annual Fee</label>
+              <input type="number" id="ss-fee" value="0.18" min="0" max="5" step="0.01" oninput="calcSS()">
+            </div>
+            <div class="ss-field">
+              <label>Resulting Real Return <span class="ss-live" id="ss-lv-retRate">6.60%</span></label>
+              <input type="number" id="ss-realReturn" value="6.60" readonly aria-readonly="true">
             </div>
             <div class="ss-field">
               <label>Safe Withdrawal <span class="ss-live" id="ss-lv-swr">4.0%</span></label>
@@ -501,9 +521,9 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:52px 0 28
 <article>
   <div class="stats-strip rev">
     <div class="sstat"><div class="sv">&#8595;30%</div><div class="sl">Coast number can drop with SS</div></div>
-    <div class="sstat"><div class="sv">$14K</div><div class="sl">Avg annual SS benefit (US)</div></div>
+    <div class="sstat"><div class="sv">Your SSA</div><div class="sl">Use your personal benefit estimate</div></div>
     <div class="sstat"><div class="sv">Offset</div><div class="sl">SS/Pension = spending offset</div></div>
-    <div class="sstat"><div class="sv">2035</div><div class="sl">SS fund depletion risk date</div></div>
+    <div class="sstat"><div class="sv">Q4 2032</div><div class="sl">2026 OASI reserve projection</div></div>
   </div>
 
   <h2 id="how-it-works">How Social Security and Pension Change the Coast Fire Calculation</h2>
@@ -512,26 +532,24 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:52px 0 28
 
   <h2 id="ss-method">How to Use Coast Fire Calculator with Social Security</h2>
   <div class="ibox"><span class="ilbl">The Social Security Adjustment Method</span>
-    Adjusted Annual Spending = Annual Retirement Spending &minus; Expected Annual SS Benefit<br><br>
-    Enter the Adjusted Annual Spending figure in the coast fire calculator's Annual Spending field.<br><br>
-    Example: $60,000 planned spending &minus; $14,000 SS benefit = <strong style="color:var(--gold)">$46,000 adjusted spending</strong><br>
-    Enter $46,000 &rarr; FIRE Number = $46,000 &times; 25 = $1,150,000 (instead of $1,500,000)<br>
-    Coast fire number drops proportionally.
+    The live calculator above applies your age-adjusted annual benefit only from the selected claiming age.<br><br>
+    Before benefits begin, it separately values the bridge years. After claiming begins, it subtracts the modeled benefit from spending and discounts that later portfolio need back to retirement.<br><br>
+    Use the benefit estimate from your <em>my Social Security</em> account rather than a generic national average.
   </div>
-  <p>This is how every thoughtful <a href="/">coast fire calculator with social security</a> approach works. The coastfire calculator itself doesn't have a separate SS field &mdash; but the spending adjustment method produces exactly the right result.</p>
+  <p>Change any live input to update the comparison automatically. The generic homepage field is limited to income beginning at retirement; this dedicated calculator is the appropriate tool when Social Security begins later.</p>
 
   <h2 id="impact">The Impact on Your Coast Fire Number</h2>
-  <p>How much does a $14,000/year Social Security benefit change your coast fire number? At a 35-year-old targeting retirement at 65 at 7% real return:</p>
+  <p>The illustration below shows a simplified age-35 comparison at a 7% real return when income starts at retirement. For a later start, use the live bridge model above.</p>
   <table class="dtbl">
     <thead><tr><th>Annual Spending</th><th>SS Benefit</th><th>Net Spending</th><th>FIRE Number</th><th class="hl">Coast Fire Number (Age 35)</th></tr></thead>
     <tbody>
-      <tr><td>$60,000</td><td>$0 (excluded)</td><td>$60,000</td><td>$1,500,000</td><td>~$276,000</td></tr>
-      <tr><td>$60,000</td><td>$12,000</td><td>$48,000</td><td>$1,200,000</td><td>~$221,000</td></tr>
-      <tr><td>$60,000</td><td>$14,000</td><td>$46,000</td><td>$1,150,000</td><td>~$212,000</td></tr>
-      <tr><td>$60,000</td><td>$20,000</td><td>$40,000</td><td>$1,000,000</td><td>~$184,000</td></tr>
+      <tr><td>$60,000</td><td>$0 (excluded)</td><td>$60,000</td><td>$1,500,000</td><td>$197,051</td></tr>
+      <tr><td>$60,000</td><td>$12,000</td><td>$48,000</td><td>$1,200,000</td><td>$157,641</td></tr>
+      <tr><td>$60,000</td><td>$14,000</td><td>$46,000</td><td>$1,150,000</td><td>$151,072</td></tr>
+      <tr><td>$60,000</td><td>$20,000</td><td>$40,000</td><td>$1,000,000</td><td>$131,367</td></tr>
     </tbody>
   </table>
-  <p>A $14,000/year SS benefit reduces the coast fire number from ~$276,000 to ~$212,000 &mdash; a $64,000 difference. That's years of additional investing work saved at a typical savings rate.</p>
+  <p>Under those assumptions, a $14,000 annual benefit beginning at retirement reduces the modeled coast number by $45,979. A later claim age produces a smaller reduction because the portfolio must first fund the bridge period.</p>
 
   <figure class="art-img-wrap rev">
     <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=860&q=80&auto=format&fit=crop"
@@ -553,12 +571,13 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:52px 0 28
   <h2 id="conservative">How Conservative to Be with SS and Pension Estimates</h2>
   <p>The core risk with relying on Social Security or pension income in your coast fire calculation is that these income streams can change. Key considerations:</p>
   <ul>
-    <li><strong>Social Security solvency</strong> &mdash; The Social Security trust fund faces projected depletion around 2035 under current law. Without legislative changes, benefits may be reduced by 20&ndash;25%. Many financial planners therefore use 75&ndash;80% of expected SS benefits in their calculations.</li>
-    <li><strong>Benefit age matters</strong> &mdash; SS benefits at 62 are approximately 70&ndash;75% of the full retirement age benefit. At 70, they're approximately 124%. If you plan to claim early, adjust your expected benefit accordingly.</li>
+    <li><strong>2026 OASI stress scenario</strong> &mdash; The 2026 Trustees Report projects OASI reserve depletion in Q4 2032, with continuing income sufficient for 78% of scheduled OASI benefits at that time. The combined OASDI projection is Q3 2034 with 83% payable. The calculator's 78% option is a dated stress test, not a prediction of your individual benefit.</li>
+    <li><strong>Benefit age and cohort matter</strong> &mdash; The calculator derives full retirement age from birth year and applies SSA's monthly early-claiming reductions and delayed-retirement credits. Your SSA statement remains the best input because survivor, disability, earnings-test, and other rules can differ.</li>
+    <li><strong>WEP/GPO repeal</strong> &mdash; The Social Security Fairness Act, signed January 5, 2025, repealed WEP and GPO for benefits payable after December 2023. This calculator does not reduce future benefits for either provision.</li>
     <li><strong>Pension stability</strong> &mdash; Private sector pensions can be reduced if the plan becomes underfunded. Government pensions are generally more stable but not completely risk-free.</li>
     <li><strong>Planning horizon length</strong> &mdash; The longer your planning horizon, the less certainty you have about these income streams. For a 35-year-old, a 30-year horizon increases the uncertainty of both SS and pension income.</li>
   </ul>
-  <p><strong>Recommendation:</strong> Run two scenarios in the <a href="/">coast fire retirement calculator</a>: (1) no SS/pension adjustment &mdash; your baseline coast fire number; (2) with the adjustment &mdash; your coast number if benefits materialise as expected. Plan to the baseline, treat the SS/pension adjustment as a bonus buffer.</p>
+  <p>For comparison, run both the scheduled-benefit and excluded-benefit scenarios above. The difference shows sensitivity to this assumption; it is not a recommendation about which result to adopt.</p>
 
   <h2 id="rsu-pension">RSU and Non-Standard Income</h2>
   <p>For workers with RSU (Restricted Stock Unit) compensation: unvested RSUs should not be counted in Current Invested Assets. Once RSUs vest, the resulting shares can be included if held as invested assets. For the <strong>coast fire calculator pension RSU</strong> scenario: handle them separately &mdash; RSU income that will vest before retirement can be modelled as a one-time future contribution rather than a standing asset.</p>
@@ -566,7 +585,7 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:52px 0 28
   <h2 id="faq-sec">FAQ</h2>
   <div class="fwrap">
     <div class="fi"><button class="fq" onclick="toggleFaq(this)" aria-expanded="false">How does the coast fire calculator with social security work?<span class="fi-ic">+</span></button>
-    <div class="fa">Subtract your expected annual Social Security benefit from your planned annual retirement spending. Enter the net figure as Annual Spending in the <a href="/">coast fire retirement calculator</a>. This reduces your FIRE number and coast fire number proportionally. For conservative planning, use 75&ndash;80% of your estimated SS benefit to account for potential future benefit reductions.</div></div>
+    <div class="fa">Enter your SSA full-retirement-age estimate, birth year, claiming age, spending, and retirement age in the live calculator above. It adjusts for your cohort and values any bridge years before benefits begin. The optional 78% setting is the 2026 OASI stress scenario, not an individual benefit forecast.</div></div>
     <div class="fi"><button class="fq" onclick="toggleFaq(this)" aria-expanded="false">Should I include Social Security in my coast fire calculation?<span class="fi-ic">+</span></button>
     <div class="fa">It depends on your risk tolerance and timeline. Including SS reduces your coast fire number significantly, making the milestone easier to reach. Excluding it gives you a more conservative, self-sufficient plan. Many planners run both scenarios: the full coast fire number (no SS) as the primary target, and the SS-adjusted coast fire number as a bonus view. Use the <a href="/">free coast fire calculator</a> to run both instantly.</div></div>
     <div class="fi"><button class="fq" onclick="toggleFaq(this)" aria-expanded="false">Can I use the coast fire calculator with pension?<span class="fi-ic">+</span></button>
@@ -578,8 +597,8 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:52px 0 28
   <div class="author-box" style="display:flex;gap:20px;align-items:center;background:var(--bg2);border:1px solid var(--border);border-left:4px solid var(--gold);padding:22px 26px;margin:44px 0 24px;border-radius:4px;">
     <div style="width:54px;height:54px;border-radius:50%;background:rgba(201,150,58,0.15);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--gold);font-weight:700;font-size:1.15rem;flex-shrink:0;">CF</div>
     <div>
-      <h4 style="font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--white);margin-bottom:4px;">Coast FIRE Quantitative Research Team</h4>
-      <p style="font-size:0.83rem;color:var(--cream-dim);line-height:1.6;margin-bottom:8px;">Authored and mathematically verified by financial modeling specialists. All simulation algorithms undergo automated unit testing and empirical backtesting against 150+ years of historical market data.</p>
+      <h4 style="font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--white);margin-bottom:4px;">Coast FIRE Calculator Editorial Team</h4>
+      <p style="font-size:0.83rem;color:var(--cream-dim);line-height:1.6;margin-bottom:8px;">Educational modeling content with documented formulas, regression tests, and links to primary government sources. It is not individualized financial advice.</p>
       <div style="display:flex;gap:14px;font-size:0.75rem;color:var(--gold);flex-wrap:wrap;">
         <a href="/about-coast-fire-calculator" style="color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(201,150,58,0.3);">About the Research Team &rarr;</a>
         <a href="/about-coast-fire-calculator#editorial-standards" style="color:var(--cream-dim);text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.2);">Editorial &amp; Verification Standards &rarr;</a>
@@ -620,14 +639,106 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:52px 0 28
 </div></section>
 <section class="cta-band"><div style="position:relative;z-index:1;max-width:600px;margin:0 auto;padding:0 20px">
   <h2>Calculate Your SS-Adjusted Coast Fire Number</h2>
-  <p>Subtract your expected SS benefit from annual spending and see your adjusted coast fire number instantly.</p>
-  <a href="/#calculator" class="btn-g" style="display:inline-block;width:auto;padding:13px 36px">Open Free Coast Fire Calculator &rarr;</a>
+  <p>Model your SSA estimate, claiming age, cohort rules, and bridge years in the live calculator above.</p>
+  <a href="#ss-calculator" class="btn-g" style="display:inline-block;width:auto;padding:13px 36px">Return to Social Security Calculator &uarr;</a>
 </div></section><footer><div class="container"><div class="footer-grid"><div class="footer-brand"><div class="bn"><svg width="20" height="20" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:inline-block;vertical-align:middle;margin-right:6px"><path d="M14 2C14 2 20 8 18 13C20 11.5 21.5 14 20.5 17C20.5 20.5 17.5 22.5 14 22.5C10.5 22.5 7.5 20.5 7.5 17C6.5 14 8 11.5 10 13C8 8 14 2 14 2Z" fill="#c9963a"/><path d="M14 9.5C16.5 12.5 15.5 15 16.5 14C17.5 15.5 16.5 17.5 14 18.5C11.5 17.5 10.5 15.5 11.5 14C12.5 15 11.5 12.5 14 9.5Z" fill="#f0d080" opacity="0.75"/><path d="M3 26.5C5.5 24 8 27 10.5 25C13 23 15 27 17.5 25C20 23 22.5 26.5 25 26" stroke="#c9963a" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>Coast Fire Calculator</div><p>A free, transparent resource hub for Coast FIRE planning, retirement math, and practical wealth-building education.</p><p style="margin-top:12px;font-size:.74rem;color:var(--cream-dim)">Educational content only. Not financial, tax, or investment advice.</p></div><div class="footer-col"><h4>Navigation</h4><ul><li><a href="/">Home</a></li><li><a href="/#calculator">Calculator</a></li><li><a href="/about-coast-fire-calculator">About Us</a></li><li><a href="/free-coast-fire-calculator-guide">Guides</a></li><li><a href="/what-is-fire-financial-independence-retire-early">Blog</a></li></ul></div><div class="footer-col"><h4>FIRE Topics</h4><ul><li><a href="/what-is-coast-fire-guide">Coast FIRE</a></li><li><a href="/what-is-fire-financial-independence-retire-early">What Is FIRE?</a></li><li><a href="/lean-fire-retirement-guide">Lean FIRE</a></li><li><a href="/fat-fire-retirement-guide">Fat FIRE</a></li><li><a href="/barista-fire-retirement-guide">Barista FIRE</a></li><li><a href="/fire-vs-traditional-retirement">FIRE vs Retirement</a></li></ul></div><div class="footer-col"><h4>Resources</h4><ul><li><a href="/four-percent-rule-retirement-withdrawal">The 4% Rule</a></li><li><a href="/index-fund-investing-guide">Index Fund Investing</a></li><li><a href="/retirement-accounts-basics">Retirement Accounts</a></li><li><a href="/coast-fire-formula">Coast FIRE Math</a></li><li><a href="/coast-fire-number-by-age">Coast FIRE by Age</a></li><li><a href="/coast-fire-calculator-for-couples">Coast FIRE for Couples</a></li></ul></div><div class="footer-col"><h4>Tools</h4><ul><li><a href="/compound-interest-calculator">Compound Interest</a></li><li><a href="/retirement-calculator">Retirement Calculator</a></li><li><a href="/fire-number-calculator">FIRE Number</a></li><li><a href="/savings-rate-calculator">Savings Rate</a></li><li><a href="/net-worth-calculator">Net Worth</a></li><li><a href="/investment-fee-calculator">Investment Fees</a></li></ul></div></div><div class="footer-bottom"><p>&copy; 2026 Coast Fire Calculator. All Rights Reserved.</p><div class="social-links"><a href="/coast-fire-formula">Methodology</a><a href="/coast-fire-vs-fire">Compare Paths</a><a href="/#calculator">Calculator</a></div></div></div></footer>
+<script src="/coast-fire-math.js"></script>
 <script>
+let ssClaimSelection = 'fra';
+let ssStressFactor = 1;
+
+function setClaimAge(value) {
+  ssClaimSelection = value;
+  ['btnClaim62', 'btnClaimFRA', 'btnClaim70'].forEach(id => document.getElementById(id)?.classList.remove('active'));
+  document.getElementById(value === 62 ? 'btnClaim62' : value === 70 ? 'btnClaim70' : 'btnClaimFRA')?.classList.add('active');
+  calcSS();
+}
+
+function setHaircut(value) {
+  ssStressFactor = value;
+  ['btnHaircut100', 'btnHaircut78', 'btnHaircut0'].forEach(id => document.getElementById(id)?.classList.remove('active'));
+  document.getElementById(value === 1 ? 'btnHaircut100' : value === 0.78 ? 'btnHaircut78' : 'btnHaircut0')?.classList.add('active');
+  calcSS();
+}
+
+function syncSsSlider(numId, sliderId, liveId, prefix) {
+  const value = parseFloat(document.getElementById(numId)?.value) || 0;
+  const slider = document.getElementById(sliderId); if (slider) slider.value = value;
+  const live = document.getElementById(liveId); if (live) live.textContent = prefix + value.toLocaleString();
+}
+function syncSsNum(sliderId, numId, liveId, prefix) {
+  const value = parseFloat(document.getElementById(sliderId)?.value) || 0;
+  const input = document.getElementById(numId); if (input) input.value = value;
+  const live = document.getElementById(liveId); if (live) live.textContent = prefix + value.toLocaleString();
+}
+function syncBenefit(input) {
+  const slider = document.getElementById('ss-sl-benefit'); if (slider) slider.value = input.value;
+  const annual = (parseFloat(input.value) || 0) * 12;
+  document.getElementById('ss-lv-benefit').textContent = '$' + (parseFloat(input.value) || 0).toLocaleString() + '/mo ($' + annual.toLocaleString() + '/yr)';
+}
+function syncBenefitNum(input) {
+  const number = document.getElementById('ss-monthlyBenefit'); if (number) number.value = input.value;
+  syncBenefit(number);
+}
+function fmtSS(value) { return CoastFireMath.formatCurrency(value); }
+
+function calcSS() {
+  const currentAge = parseFloat(document.getElementById('ss-currentAge')?.value) || 35;
+  const retirementAge = parseFloat(document.getElementById('ss-retAge')?.value) || 60;
+  const spending = parseFloat(document.getElementById('ss-annualSpend')?.value) || 0;
+  const assets = parseFloat(document.getElementById('ss-currentAssets')?.value) || 0;
+  const contribution = parseFloat(document.getElementById('ss-monthlyContrib')?.value) || 0;
+  const fraBenefit = parseFloat(document.getElementById('ss-monthlyBenefit')?.value) || 0;
+  const birthYear = parseInt(document.getElementById('ss-birthYear')?.value, 10) || 1990;
+  const grossReturn = (parseFloat(document.getElementById('ss-grossReturn')?.value) || 0) / 100;
+  const inflation = (parseFloat(document.getElementById('ss-inflation')?.value) || 0) / 100;
+  const fee = (parseFloat(document.getElementById('ss-fee')?.value) || 0) / 100;
+  const realReturn = CoastFireMath.calculateRealReturn(grossReturn, inflation, fee);
+  const swr = (parseFloat(document.getElementById('ss-swr')?.value) || 4) / 100;
+  if (retirementAge <= currentAge || swr <= 0) return;
+
+  const fra = CoastFireMath.socialSecurityFullRetirementAge(birthYear);
+  const claimAge = ssClaimSelection === 'fra' ? fra : ssClaimSelection;
+  const claimFactor = CoastFireMath.socialSecurityClaimFactor(birthYear, claimAge);
+  const annualBenefit = fraBenefit * 12 * claimFactor * ssStressFactor;
+  const bridge = CoastFireMath.calculateBridgeFireTarget(spending, swr, annualBenefit, retirementAge, claimAge, realReturn);
+  const noSsFire = CoastFireMath.calculateFireNumber(spending, swr, 0);
+  const years = retirementAge - currentAge;
+  const coastWith = CoastFireMath.calculateCoastFireNumber(bridge.totalFireTargetAtRet, realReturn, years);
+  const coastWithout = CoastFireMath.calculateCoastFireNumber(noSsFire, realReturn, years);
+  const drop = Math.max(0, coastWithout - coastWith);
+  const dropPct = coastWithout > 0 ? drop / coastWithout * 100 : 0;
+  const simWith = CoastFireMath.simulateCoastAge({currentAge, retirementAge, currentAssets: assets, monthlyContrib: contribution, realReturn, fireNumber: bridge.totalFireTargetAtRet});
+  const simWithout = CoastFireMath.simulateCoastAge({currentAge, retirementAge, currentAssets: assets, monthlyContrib: contribution, realReturn, fireNumber: noSsFire});
+  const ageText = r => r.coastAge == null ? 'Not reached by retirement' : 'Age ' + r.coastAge;
+
+  document.getElementById('ss-lv-fra').textContent = 'FRA ' + (Number.isInteger(fra) ? fra : fra.toFixed(1));
+  document.getElementById('ss-lv-retRate').textContent = (realReturn * 100).toFixed(2) + '%';
+  document.getElementById('ss-realReturn').value = (realReturn * 100).toFixed(2);
+  document.getElementById('ss-lv-swr').textContent = (swr * 100).toFixed(1) + '%';
+  document.getElementById('ssCoastWith').textContent = fmtSS(coastWith);
+  document.getElementById('ssCoastNo').textContent = fmtSS(coastWithout);
+  document.getElementById('ssHurdleDrop').textContent = fmtSS(drop);
+  document.getElementById('ssHurdlePct').textContent = dropPct.toFixed(1) + '% lower upfront hurdle';
+  document.getElementById('ssFireWith').textContent = fmtSS(bridge.totalFireTargetAtRet);
+  document.getElementById('ssNetSpend').textContent = 'Post-claim net spend: ' + fmtSS(Math.max(0, spending - annualBenefit)) + '/yr';
+  document.getElementById('ssCoastAgeWith').textContent = 'Coast Age: ' + ageText(simWith);
+  document.getElementById('ssCoastAgeNo').textContent = 'Coast Age: ' + ageText(simWithout);
+  document.getElementById('ssBarFill').style.width = Math.min(100, dropPct) + '%';
+  document.getElementById('ssBarPct').textContent = dropPct.toFixed(1) + '% lower';
+  document.getElementById('ssStatusTitle').textContent = 'Projection using your selected SSA assumptions';
+  document.getElementById('ssStatusDesc').textContent = 'Modeled benefit: ' + fmtSS(annualBenefit) + '/yr beginning at age ' + (Number.isInteger(claimAge) ? claimAge : claimAge.toFixed(1)) + '. This is an estimate, not a benefit prediction.';
+  const bridgeCard = document.getElementById('ssBridgeCard');
+  bridgeCard.style.display = bridge.bridgeYears > 0 ? 'block' : 'none';
+  document.getElementById('ssBridgeBadge').textContent = bridge.bridgeYears.toFixed(1) + ' Year Gap';
+  document.getElementById('ssBridgeText').textContent = 'From retirement at ' + retirementAge + ' until benefits begin, the model reserves ' + fmtSS(bridge.bridgeCapitalAtRet) + ' at retirement for bridge spending.';
+}
 const ob=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.07});
 document.querySelectorAll('.rev').forEach(el=>ob.observe(el));
 function toggleFaq(b){const a=b.nextElementSibling,o=a.classList.contains('open');document.querySelectorAll('.fa').forEach(x=>x.classList.remove('open'));document.querySelectorAll('.fq').forEach(x=>x.classList.remove('open'));if(!o){a.classList.add('open');b.classList.add('open')}}
 function toggleMob(){const ul=document.querySelector('.nl');if(ul.style.display==='flex'){ul.style.display='none'}else{ul.style.cssText='display:flex;flex-direction:column;position:fixed;top:64px;left:0;right:0;background:#fff;padding:18px 20px;border-bottom:1px solid #e2e2e2;z-index:9998;max-height:80vh;overflow-y:auto'}}
 const rdbar=document.getElementById('rdbar');if(rdbar)window.addEventListener('scroll',()=>{const d=document.documentElement;rdbar.style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100)+'%'});
+document.addEventListener('DOMContentLoaded', calcSS);
+if (document.readyState === 'complete' || document.readyState === 'interactive') calcSS();
 </script>
 </body></html>
