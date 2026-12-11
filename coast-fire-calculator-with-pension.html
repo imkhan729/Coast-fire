@@ -263,6 +263,7 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:52px 0 28
   .skip-link:focus, .skip-link:focus-visible { top: 0; outline: 2px solid #fff; }
 
 </style>
+<link rel="stylesheet" href="/site.css">
 </head>
 <body> 
 <a href="#calculator" class="skip-link">Skip to Calculator</a>
@@ -298,6 +299,7 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:52px 0 28
       <div class="post-meta">
   <span class="post-author" style="font-size:0.78rem;color:var(--cream-dim);">By <a href="/about-coast-fire-calculator" style="color:var(--gold);text-decoration:none;">Coast FIRE Research Team</a></span><span class="post-cat">Defined Benefit Planning</span><span class="post-date">&#128197; September 20, 2026</span><span class="post-read">&#9201; 12 min read</span></div>
       <h1 class="hero-h1">Coast FIRE Calculator with <em>Pension</em><br>&amp; Defined Benefit Income</h1>
+<div class="answer-first"><strong>Quick answer (default scenario):</strong> age 35, retire at 55, $70,000/yr spending, $30,000/yr pension from age 60 (joint-survivor adjusted): Coast FIRE target <strong>$431,837</strong> with the pension (including the 5-year bridge) vs $652,623 without, at the site-default 5.06% real return. Estimates only. Last updated 11 Dec 2026.</div>
       <p class="hero-deck">Calculate how a defined-benefit pension lowers your Coast FIRE number, models early retirement bridge windows from age 50 to pension start, and adjusts for non-COLA inflation drag.</p>
     </div>
   </div>
@@ -392,21 +394,21 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:52px 0 28
           <div class="p-form-row">
             <div class="p-field">
               <label>Gross Nominal Return</label>
-              <input type="number" id="p-grossReturn" value="10" min="-50" max="50" step="0.1" oninput="calcPension()">
+              <input type="number" id="p-grossReturn" value="8" min="-50" max="50" step="0.1" oninput="calcPension()">
             </div>
             <div class="p-field">
               <label>Inflation</label>
-              <input type="number" id="p-inflation" value="3" min="-5" max="20" step="0.1" oninput="calcPension()">
+              <input type="number" id="p-inflation" value="2.7" min="-5" max="20" step="0.1" oninput="calcPension()">
             </div>
           </div>
           <div class="p-form-row" style="margin-top:14px">
             <div class="p-field">
               <label>Annual Fee</label>
-              <input type="number" id="p-fee" value="0.18" min="0" max="5" step="0.01" oninput="calcPension()">
+              <input type="number" id="p-fee" value="0.10" min="0" max="5" step="0.01" oninput="calcPension()">
             </div>
             <div class="p-field">
               <label>Resulting Real Return</label>
-              <input type="number" id="p-realReturn" value="6.60" readonly aria-readonly="true">
+              <input type="number" id="p-realReturn" value="5.06" readonly aria-readonly="true">
             </div>
             <div class="p-field">
               <label>Safe Withdrawal Rate <span class="p-live">4.0%</span></label>
@@ -429,23 +431,23 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:52px 0 28
         <div class="p-metrics">
           <div class="p-metric highlight">
             <div class="p-m-label">Coast Target (With Pension)</div>
-            <div class="p-m-val" id="pCoastWith">&mdash;</div>
-            <div class="p-m-sub" id="pCoastAgeWith">Coast Age: &mdash;</div>
+            <div class="p-m-val" id="pCoastWith">$431.8K</div>
+            <div class="p-m-sub" id="pCoastAgeWith">Coast Age: Past 55</div>
           </div>
           <div class="p-metric">
             <div class="p-m-label">Coast Target (No Pension)</div>
-            <div class="p-m-val" id="pCoastNo">&mdash;</div>
-            <div class="p-m-sub" id="pCoastAgeNo">Coast Age: &mdash;</div>
+            <div class="p-m-val" id="pCoastNo">$652.6K</div>
+            <div class="p-m-sub" id="pCoastAgeNo">Coast Age: Past 55</div>
           </div>
           <div class="p-metric">
             <div class="p-m-label">Upfront Hurdle Reduced</div>
-            <div class="p-m-val" id="pHurdleDrop">&mdash;</div>
-            <div class="p-m-sub" id="pHurdlePct">&mdash;</div>
+            <div class="p-m-val" id="pHurdleDrop">-$220.8K</div>
+            <div class="p-m-sub" id="pHurdlePct">33.8% lower upfront hurdle</div>
           </div>
           <div class="p-metric">
             <div class="p-m-label">Full FIRE Target (With Pension)</div>
-            <div class="p-m-val" id="pFireWith">&mdash;</div>
-            <div class="p-m-sub" id="pNetSpend">Net Spending: &mdash;</div>
+            <div class="p-m-val" id="pFireWith">$1.16M</div>
+            <div class="p-m-sub" id="pNetSpend">Net Spend: $43.0K/yr</div>
           </div>
         </div>
 
@@ -474,6 +476,8 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:52px 0 28
     </div>
   </div>
 </section>
+<div class="ad-slot" data-ad="native" aria-label="Advertisement"><span class="ad-label">Advertisement</span></div>
+
 
 <!-- MAIN ARTICLE BODY -->
 <div class="page-body">
@@ -593,6 +597,7 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:52px 0 28
 </div>
 
 <!-- FOOTER -->
+<p>Have Social Security too? Use the combined <a href="/coast-fire-calculator-with-pension-and-social-security">pension + Social Security calculator</a>.</p>
 <footer>
   <div class="container">
     <div class="footer-grid">
@@ -650,7 +655,7 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:52px 0 28
       </div>
     </div>
   </div>
-</footer>
+<div class="cfc-legal-links"><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms</a><a href="/contact">Contact</a><a href="/about-coast-fire-calculator">About &amp; Editorial Standards</a></div></footer>
 
 <script src="/coast-fire-math.js"></script>
 <script>
@@ -857,5 +862,6 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
   calcPension();
 }
 </script>
+<script src="/site.js" defer data-page-type="tool" data-ads="native"></script>
 </body>
 </html>

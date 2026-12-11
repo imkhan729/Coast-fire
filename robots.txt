@@ -1,10 +1,5 @@
 User-agent: *
 Allow: /
-Allow: /*.css$
-Allow: /*.js$
-Allow: /*.png$
-Allow: /*.svg$
-Allow: /*.ico$
 Disallow: /.claude/
 Disallow: /docs/
 Disallow: /scratch/
@@ -12,59 +7,64 @@ Disallow: /files.zip
 Disallow: /*.json$
 Disallow: /*.cjs$
 
-User-agent: Googlebot
+User-agent: GPTBot
 Allow: /
-Allow: /*.css$
-Allow: /*.js$
-Allow: /*.png$
-Allow: /*.svg$
-Disallow: /.claude/
-Disallow: /docs/
-Disallow: /scratch/
-Disallow: /files.zip
-Disallow: /*.json$
-Disallow: /*.cjs$
-
-User-agent: Googlebot-Image
-Allow: /
-Allow: /*.png$
-Allow: /*.svg$
-Allow: /*.ico$
 Disallow: /.claude/
 Disallow: /docs/
 Disallow: /scratch/
 
-User-agent: Googlebot-Mobile
+User-agent: OAI-SearchBot
 Allow: /
 Disallow: /.claude/
 Disallow: /docs/
 Disallow: /scratch/
-Disallow: /files.zip
 
-User-agent: Bingbot
+User-agent: ChatGPT-User
 Allow: /
-Allow: /*.css$
-Allow: /*.js$
-Allow: /*.png$
-Allow: /*.svg$
 Disallow: /.claude/
 Disallow: /docs/
 Disallow: /scratch/
-Disallow: /files.zip
 
-User-agent: Applebot
+User-agent: ClaudeBot
 Allow: /
 Disallow: /.claude/
 Disallow: /docs/
 Disallow: /scratch/
-Disallow: /files.zip
 
-User-agent: DuckDuckBot
+User-agent: Claude-User
 Allow: /
 Disallow: /.claude/
 Disallow: /docs/
 Disallow: /scratch/
-Disallow: /files.zip
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /.claude/
+Disallow: /docs/
+Disallow: /scratch/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /.claude/
+Disallow: /docs/
+Disallow: /scratch/
+
+User-agent: CCBot
+Allow: /
+Disallow: /.claude/
+Disallow: /docs/
+Disallow: /scratch/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /.claude/
+Disallow: /docs/
+Disallow: /scratch/
+
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /.claude/
+Disallow: /docs/
+Disallow: /scratch/
 
 Sitemap: https://coast-firecalculator.com/sitemap.xml
-Sitemap: https://coast-firecalculator.com/feed.xml

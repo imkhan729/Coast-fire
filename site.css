@@ -1,0 +1,24 @@
+/* Coast FIRE Calculator — consent, ads, legal footer, answer/table blocks */
+.cfc-legal-links{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;padding:18px 20px 4px;font-size:.8rem}
+.cfc-legal-links a{color:#a89880;text-decoration:none}
+.cfc-legal-links a:hover{color:#e8b96a;text-decoration:underline}
+.cfc-consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:100000;max-width:760px;margin:0 auto;background:#111720;color:#f0e8d8;border:1px solid rgba(201,150,58,.45);border-radius:10px;padding:18px 20px;box-shadow:0 18px 50px rgba(0,0,0,.55);font-family:'DM Sans',system-ui,sans-serif}
+.cfc-consent p{margin:0 0 12px;font-size:.9rem;line-height:1.55;color:#d8cdb8}
+.cfc-consent a{color:#e8b96a}
+.cfc-consent-btns{display:flex;gap:10px;flex-wrap:wrap}
+.cfc-consent button{cursor:pointer;border-radius:6px;padding:10px 22px;font-size:.88rem;font-weight:600;border:1px solid rgba(201,150,58,.6)}
+.cfc-accept{background:#c9963a;color:#0b0f14}
+.cfc-decline{background:transparent;color:#f0e8d8}
+.cfc-consent button:focus-visible,.cfc-legal-links a:focus-visible{outline:2px solid #e8b96a;outline-offset:2px}
+.ad-slot{max-width:1100px;margin:34px auto;padding:0 16px;text-align:center;overflow:hidden}
+.ad-slot .ad-label{display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#8a7c66;margin-bottom:6px;font-family:'DM Sans',system-ui,sans-serif}
+.ad-slot[data-ad="native"]{min-height:120px}
+.ad-slot[data-ad="banner"]{min-height:106px}
+@media(max-width:760px){.ad-slot[data-ad="banner"]{min-height:66px}}
+.ad-slot.ad-collapsed{display:none;min-height:0;margin:0;padding:0}
+.answer-first{max-width:900px;margin:26px auto;padding:20px 24px;background:rgba(201,150,58,.07);border:1px solid rgba(201,150,58,.35);border-left:4px solid #c9963a;border-radius:6px;color:#f0e8d8;line-height:1.65;font-size:.98rem}
+.answer-first strong{color:#fff}
+.by-age-table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.92rem}
+.by-age-table th,.by-age-table td{padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left}
+.by-age-table th{color:#e8b96a}
+@media print{.cfc-consent,.ad-slot{display:none!important}}

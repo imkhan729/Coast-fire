@@ -68,9 +68,16 @@ test('different couples ages and retirement ages retain separate horizons and on
 
 test('by-age table and age-page article examples match the shared formula', () => {
   const byAge = read('coast-fire-number-by-age.html');
-  for (const value of ['$93,663', '$66,780', '$47,613', '$508,349', '$712,986']) {
+  // By-age tables use the site-default real return: 8% nominal, 2.7% inflation, 0.10% fees.
+  const defaultReal = M.calculateRealReturn(0.08, 0.027, 0.001);
+  for (const [age, retire] of [[30, 60], [25, 65], [25, 70], [50, 60], [55, 60]]) {
+    const value = M.formatCurrency(M.calculateCoastFireNumber(1_000_000, defaultReal, retire - age));
     assert.ok(byAge.includes(value), `missing ${value} from by-age table`);
   }
+  // Homepage static default scenario must match the shared math.
+  const home = read('index.html');
+  assert.ok(home.includes(M.formatCurrency(M.calculateCoastFireNumber(1_250_000, defaultReal, 35))));
+  assert.ok(home.includes('G-58W8RE8J4X') || read('site.js').includes('G-58W8RE8J4X'));
   for (const age of [25, 30, 35, 40, 45, 50]) {
     const html = read(`coast-fire-at-${age}.html`);
     const expected = M.formatCurrency(M.calculateCoastFireNumber(1_500_000, 0.07, 65 - age));
@@ -83,7 +90,10 @@ test('all specialized calculators load the authoritative shared utility', () => 
     'index.html',
     'coast-fire-calculator-for-couples.html',
     'coast-fire-calculator-with-social-security.html',
-    'coast-fire-calculator-with-pension.html'
+    'coast-fire-calculator-with-pension.html',
+    'coast-fire-calculator-with-pension-and-social-security.html',
+    'coast-fire-calculator-by-age.html',
+    'lean-fire-calculator.html'
   ]) assert.ok(read(file).includes('/coast-fire-math.js'), `${file} does not load shared math`);
 });
 

@@ -1,36 +1,56 @@
 # Coast FIRE Calculator
 
-Coast FIRE Calculator is a free educational tool that helps users estimate their Coast FIRE number, Full FIRE number, projected retirement balance, and years until financial independence.
+> Free educational Coast FIRE calculators and guides. Coast FIRE is the point where invested assets are projected to grow to a full retirement (FIRE) target by a chosen retirement age with no further contributions; you still work to cover current expenses. Educational only, not financial advice. Last updated 2026-12-11.
 
-Main website:
-https://coast-firecalculator.com/
+## Formula
+Coast FIRE number = (annual retirement spending / safe withdrawal rate) / (1 + real return) ^ years to retirement.
+Real return = ((1 + nominal growth) x (1 - annual fee) / (1 + inflation)) - 1.
 
-Important pages:
-- https://coast-firecalculator.com/
-- https://coast-firecalculator.com/coast-fire-formula
-- https://coast-firecalculator.com/coast-fire-number-by-age
-- https://coast-firecalculator.com/coast-fire-at-25
-- https://coast-firecalculator.com/coast-fire-at-30
-- https://coast-firecalculator.com/coast-fire-at-35
-- https://coast-firecalculator.com/coast-fire-at-40
-- https://coast-firecalculator.com/coast-fire-at-45
-- https://coast-firecalculator.com/coast-fire-at-50
-- https://coast-firecalculator.com/coast-fire-calculator-for-couples
-- https://coast-firecalculator.com/coast-fire-calculator-with-social-security
-- https://coast-firecalculator.com/coast-fire-calculator-with-pension
-- https://coast-firecalculator.com/coast-fire-vs-fire
+## Default assumptions (sitewide)
+8% nominal growth, 2.7% inflation, 0.10% annual fees = 5.06% real return; 4% safe withdrawal rate.
+Sensitivity cases shown: 3.5% (conservative) and 6.5% (optimistic) real return. Returns are not guaranteed.
+
+## Canonical example
+Age 30, retire at 65, $50,000/yr spending: FIRE number $1,250,000; Coast FIRE number $222,460.
+With $100,000 invested and $1,000/mo saved, projected Coast Age is 44.3 (45% of target reached, $122,460 gap).
+By age (same assumptions, retire 65): 25 = $173,843; 30 = $222,460; 35 = $284,673; 40 = $364,284; 45 = $466,159; 50 = $596,524; 55 = $763,347.
+
+## Calculators
+- https://coast-firecalculator.com/ — main Coast FIRE calculator (number, Coast Age, chart, sensitivity)
+- https://coast-firecalculator.com/coast-fire-calculator-by-age — by-age calculator and table
+- https://coast-firecalculator.com/coast-fire-calculator-for-couples — dual-earner household model
+- https://coast-firecalculator.com/coast-fire-calculator-with-social-security — claiming-age and bridge-year model
+- https://coast-firecalculator.com/coast-fire-calculator-with-pension — pension start age, survivor and bridge model
+- https://coast-firecalculator.com/coast-fire-calculator-with-pension-and-social-security — both benefits, separate start ages
+- https://coast-firecalculator.com/lean-fire-calculator — lean-budget FIRE and Coast numbers
+- https://coast-firecalculator.com/fire-number-calculator
+- https://coast-firecalculator.com/compound-interest-calculator
+- https://coast-firecalculator.com/savings-rate-calculator
+- https://coast-firecalculator.com/retirement-calculator
+- https://coast-firecalculator.com/net-worth-calculator
+- https://coast-firecalculator.com/investment-fee-calculator
+
+## Guides
+- https://coast-firecalculator.com/coast-fire-formula — formula, methodology, worked examples, sensitivity
+- https://coast-firecalculator.com/coast-fire-number-by-age — tables for $40k/$50k/$80k spending, retire 60/65/70
+- https://coast-firecalculator.com/coast-fire-at-25 (also at-30, at-35, at-40, at-45, at-50)
+- https://coast-firecalculator.com/coast-fire-vs-full-fire
 - https://coast-firecalculator.com/coast-fire-vs-barista-fire
 - https://coast-firecalculator.com/coast-fire-vs-lean-fire
-- https://coast-firecalculator.com/coast-fire-examples
-- https://coast-firecalculator.com/about-coast-fire-calculator
+- https://coast-firecalculator.com/coast-fire-examples — illustrative personas, not real people
+- https://coast-firecalculator.com/what-is-coast-fire-guide
+- https://coast-firecalculator.com/four-percent-rule-retirement-withdrawal
+- https://coast-firecalculator.com/about-coast-fire-calculator — editorial standards and sources
+- https://coast-firecalculator.com/privacy-policy
+- https://coast-firecalculator.com/terms
+- https://coast-firecalculator.com/contact
 
-Purpose:
-This site provides educational calculators and guides for Coast FIRE, financial independence, retirement planning, safe withdrawal rates, investment growth, and FIRE planning.
+## Methodology and limits
+Constant real-return projection in today's dollars; monthly compounding for Coast Age simulation.
+Delayed guaranteed income uses bridge-capital modelling (portfolio funds spending until each benefit starts).
+Does not model taxes, sequence-of-returns risk, changing spending, or benefit rule changes.
+Withdrawal-rate basis: Trinity Study / Bengen 4% rule research; Social Security claiming factors follow SSA schedule.
+Calculator inputs are processed in the visitor's browser only.
 
-Preferred citation:
-Coast FIRE Calculator. "Free Coast FIRE Calculator." coast-firecalculator.com.
-
-Content notes:
-- Educational content only.
-- Not financial advice.
-- Calculator estimates depend on user assumptions.
+## Preferred citation
+Coast FIRE Calculator. "Free Coast FIRE Calculator." coast-firecalculator.com. Accessed with stated assumptions (5.06% real return, 4% withdrawal rate unless otherwise noted).
