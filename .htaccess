@@ -98,6 +98,23 @@ RewriteRule ^coast-fire-at-40/?$ coast-fire-at-40.html [L]
 RewriteRule ^coast-fire-at-45/?$ coast-fire-at-45.html [L]
 RewriteRule ^coast-fire-at-50/?$ coast-fire-at-50.html [L]
 
+# Pages created 2026-12-11 for GSC-ranking URLs that previously 404'd
+# Explicit rules (canonical = no trailing slash; slash form 301s via section 4 rule below is bypassed here, so redirect slash to canonical first)
+RewriteRule ^coast-fire-calculator-with-pension-and-social-security/$ /coast-fire-calculator-with-pension-and-social-security [R=301,L]
+RewriteRule ^coast-fire-calculator-with-pension-and-social-security$ coast-fire-calculator-with-pension-and-social-security.html [L]
+RewriteRule ^coast-fire-vs-full-fire/$ /coast-fire-vs-full-fire [R=301,L]
+RewriteRule ^coast-fire-vs-full-fire$ coast-fire-vs-full-fire.html [L]
+RewriteRule ^coast-fire-calculator-by-age/$ /coast-fire-calculator-by-age [R=301,L]
+RewriteRule ^coast-fire-calculator-by-age$ coast-fire-calculator-by-age.html [L]
+RewriteRule ^lean-fire-calculator/$ /lean-fire-calculator [R=301,L]
+RewriteRule ^lean-fire-calculator$ lean-fire-calculator.html [L]
+RewriteRule ^privacy-policy/$ /privacy-policy [R=301,L]
+RewriteRule ^privacy-policy$ privacy-policy.html [L]
+RewriteRule ^terms/$ /terms [R=301,L]
+RewriteRule ^terms$ terms.html [L]
+RewriteRule ^contact/$ /contact [R=301,L]
+RewriteRule ^contact$ contact.html [L]
+
 # ─── 4. CLEAN URLs: strip .html from address bar ─────────────────────────────
 # Do not strip .html from Google verification files
 RewriteCond %{THE_REQUEST} !google[a-zA-Z0-9]+?\.html [NC]
