@@ -1,9 +1,8 @@
-/* Coast FIRE Calculator — consent (Consent Mode v2), GA4, Adsterra loader.
-   Nothing loads until the visitor accepts. Calculator inputs never leave the browser. */
+/* Coast FIRE Calculator — GA4 + Adsterra loader (no consent banner, per owner decision 2026-12-11).
+   Calculator inputs never leave the browser. See /privacy-policy. */
 (function () {
   'use strict';
   var GA_ID = 'G-58W8RE8J4X';
-  var CONSENT_KEY = 'cfc-consent-v1';
   var POP_KEY = 'cfc-popunder-last';
   var script = document.currentScript;
   var pageType = (script && script.getAttribute('data-page-type')) || 'guide';
@@ -12,10 +11,6 @@
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = window.gtag || gtag;
-  gtag('consent', 'default', {
-    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
-    analytics_storage: 'denied', wait_for_update: 500
-  });
 
   var calcUsed = false, calcSent = false, gaLoaded = false;
   document.addEventListener('input', function (e) {
@@ -34,10 +29,6 @@
   function loadGA() {
     if (gaLoaded) return;
     gaLoaded = true;
-    gtag('consent', 'update', {
-      ad_storage: 'granted', ad_user_data: 'granted',
-      ad_personalization: 'granted', analytics_storage: 'granted'
-    });
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
@@ -111,32 +102,5 @@
 
   function activate() { loadGA(); loadAds(); }
 
-  function showBanner() {
-    var box = document.createElement('div');
-    box.className = 'cfc-consent';
-    box.setAttribute('role', 'dialog');
-    box.setAttribute('aria-label', 'Cookie consent');
-    box.innerHTML = '<p>We use cookies for <strong>Google Analytics</strong> (traffic measurement) and ' +
-      '<strong>Adsterra</strong> (advertising). Your calculator inputs stay in your browser and are never sent to us. ' +
-      'See our <a href="/privacy-policy">Privacy Policy</a>.</p>' +
-      '<div class="cfc-consent-btns"><button type="button" class="cfc-accept">Accept</button>' +
-      '<button type="button" class="cfc-decline">Decline</button></div>';
-    document.body.appendChild(box);
-    box.querySelector('.cfc-accept').addEventListener('click', function () {
-      try { localStorage.setItem(CONSENT_KEY, 'accepted'); } catch (e) {}
-      box.remove(); activate();
-    });
-    box.querySelector('.cfc-decline').addEventListener('click', function () {
-      try { localStorage.setItem(CONSENT_KEY, 'declined'); } catch (e) {}
-      box.remove();
-    });
-  }
-
-  var choice = null;
-  try { choice = localStorage.getItem(CONSENT_KEY); } catch (e) {}
-  if (choice === 'accepted') activate();
-  else if (choice !== 'declined') {
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showBanner);
-    else showBanner();
-  }
+  activate();
 })();
